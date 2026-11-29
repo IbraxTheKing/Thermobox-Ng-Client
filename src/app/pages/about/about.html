@@ -1,0 +1,136 @@
+@if (standalone() && !dialog()) {
+  <main class="tb-main tb-standalone">
+    <button i18n type="button" class="tb-btn tb-flat tb-standalone-back" (click)="back()"><i class="pi pi-arrow-left"></i>Retour</button>
+    <ng-container [ngTemplateOutlet]="page" />
+  </main>
+} @else {
+  <ng-container [ngTemplateOutlet]="page" />
+}
+
+<ng-template #page>
+<div class="tb-narrow">
+  @if (!dialog()) {
+    <header class="tb-page-head">
+      <div class="tb-page-title">
+        <span i18n class="tb-eyebrow">Thermobox</span>
+        <h1 i18n>À propos</h1>
+      </div>
+    </header>
+  }
+
+  <div class="tb-about-mark">
+    <span class="tb-logo tb-logo-xl" aria-hidden="true"></span>
+    <div>
+      <strong i18n>Thermobox</strong>
+      <span i18n class="tb-muted">La température de chaque salle, en un coup d'œil.</span>
+      <!-- AdwAboutDialog (Linux): the version under the name, in a pill -->
+      @if (dialog() || ownWindow) {
+        <span class="tb-about-pill">{{ versionClient }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- Versions -->
+  <h2 i18n class="tb-list-title">Versions</h2>
+  <div class="tb-list-group">
+    <div class="tb-list-row tb-list-info">
+      <span class="tb-list-icon"><i class="pi pi-mobile"></i></span>
+      <span class="tb-list-text">
+        <strong i18n>Client Thermobox</strong>
+        <span i18n class="tb-muted">{{ platformName }} · Angular {{ versionAngular }}@if (commitClient) { · {{ commitClient }} }@if (versionNative()) { · application {{ versionNative() }} }</span>
+      </span>
+      <span class="tb-about-version" [class.tb-about-dev]="!updateClient.installed">{{ versionClient }}</span>
+    </div>
+    <!-- Versions of this client published on GitHub (same numbering as the server) -->
+    @if (updateClient.latestAvailable(); as d) {
+      <a class="tb-list-row tb-about-update" [href]="d.page" target="_blank" rel="noopener">
+        <span class="tb-list-icon"><i class="pi pi-cloud-download"></i></span>
+        <span class="tb-list-text">
+          <strong>{{ updateClient.installed ? ('Nouvelle version du client' | tr) : ('Dernière version publiée du client' | tr) }}</strong>
+          <span class="tb-muted">{{ d.title }}@if (updateClient.installed) { · {{ updateType(d.type) }} }</span>
+        </span>
+        <span class="tb-about-version">{{ d.version.tag }}</span>
+        <i class="pi pi-external-link tb-list-continuation"></i>
+      </a>
+    } @else if (updateClient.available() && updateClient.installed) {
+      <div class="tb-list-row tb-list-info">
+        <span class="tb-list-icon"><i class="pi pi-check"></i></span>
+        <span class="tb-list-text"><strong i18n>Client à jour</strong><span i18n class="tb-muted">Aucune version plus récente sur GitHub</span></span>
+      </div>
+    } @else if (updateClient.error(); as err) {
+      <div class="tb-list-row tb-list-info">
+        <span class="tb-list-icon"><i class="pi pi-exclamation-circle"></i></span>
+        <span class="tb-list-text"><strong i18n>Versions du client</strong><span class="tb-muted">{{ err }}</span></span>
+      </div>
+    }
+    @if (auth.user()) {
+    <div class="tb-list-row tb-list-info">
+      <span class="tb-list-icon"><tb-server-logo [base]="serverUrl.base()" /></span>
+      <span class="tb-list-text">
+        <strong i18n>Serveur REST</strong>
+        <span class="tb-muted">
+          @if (server(); as s) {<ng-container i18n>
+            Canal {{ channel(s.channel) }}@if (serverUrl.input()) { · {{ serverUrl.input() }} }</ng-container>
+          } @else if (serverError()) {<ng-container i18n>
+            Version non communiquée par le serveur
+          </ng-container>} @else {<ng-container i18n>
+            Chargement…
+          </ng-container>}
+        </span>
+      </span>
+      <span class="tb-about-version">{{ server()?.installedVersion ?? (server() ? 'sources' : '—') }}</span>
+    </div>
+    }
+    @if (jsf() && auth.user()) {
+      <div class="tb-list-row tb-list-info">
+        <span class="tb-list-icon"><i class="pi pi-desktop"></i></span>
+        <span class="tb-list-text">
+          <strong i18n>Interface JSF</strong>
+          <span i18n class="tb-muted">Publiée avec le serveur dans les versions de ThermoBox ; elle tourne et se met à jour à part.</span>
+        </span>
+        <span class="tb-about-version">{{ server()?.installedVersion ?? '—' }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Repositories -->
+  <h2 i18n class="tb-list-title">Code source</h2>
+  <nav class="tb-list-group" i18n-aria-label aria-label="Dépôts GitHub">
+    @for (d of repositories(); track d.url) {
+      <a class="tb-list-row" [href]="d.url" target="_blank" rel="noopener">
+        <span class="tb-list-icon"><i class="pi pi-github"></i></span>
+        <span class="tb-list-text">
+          <strong>{{ d.name }}</strong>
+          <span class="tb-muted">{{ d.detail }}</span>
+        </span>
+        <i class="pi pi-external-link tb-list-continuation"></i>
+      </a>
+    }
+  </nav>
+
+  <!-- Credits -->
+  <h2 i18n class="tb-list-title">Crédits</h2>
+  <div class="tb-list-group">
+    <a class="tb-list-row" href="https://github.com/IbraxTheKing" target="_blank" rel="noopener">
+      <span class="tb-avatar">i</span>
+      <span class="tb-list-text">
+        <strong i18n>ib · IbraxTheKing</strong>
+        <span i18n class="tb-muted">Conception et développement de ThermoBox</span>
+      </span>
+      <i class="pi pi-external-link tb-list-continuation"></i>
+    </a>
+  </div>
+  <div class="tb-list-group">
+    @for (b of libraries(); track b.name) {
+      <a class="tb-list-row tb-list-compact" [href]="b.url" target="_blank" rel="noopener">
+        <span class="tb-list-text">
+          <strong>{{ b.name }}</strong>
+          <span class="tb-muted">{{ b.role }}</span>
+        </span>
+        <i class="pi pi-external-link tb-list-continuation"></i>
+      </a>
+    }
+  </div>
+  <p i18n class="tb-muted tb-about-license">ThermoBox est distribué sous licence MIT. © 2026 ib.</p>
+</div>
+</ng-template>

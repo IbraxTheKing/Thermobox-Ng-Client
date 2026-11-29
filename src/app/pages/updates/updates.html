@@ -1,0 +1,321 @@
+<header class="tb-page-head" [class.tb-page-head-embedded]="embedded()">
+  @if (!embedded()) {
+    <div class="tb-page-title">
+      <span i18n class="tb-eyebrow">Administration</span>
+      <h1 i18n>Mises à jour</h1>
+    </div>
+  }
+  <button i18n type="button" class="tb-btn tb-tonal" data-action="refresh" [class.tb-busy]="checking()" [disabled]="tracking() || checking()" (click)="check()">
+    <i class="pi pi-refresh"></i>Rechercher maintenant
+  </button>
+</header>
+
+@if (state(); as e) {
+  <!-- Installed version and how this server installs -->
+  <div class="tb-card tb-update-installed">
+    <span class="tb-section-icon"><i class="pi pi-server"></i></span>
+    <div class="tb-update-installed-text">
+      <span i18n class="tb-eyebrow">{{ componentLabel(e.component) }} · version installée</span>
+      <span class="tb-update-installed-line">
+        <strong class="tb-update-version">{{ e.installedVersion ?? ('Développement' | tr) }}</strong>
+        @switch (installedRollback()) {
+          @case ('no') {
+            <span i18n class="tb-tag tb-tag-danger" i18n-title title="Ses notes l'annoncent : revenir à une version plus ancienne n'est plus possible sans restaurer une sauvegarde."><i class="pi pi-lock"></i>Sans retour arrière</span>
+          }
+          @case ('yes') {
+            <span i18n class="tb-tag tb-tag-success" i18n-title title="Ses notes l'annoncent : revenir à la version précédente reste possible."><i class="pi pi-replay"></i>Rétrocompatible</span>
+          }
+        }
+      </span>
+      <span i18n class="tb-muted">
+        Dernière vérification : {{ date(e.lastCheck) }} ·
+        {{ e.dailyCheck ? ('vérification quotidienne' | tr) : ('vérification automatique désactivée' | tr) }} ·
+        {{ e.channel === 'PRERELEASE' ? ('versions stables et de test' | tr) : ('versions stables' | tr) }}
+      </span>
+      @if (e.installedNotes) {
+        <details class="tb-update-notes">
+          <summary i18n>Notes de cette version</summary>
+          <div [innerHTML]="notes(e.installedNotes)"></div>
+        </details>
+      }
+    </div>
+  </div>
+
+  @if (e.error) {
+    <div class="tb-banner tb-banner-error">
+      <span class="tb-banner-icon"><i class="pi pi-times-circle"></i></span>
+      <div class="tb-banner-text"><strong i18n>La dernière vérification a échoué</strong><span>{{ e.error }}</span></div>
+    </div>
+  }
+  @if (e.automaticInstall === false) {
+    <div class="tb-banner">
+      <span class="tb-banner-icon"><i class="pi pi-exclamation-triangle"></i></span>
+      <div class="tb-banner-text"><strong i18n>Installation automatique impossible sur ce serveur</strong><span>{{ e.installMode }}</span></div>
+    </div>
+  }
+  @if (restart()) {
+    <div class="tb-banner tb-banner-info">
+      <span class="tb-banner-icon"><i class="pi pi-spin pi-spinner"></i></span>
+      <div class="tb-banner-text"><strong i18n>Le serveur redémarre sur la nouvelle version</strong><span i18n>Cette page reprend d'elle-même dès qu'il répond.</span></div>
+    </div>
+  }
+
+  <!-- The last installation: followed step by step while it runs; once done, one line (who, when) -->
+  @if (e.installation; as i) {
+    @let finished = i.state === 'DONE' || i.state === 'FAILED';
+    @let open = !finished || installationOpen();
+    <div class="tb-card tb-update-installation" [class.tb-update-installation-done]="finished && !open">
+      <button type="button" class="tb-card-head tb-update-installation-head" [attr.aria-expanded]="open" [disabled]="!finished" (click)="installationOpen.set(!installationOpen())">
+        <span class="tb-section-icon"><i class="pi" [class.pi-cloud-download]="!finished" [class.pi-check-circle]="i.state === 'DONE'" [class.pi-times-circle]="i.state === 'FAILED'"></i></span>
+        <div class="tb-update-installation-title">
+          @if (finished) {
+            <strong>{{ i.state === 'DONE' ? (i.from ? ('Passé de ' | tr) + i.from + ' à ' + i.target : i.target + (' installée' | tr)) : ('Installation de ' | tr) + i.target + (' échouée' | tr) }}</strong>
+            <span i18n class="tb-muted">Par {{ i.user }}, le {{ date(i.finishedAt ?? i.startedAt) }}</span>
+          } @else {
+            <h2 i18n>Installation de {{ i.target }}</h2>
+            <span i18n class="tb-muted">
+              Lancée par {{ i.user }} le {{ date(i.startedAt) }} depuis {{ componentLabel(i.component) }}{{ i.from ? (', depuis la version ' | tr) + i.from : '' }}
+            </span>
+          }
+        </div>
+        <span class="tb-tag tb-update-state" [class]="installationSeverity(i.state)">{{ installationLabel(i.state) }}</span>
+        @if (finished) {
+          <i class="pi pi-chevron-down tb-update-installation-fold" aria-hidden="true"></i>
+        }
+      </button>
+      @if (open) {
+        <div class="tb-update-installation-body" animate.enter="tb-menu-enter">
+          <ol class="tb-update-steps">
+            @for (s of i.steps; track $index) {
+              <li class="tb-update-step tb-update-step-{{ s.state }}">
+                <span class="tb-update-step-icon"><i class="pi" [class]="stepIcon(s.state)"></i></span>
+                <div>
+                  <strong>{{ s.title }}</strong>
+                  @if (s.detail) {
+                    <span class="tb-muted">{{ s.detail }}</span>
+                  }
+                </div>
+              </li>
+            }
+          </ol>
+          @if (i.message) {
+            <div class="tb-update-message tb-update-message-{{ i.state }}">{{ i.message }}</div>
+          }
+          @if (i.backupFile) {
+            <div i18n class="tb-muted tb-update-backup"><i class="pi pi-database"></i> Sauvegarde de la base : <code>{{ i.backupFile }}</code></div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Available versions -->
+  <section class="tb-section">
+    <h2 i18n class="tb-section-title">
+      <span class="tb-section-icon"><i class="pi pi-box"></i></span>
+      Versions disponibles
+      <span class="tb-section-meta">{{ e.available.length }}</span>
+    </h2>
+
+    <!-- Filter by channel: RC, Beta, Nightly, Stable (a second tap shows them all) -->
+    <div class="tb-update-tools">
+      @if (series().length) {
+        <div class="tb-segmented tb-update-view" role="radiogroup" i18n-aria-label aria-label="Affichage des versions">
+          <button i18n type="button" role="radio" [class.tb-seg-on]="bySeries()" [attr.aria-checked]="bySeries()" (click)="bySeries.set(true)"><i class="pi pi-folder"></i>Par série</button>
+          <button i18n type="button" role="radio" [class.tb-seg-on]="!bySeries()" [attr.aria-checked]="!bySeries()" (click)="bySeries.set(false)"><i class="pi pi-list"></i>Toutes</button>
+        </div>
+      }
+    @if (channelChips().length > 1) {
+      <div class="tb-summary tb-update-channels">
+        @for (c of channelChips(); track c.key) {
+          <button type="button" class="tb-summary-chip tb-channel-chip tb-channel-{{ c.color }}" [class.tb-chip-on]="channelFilter() === c.key" [attr.aria-pressed]="channelFilter() === c.key" (click)="filterChannel(c.key)">
+            <i class="pi pi-check tb-chip-check"></i>{{ c.label }}<span class="tb-chip-n">{{ c.count }}</span>
+          </button>
+        }
+      </div>
+    }
+    </div>
+
+    @if (!e.available.length) {
+      <div class="tb-empty">
+        <span class="tb-empty-icon"><i class="pi pi-check"></i></span>
+        <strong>{{ e.lastCheck ? ('ThermoBox est à jour' | tr) : ('Pas encore vérifié' | tr) }}</strong>
+        <span>{{ e.lastCheck ? ('Aucune version plus récente sur GitHub.' | tr) : ('La première vérification a lieu une minute après le démarrage. Lancez-la maintenant avec « Rechercher maintenant ».' | tr) }}</span>
+      </div>
+    }
+
+    @if (bySeries()) {
+      <!-- One monthly series per block: « Installer » takes its most recent version -->
+      @for (g of series(); track g.key) {
+        <section class="tb-update-series" [class.tb-update-series-older]="g.older">
+          <header class="tb-update-series-head">
+            <div class="tb-update-series-title">
+              <strong i18n>Série {{ g.key }}</strong>
+              @if (g.installed) { <span i18n class="tb-tag tb-tag-info">Série installée</span> }
+              @if (g.older) { <span i18n class="tb-tag">Antérieure</span> }
+              <span i18n class="tb-muted">{{ g.others.length + 1 }} version(s) · la plus récente : {{ g.latest.version }}</span>
+            </div>
+            <button type="button" class="tb-btn" [class.tb-tonal]="g.older" [disabled]="tracking()" (click)="prepare(g.latest)">
+              <i class="pi pi-download"></i>{{ g.older ? ('Revenir à' | tr) : ('Installer' | tr) }} {{ g.latest.version }}
+            </button>
+          </header>
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: g.latest, noInstall: true }" />
+          @if (g.others.length) {
+            <details class="tb-update-series-more">
+              <summary i18n>Autres versions de la série {{ g.key }} <span class="tb-chip-n">{{ g.others.length }}</span></summary>
+              @for (v of g.others; track v.version) {
+                <ng-container *ngTemplateOutlet="card; context: { $implicit: v }" />
+              }
+            </details>
+          }
+        </section>
+      }
+    } @else {
+      @for (v of available(); track v.version) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: v }" />
+      }
+
+      <!-- Prerelease channel: older versions can be installed again (rollback), shown at once -->
+      @if (earlier().length) {
+        <h2 i18n class="tb-section-title tb-update-earlier-title">
+          <span class="tb-section-icon"><i class="pi pi-history"></i></span>
+          Versions antérieures
+          <span class="tb-section-meta">{{ earlier().length }}</span>
+        </h2>
+        <p i18n class="tb-muted tb-update-earlier-text">
+          Plus anciennes que la version installée. Revenir dessus est un retour arrière : la base de données a pu être modifiée depuis,
+          une sauvegarde est faite avant.
+        </p>
+        @for (v of earlier(); track v.version) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: v }" />
+        }
+      }
+    }
+  </section>
+} @else {
+  <div class="tb-card tb-update-installed"><span i18n class="tb-muted">Chargement…</span></div>
+}
+
+<!-- A version. The colour follows the channel: stable green, rc strong orange (nearly stable), beta orange, alpha blue, nightly violet -->
+<ng-template #card let-v let-noInstall="noInstall">
+  <article class="tb-card tb-update-version-card tb-channel-{{ channel(v) }}" [attr.data-flip]="'v' + v.version">
+    <div class="tb-card-head">
+      <div class="tb-update-title">
+        <strong class="tb-update-version">{{ v.version }}</strong>
+        <span class="tb-channel tb-channel-{{ channel(v) }}">{{ channelLabel(v) }}</span>
+        <span class="tb-update-type-tag">{{ v.older ? ('Version antérieure' | tr) : typeLabel(v.type) }}</span>
+        @if (v.recommended) {
+          <span i18n class="tb-tag tb-tag-success"><i class="pi pi-thumbs-up"></i>Recommandée</span>
+        }
+        <!-- Going back: what the notes say (« Rétrocompatibilité : oui / non »), a corrective is by nature -->
+        @if (v.older) {
+          @if (blockedBy(v); as z) {
+            <span i18n class="tb-tag tb-tag-danger" [title]="z + (' ne permet pas de revenir en arrière : ses notes l\'annoncent. Cette version ne fonctionnerait plus avec les données.' | tr)"><i class="pi pi-ban"></i>Incompatible depuis {{ z }}</span>
+          }
+        } @else {
+          @switch (rollback(v)) {
+            @case ('no') {
+              <span i18n class="tb-tag tb-tag-danger" i18n-title title="Les notes l'annoncent : une fois installée, revenir à une version plus ancienne ne sera plus possible."><i class="pi pi-lock"></i>Sans retour arrière</span>
+            }
+            @case ('yes') {
+              <span i18n class="tb-tag tb-tag-success" i18n-title title="Les notes l'annoncent : on peut revenir à la version actuelle sans rien faire."><i class="pi pi-replay"></i>Rétrocompatible</span>
+            }
+            @default {
+              @if (v.type === 'PATCH') {
+                <span i18n class="tb-tag tb-tag-success" i18n-title title="Corrective de la même série : la base de données n'est pas modifiée, revenir en arrière reste possible."><i class="pi pi-replay"></i>Rétrocompatible</span>
+              } @else {
+                <span i18n class="tb-tag" i18n-title title="Les notes ne le disent pas : revenir en arrière peut demander de restaurer la sauvegarde."><i class="pi pi-question-circle"></i>Retour arrière non garanti</span>
+              }
+            }
+          }
+        }
+      </div>
+      <span class="tb-spacer"></span>
+      <a i18n [href]="v.url" target="_blank" rel="noopener noreferrer" class="tb-btn tb-flat"><i class="pi pi-external-link"></i>Sur GitHub</a>
+      @if (!noInstall) {
+        <button type="button" class="tb-btn" [class.tb-tonal]="v.type !== 'PATCH' || v.older" [disabled]="tracking()" (click)="prepare(v)">
+          <i class="pi pi-download"></i>{{ v.older ? ('Réinstaller…' | tr) : ('Installer…' | tr) }}
+        </button>
+      }
+    </div>
+    <p i18n class="tb-update-type">
+      @if (v.title !== v.version) { {{ v.title }} · }
+      publiée le {{ date(v.publishedAt) }}.
+      {{ v.older ? ('Plus ancienne que la version installée.' | tr) : v.type === 'PATCH' ? ('Corrections de bugs et de sécurité seulement : la base de données n’est pas modifiée.' | tr) : ('Nouvelle série : peut modifier la base de données.' | tr) }}
+    </p>
+    @if (v.migration) {
+      <div class="tb-update-migration">
+        <strong i18n><i class="pi pi-exclamation-triangle"></i> Opérations à prévoir</strong>
+        <div [innerHTML]="notes(v.migration)"></div>
+      </div>
+    }
+    <details class="tb-update-notes">
+      <summary i18n>Notes de version</summary>
+      <div [innerHTML]="notes(v.notes)"></div>
+    </details>
+  </article>
+</ng-template>
+
+<!-- Before installing: checks, risks, backup -->
+<tb-sheet [(open)]="dialog" i18n-title title="Installer une version" [width]="640">
+  @if (preparation(); as p) {
+    <div class="tb-update-dlg-title">
+      <span class="tb-update-from">{{ p.installedVersion ?? ('Développement' | tr) }}</span>
+      <i class="pi pi-arrow-right"></i>
+      <strong class="tb-update-version">{{ p.version.version }}</strong>
+      <span class="tb-channel tb-channel-{{ channel(p.version) }}">{{ channelLabel(p.version) }}</span>
+      <span class="tb-update-type-tag">{{ p.version.older ? ('Version antérieure' | tr) : typeLabel(p.version.type) }}</span>
+    </div>
+
+    <!-- Feature update: rollback is not guaranteed -->
+    @if (!p.simpleRollback) {
+      <div class="tb-banner tb-banner-error">
+        <span class="tb-banner-icon"><i class="pi pi-exclamation-triangle"></i></span>
+        <div class="tb-banner-text">
+          <strong i18n>Retour arrière non garanti</strong>
+          <span i18n>
+            Cette version peut modifier la base de données. Revenir à la version actuelle pourra demander de restaurer la sauvegarde faite
+            avant l'installation, et perdre les données enregistrées depuis. Une sauvegarde de la base est faite d'office.
+          </span>
+        </div>
+      </div>
+    }
+
+    <ul class="tb-update-checks">
+      @for (c of p.checks; track $index) {
+        <li class="tb-update-check tb-update-check-{{ c.level }}">
+          <i class="pi" [class]="checkIcon(c.level)"></i>
+          <div>
+            <strong>{{ c.title }}</strong>
+            @if (c.detail) {
+              <div [innerHTML]="notes(c.detail)"></div>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (p.installable) {
+      <div class="tb-update-options">
+        <label class="tb-update-option tb-choice">
+          <input type="checkbox" class="tb-check" [checked]="save() || p.backupRequired" [disabled]="p.backupRequired" (change)="save.set($any($event.target).checked)" />
+          {{ p.backupRequired ? ('Sauvegarde de la base (obligatoire pour cette version)' | tr) : ('Sauvegarder aussi la base de données (facultatif : une corrective ne la modifie pas)' | tr) }}
+        </label>
+        @if (p.confirmationRequired) {
+          <label i18n class="tb-update-option tb-choice">
+            <input type="checkbox" class="tb-check" [checked]="risksAccepted()" (change)="risksAccepted.set($any($event.target).checked)" />
+            J'ai lu les avertissements et les notes de version, et je lance l'installation en connaissance de cause
+          </label>
+        }
+      </div>
+    }
+
+    <div class="tb-actions">
+      <button i18n type="button" class="tb-btn tb-flat" (click)="dialog.set(false)">Annuler</button>
+      <button i18n type="button" class="tb-btn" [class.tb-btn-danger]="!p.simpleRollback" [class.tb-busy]="launch()"
+              [disabled]="!p.installable || (p.confirmationRequired && !risksAccepted()) || launch()" (click)="install()">
+        <i class="pi pi-download"></i>Installer {{ p.version.version }}
+      </button>
+    </div>
+  }
+</tb-sheet>

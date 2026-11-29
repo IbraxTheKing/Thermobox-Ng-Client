@@ -1,104 +1,124 @@
 <main class="tb-main">
+  <!-- Desktop app, before any account: the settings of this device (macOS: in the menu bar only) and
+       À propos in the bottom right corner, the version of the app in the middle of the bottom -->
+  @if (desktop.active) {
+    <p i18n class="tb-auth-version">Thermobox {{ desktop.name() }} {{ version }}</p>
+    <nav class="tb-auth-corner" i18n-aria-label aria-label="Application">
+      @if (!desktop.settingsInMenu) {
+        <a routerLink="/settings" class="tb-btn tb-flat tb-auth-corner-btn" i18n-title title="Paramètres de cet appareil : thème, couleurs, unité"><i class="pi pi-cog"></i><span i18n>Paramètres</span></a>
+      }
+      <a routerLink="/about" class="tb-btn tb-flat tb-auth-corner-btn" i18n-title title="Versions, code source, crédits"><i class="pi pi-info-circle"></i><span i18n>À propos</span></a>
+    </nav>
+  }
   <div class="tb-auth">
     <div class="tb-auth-brand">
       <span class="tb-logo tb-logo-xl" aria-hidden="true"></span>
-      <span class="tb-auth-name">Thermobox</span>
-      <span class="tb-auth-tagline">La température de chaque salle, en un coup d'œil.</span>
+      <span i18n class="tb-auth-name">Thermobox</span>
+      <span i18n class="tb-auth-tagline">La température de chaque salle, en un coup d'œil.</span>
     </div>
 
-    @if (compteSupprime() === 'true') {
-      <div class="tb-message"><i class="pi pi-info-circle"></i><div><strong>Compte supprimé</strong>Ton compte a bien été supprimé.</div></div>
+    @if (deletedAccount() === 'true') {
+      <div class="tb-message"><i class="pi pi-info-circle"></i><div i18n><strong>Compte supprimé</strong>Ton compte a bien été supprimé.</div></div>
     }
-    @if (session() === 'expiree') {
-      <div class="tb-message tb-message-warn"><i class="pi pi-clock"></i><div><strong>Session terminée</strong>Reconnecte-toi pour continuer.</div></div>
+    @if (session() === 'expired') {
+      <div class="tb-message tb-message-warn"><i class="pi pi-clock"></i><div i18n><strong>Session terminée</strong>Reconnecte-toi pour continuer.</div></div>
     }
-    @if (inscrit() === 'true') {
-      <div class="tb-message"><i class="pi pi-check-circle"></i><div><strong>Compte créé</strong>Tu peux maintenant te connecter.</div></div>
+    @if (registered() === 'true') {
+      <div class="tb-message"><i class="pi pi-check-circle"></i><div i18n><strong>Compte créé</strong>Tu peux maintenant te connecter.</div></div>
     }
 
     <!-- Accounts saved on this device: one tap to open one -->
-    @if (comptes().length) {
-      <section class="tb-panel tb-auth-card tb-auth-comptes" aria-labelledby="titre-comptes">
-        <h2 class="tb-panel-title" id="titre-comptes">Comptes enregistrés</h2>
-        <ul class="tb-comptes">
-          @for (l of comptes(); track l.compte.cle) {
+    @if (accounts().length) {
+      <section class="tb-panel tb-auth-card tb-auth-accounts" aria-labelledby="accounts-title">
+        <h2 i18n class="tb-panel-title" id="accounts-title">Comptes enregistrés</h2>
+        <ul class="tb-accounts">
+          @for (g of servers(); track g.base) {
+            <li class="tb-accounts-server" [title]="g.address"><tb-server-logo [base]="g.base" /><span>{{ g.label }}</span>@if (g.name) {<small>{{ g.address }}</small>}</li>
+            @for (l of g.rows; track l.account.key) {
             <li>
-              <button type="button" class="tb-compte" [class.tb-compte-actif]="l.actuel" (click)="ouvrirCompte(l)">
-                <span class="tb-avatar" aria-hidden="true">{{ l.initiale }}</span>
-                <span class="tb-compte-texte">
-                  <strong>{{ l.compte.user.username }}</strong>
-                  <span class="tb-compte-adresse"><i class="pi pi-server" aria-hidden="true"></i>{{ l.adresse }}</span>
+              <button type="button" class="tb-account" [class.tb-account-active]="l.current" (click)="openAccount(l)"
+                      [attr.aria-label]="l.account.user.username + (' sur ' | tr) + g.label">
+                <span class="tb-avatar" aria-hidden="true">{{ l.initial }}<tb-server-logo badge [base]="g.base" /></span>
+                <span class="tb-account-text">
+                  <strong>{{ l.account.user.username }}</strong>
                 </span>
-                @if (l.actuel) {
-                  <span class="tb-tag">Ouvert</span>
-                } @else if (!l.ouvrable) {
-                  <span class="tb-tag">Mot de passe</span>
+                @if (l.current) {
+                  <span i18n class="tb-tag">Ouvert</span>
+                } @else if (!l.openable) {
+                  <span i18n class="tb-tag">Mot de passe</span>
                 } @else {
-                  <i class="pi pi-angle-right tb-liste-suite"></i>
+                  <i class="pi pi-angle-right tb-list-continuation"></i>
                 }
               </button>
             </li>
+            }
           }
         </ul>
       </section>
     }
 
     <section class="tb-panel tb-auth-card">
-      <h1 class="tb-panel-title">{{ choisi() ? 'Se reconnecter' : enAjout() || comptes().length ? 'Autre compte' : 'Connexion' }}</h1>
-      <form (submit)="connecter($event)" novalidate>
-        @if (choisi(); as c) {
-          <div class="tb-auth-compte-choisi">
-            <span class="tb-avatar" aria-hidden="true">{{ initialeChoisi() }}</span>
-            <span class="tb-compte-texte">
+      <h1 class="tb-panel-title">{{ chosen() ? ('Se reconnecter' | tr) : adding() || accounts().length ? ('Autre compte' | tr) : ('Connexion' | tr) }}</h1>
+      <form (submit)="logIn($event)" novalidate>
+        @if (chosen(); as c) {
+          <div class="tb-auth-account-chosen">
+            <span class="tb-avatar" aria-hidden="true">{{ chosenInitial() }}</span>
+            <span class="tb-account-text">
               <strong>{{ c.user.username }}</strong>
-              <span class="tb-compte-adresse"><i class="pi pi-server" aria-hidden="true"></i>{{ adresseChoisi() }}</span>
+              <span class="tb-account-address"><tb-server-logo [base]="c.server" />{{ versions.name(c.server) ?? chosenAddress() }}</span>
             </span>
-            <button type="button" class="tb-text-btn" (click)="choisir(null)">Autre compte</button>
+            <button i18n type="button" class="tb-text-btn" (click)="choose(null)">Autre compte</button>
           </div>
         } @else {
-          @if (champServeur()) {
+          @if (serverField()) {
             <div class="tb-field">
-              <label class="tb-label" for="serveur">Serveur ThermoBox</label>
-              <input id="serveur" class="tb-input" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
-                     [placeholder]="serveur.defaut ? serveur.lisible() : 'thermobox.mon-organisation.fr'" [value]="adresse()" (input)="adresse.set($any($event.target).value)" />
-              <span class="tb-field-hint">
-                L'adresse donnée par ton administrateur, avec le port s'il y en a un.@if (serveur.defaut) { Vide : ce site.}
+              <label i18n class="tb-label" for="server">Serveur ThermoBox</label>
+              <input id="server" class="tb-input" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
+                     [placeholder]="server.defaultBase ? server.readable() : ('thermobox.mon-organisation.fr' | tr)" [value]="address()" (input)="address.set($any($event.target).value)" />
+              <span i18n class="tb-field-hint">
+                L'adresse donnée par ton administrateur, avec le port s'il y en a un.@if (server.defaultBase) { Vide : ce site.}
               </span>
+              <!-- The server answers at that address: its logo and its name -->
+              @if (typedServer(); as t) {
+                <span class="tb-login-server" aria-live="polite"><tb-server-logo [base]="t.base" />{{ t.label }}</span>
+              }
             </div>
+          } @else if (!chosen() && thisServerName()) {
+            <p class="tb-login-server tb-login-server-here"><tb-server-logo [base]="server.base()" />{{ thisServerName() }}</p>
           }
           <div class="tb-field">
-            <label class="tb-label" for="username">Nom d'utilisateur</label>
+            <label i18n class="tb-label" for="username">Nom d'utilisateur</label>
             <input id="username" class="tb-input" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
                    [value]="username()" (input)="username.set($any($event.target).value)"
-                   [class.tb-invalid]="envoye() && !username().trim()" required />
-            @if (envoye() && !username().trim()) {
-              <span class="tb-field-error">Nom d'utilisateur obligatoire</span>
+                   [class.tb-invalid]="sent() && !username().trim()" required />
+            @if (sent() && !username().trim()) {
+              <span i18n class="tb-field-error">Nom d'utilisateur obligatoire</span>
             }
           </div>
         }
         <div class="tb-field">
-          <label class="tb-label" for="password">Mot de passe</label>
-          <tb-password inputId="password" [(valeur)]="password" autocomplete="current-password" [invalide]="envoye() && !password()" requis />
-          @if (envoye() && !password()) {
-            <span class="tb-field-error">Mot de passe obligatoire</span>
+          <label i18n class="tb-label" for="password">Mot de passe</label>
+          <tb-password inputId="password" [(value)]="password" autocomplete="current-password" [invalid]="sent() && !password()" required />
+          @if (sent() && !password()) {
+            <span i18n class="tb-field-error">Mot de passe obligatoire</span>
           }
         </div>
-        @if (erreur(); as e) {
+        @if (error(); as e) {
           <div class="tb-message tb-message-error" role="alert"><i class="pi pi-times-circle"></i><div>{{ e }}</div></div>
         }
-        <button type="submit" class="tb-btn tb-full" [class.tb-busy]="enCours()" [disabled]="enCours()">
-          <i class="pi" [class.pi-sign-in]="!enCours()" [class.pi-spinner]="enCours()"></i>Se connecter
+        <button i18n type="submit" class="tb-btn tb-full" [class.tb-busy]="inProgress()" [disabled]="inProgress()">
+          <i class="pi" [class.pi-sign-in]="!inProgress()" [class.pi-spinner]="inProgress()"></i>Se connecter
         </button>
       </form>
-      <div class="tb-panel-footer tb-auth-pied">
-        @if (enAjout()) {
-          <a routerLink="/app/apercu"><i class="pi pi-arrow-left"></i> Revenir à {{ auth.user()?.username }}</a>
+      <div class="tb-panel-footer tb-auth-foot">
+        @if (adding()) {
+          <a i18n routerLink="/app/overview"><i class="pi pi-arrow-left"></i> Revenir à {{ auth.user()?.username }}</a>
         } @else {
-          <span>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></span>
+          <span i18n>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></span>
         }
-        @if (!choisi() && !champServeur()) {
-          <button type="button" class="tb-text-btn tb-serveur-btn" (click)="changerServeur.set(true)">
-            <i class="pi pi-server"></i>{{ plateforme.natif ? 'Changer de serveur' : 'Autre serveur' }}
+        @if (!chosen() && !serverField()) {
+          <button type="button" class="tb-text-btn tb-server-btn" (click)="changeServer.set(true)">
+            <i class="pi pi-server"></i>{{ platform.native ? ('Changer de serveur' | tr) : ('Autre serveur' | tr) }}
           </button>
         }
       </div>
