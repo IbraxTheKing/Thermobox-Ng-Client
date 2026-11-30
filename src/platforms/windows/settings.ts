@@ -5,6 +5,8 @@ const KEY = 'tb-windows';
 interface Stored {
   /** The Acrylic of the window and the blur of the bars (Préférences › Effets de transparence). */
   blur?: boolean;
+  /** The cards, lists, search boxes… in Acrylic over the page (on by default). */
+  acrylicSurfaces?: boolean;
 }
 
 /**
@@ -26,11 +28,18 @@ export function readWindowsSettings(): Stored {
 export class WindowsSettings {
   /** Acrylic behind the side bar, blurred bars (on by default). */
   readonly blur = signal(readWindowsSettings().blur ?? true);
+  /** Acrylic on the surfaces of the page: html[data-surfaces="acrylic"] (windows.css). */
+  readonly acrylicSurfaces = signal(readWindowsSettings().acrylicSurfaces ?? true);
 
   constructor() {
     effect(() => {
+      const root = document.documentElement;
+      if (this.acrylicSurfaces()) root.dataset['surfaces'] = 'acrylic';
+      else delete root.dataset['surfaces'];
+    });
+    effect(() => {
       try {
-        localStorage.setItem(KEY, JSON.stringify({ blur: this.blur() } satisfies Stored));
+        localStorage.setItem(KEY, JSON.stringify({ blur: this.blur(), acrylicSurfaces: this.acrylicSurfaces() } satisfies Stored));
       } catch {
         // Not kept (storage refused): the next start takes the default
       }

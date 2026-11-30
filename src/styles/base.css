@@ -2112,6 +2112,28 @@ html.tb-anchor-manual { overflow-anchor: none; }
 .tb-state-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
 .tb-state-picker input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
 .tb-state-picker input:disabled { opacity: .5; cursor: default; }
+/* ============================== The page of a box (device-view.ts) ============================== */
+
+.tb-device-now { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; margin-bottom: 16px; padding: 24px 28px; }
+.tb-device-temp { display: flex; flex-direction: column; gap: 10px; }
+.tb-device-status { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--tb-stable, #3fb68b) 16%, transparent); color: var(--md-on-surface); font-size: .88rem; font-weight: 600; }
+.tb-device-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tb-stable, #3fb68b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tb-stable, #3fb68b) 25%, transparent); }
+.tb-device-silent { background: color-mix(in srgb, var(--md-error) 16%, transparent); }
+.tb-device-silent .tb-device-dot { background: var(--md-error); box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-error) 25%, transparent); }
+.tb-device-none { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.tb-device-none .tb-device-dot { background: var(--md-outline); box-shadow: none; }
+.tb-device-facts { display: grid; flex: 1 1 420px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; margin: 0; }
+.tb-device-facts dt { margin-bottom: 4px; color: var(--md-on-surface-variant); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tb-device-facts dd { margin: 0; font-size: 1rem; font-weight: 500; }
+.tb-device-facts a { color: var(--md-primary); text-decoration: none; }
+.tb-device-facts a:hover { text-decoration: underline; }
+.tb-device-stats { margin-bottom: 16px; }
+.tb-device-stats .tb-stat { gap: 12px; padding: 18px 22px; }
+.tb-device-drift { background: linear-gradient(140deg, color-mix(in srgb, var(--md-error) 16%, transparent), transparent), var(--tb-glass); }
+@media (max-width: 720px) {
+    .tb-device-now { padding: 18px; }
+}
+.tb-device-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 /* Rooms floor by floor (Maison, the page of a building): a small title over each floor */
 .tb-floor-title { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; color: var(--md-on-surface-variant); font-size: .92rem; font-weight: 700; letter-spacing: .02em; }
 .tb-floor-title:first-child { margin-top: 4px; }
