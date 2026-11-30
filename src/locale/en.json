@@ -1791,66 +1791,6 @@
     "fr": " Températures en {$INTERPOLATION} ; minimum, maximum et moyenne sur la période choisie. {$START_BLOCK_IF} Le graphique montre les {$INTERPOLATION_1} premières lignes du tableau ; un tri sur le minimum, le maximum, la moyenne ou la part à la consigne porte sur les lignes déjà chargées. {$CLOSE_BLOCK_IF}",
     "en": " Temperatures in {$INTERPOLATION}; minimum, maximum and average over the chosen period. {$START_BLOCK_IF} The chart shows the first {$INTERPOLATION_1} rows of the table; sorting by minimum, maximum, average or share at the setpoint applies to the rows already loaded. {$CLOSE_BLOCK_IF}"
   },
-  "8250389386870446316": {
-    "fr": "Historique brut",
-    "en": "Raw history"
-  },
-  "31186525457371282": {
-    "fr": "Chaque mesure et chaque consigne enregistrée",
-    "en": "Every measurement and every setpoint saved"
-  },
-  "8650499415827640724": {
-    "fr": "Type",
-    "en": "Type"
-  },
-  "4219144114605760638": {
-    "fr": "Mesures",
-    "en": "Measurements"
-  },
-  "3069404814865522603": {
-    "fr": "Consignes",
-    "en": "Setpoints"
-  },
-  "1090741562860667739": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
-  },
-  "3717603792840045364": {
-    "fr": "Valeur",
-    "en": "Value"
-  },
-  "3973931101896534797": {
-    "fr": "Date",
-    "en": "Date"
-  },
-  "1785052497460968940": {
-    "fr": "Modifier",
-    "en": "Edit"
-  },
-  "3213135682062096259": {
-    "fr": "Aucune température",
-    "en": "No temperature"
-  },
-  "6192588720783125155": {
-    "fr": "Première page",
-    "en": "First page"
-  },
-  "7552263467224867927": {
-    "fr": "Page précédente",
-    "en": "Previous page"
-  },
-  "1473859770372031045": {
-    "fr": "Page suivante",
-    "en": "Next page"
-  },
-  "4719456209194625968": {
-    "fr": "Mesure",
-    "en": "Measurement"
-  },
-  "3871461229940796048": {
-    "fr": "Valeur ({$INTERPOLATION})",
-    "en": "Value ({$INTERPOLATION})"
-  },
   "4446507310998539994": {
     "fr": "La plus chaude",
     "en": "Hottest"
@@ -1870,22 +1810,6 @@
   "7646430375120621776": {
     "fr": "Moment",
     "en": "Time"
-  },
-  "4098433181436267436": {
-    "fr": "Valeur obligatoire",
-    "en": "Value required"
-  },
-  "3011354989610566206": {
-    "fr": "Entre {$PH} et {$PH_1} {$PH_2}",
-    "en": "Between {$PH} and {$PH_1} {$PH_2}"
-  },
-  "2010510490092568729": {
-    "fr": "Date obligatoire",
-    "en": "Date required"
-  },
-  "2844207811170584090": {
-    "fr": "Supprimer cette température ?",
-    "en": "Delete this temperature?"
   },
   "3630208426772363579": {
     "fr": "{$INTERPOLATION} · Mon profil",
@@ -2315,9 +2239,21 @@
     "fr": "Consignes de la période",
     "en": "Setpoints of the period"
   },
+  "3973931101896534797": {
+    "fr": "Date",
+    "en": "Date"
+  },
   "2077457120564698304": {
     "fr": "Aucune consigne sur la période",
     "en": "No setpoint over the period"
+  },
+  "7552263467224867927": {
+    "fr": "Page précédente",
+    "en": "Previous page"
+  },
+  "1473859770372031045": {
+    "fr": "Page suivante",
+    "en": "Next page"
   },
   "5281137299642331151": {
     "fr": "Boîtiers",
@@ -2386,6 +2322,10 @@
   "9087963924191376133": {
     "fr": "Retirer",
     "en": "Remove"
+  },
+  "8650499415827640724": {
+    "fr": "Type",
+    "en": "Type"
   },
   "7637809747809824801": {
     "fr": "Le nom est obligatoire",
@@ -2991,6 +2931,10 @@
     "fr": "Canaux",
     "en": "Channels"
   },
+  "1090741562860667739": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
+  },
   "1959296520657522910": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Secrets illisibles : modifie le canal pour les saisir à nouveau.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Unreadable secrets: edit the channel to enter them again."
@@ -2998,6 +2942,10 @@
   "580020481274276238": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Tester ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Test "
+  },
+  "1785052497460968940": {
+    "fr": "Modifier",
+    "en": "Edit"
   },
   "1946517034434417806": {
     "fr": "Un e-mail (serveur SMTP) ou un webhook (Discord, Slack, Teams, n8n…) : où envoyer les alertes.",
@@ -3267,9 +3215,17 @@
     "fr": "Toutes les modifications",
     "en": "All changes"
   },
+  "3069404814865522603": {
+    "fr": "Consignes",
+    "en": "Setpoints"
+  },
   "1702229450823028729": {
     "fr": "Bâtiments, étages et salles",
     "en": "Buildings, floors and rooms"
+  },
+  "4219144114605760638": {
+    "fr": "Mesures",
+    "en": "Measurements"
   },
   "6245262151918764849": {
     "fr": "Comptes",
@@ -3638,6 +3594,10 @@
   "5766119186325052674": {
     "fr": "Celui de ThermoBox.",
     "en": "The ThermoBox one."
+  },
+  "4719456209194625968": {
+    "fr": "Mesure",
+    "en": "Measurement"
   },
   "2259603622103774000": {
     "fr": "Réglages du serveur enregistrés",
