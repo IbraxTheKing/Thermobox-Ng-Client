@@ -916,3 +916,47 @@
 @keyframes wf-flyout-combo { from { opacity: 0; transform: scaleY(.6); } 40% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tb-flyout { animation-duration: 1ms !important; } }
 :root[data-motion="off"] .tb-flyout { animation-duration: 1ms !important; }
+
+/* ============================== Surfaces in Acrylic (Préférences › Surfaces en Acrylic)
+
+   The cards, lists, tables, search boxes and panels of the page as the surfaces of WinUI 3 on
+   Acrylic: the page behind them blurred and lit, a light tint of the theme, the grain of the
+   Acrylic, a hairline lit from above. The page itself stays painted; only the surfaces are glass.
+   Off with « Effets de transparence » (data-blur="off": no backdrop-filter at all). */
+
+:root[data-desktop="windows"][data-surfaces="acrylic"] {
+    --wf-acrylic-surface: rgb(252 252 252 / .62);
+    --wf-acrylic-field: rgb(255 255 255 / .55);
+    --wf-acrylic-line: rgb(255 255 255 / .7);
+    --wf-acrylic-edge: rgb(0 0 0 / .08);
+    --wf-acrylic-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-desktop="windows"][data-surfaces="acrylic"][data-theme="dark"] {
+    --wf-acrylic-surface: rgb(44 44 44 / .58);
+    --wf-acrylic-field: rgb(255 255 255 / .06);
+    --wf-acrylic-line: rgb(255 255 255 / .09);
+    --wf-acrylic-edge: rgb(0 0 0 / .3);
+}
+:root[data-desktop="windows"][data-surfaces="acrylic"]:not([data-blur="off"]) :is(.tb-panel, .tb-card, .tb-list-group, .tb-table, .tb-stat, .tb-user, .tb-tree-rooms, .tb-rooms-side, .tb-filters, .tb-lights, .tb-banner:not(.tb-banner-info), .tb-box, .tb-segmented, .tb-search > .tb-input, .tb-setpoint-options, .tb-empty) {
+    border-color: var(--wf-acrylic-line);
+    border-bottom-color: var(--wf-acrylic-edge);
+    background-color: var(--wf-acrylic-surface);
+    background-image: var(--wf-acrylic-noise);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    backdrop-filter: blur(30px) saturate(150%);
+}
+/* A surface inside another: the outer one is the glass, the inner one only lighter */
+:root[data-desktop="windows"][data-surfaces="acrylic"]:not([data-blur="off"]) :is(.tb-panel, .tb-card, .tb-stat) :is(.tb-table, .tb-list-group, .tb-segmented, .tb-setpoint-options, .tb-box) {
+    background-image: none;
+    background-color: var(--wf-acrylic-field);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+/* The text boxes and the combo boxes of the page: their fill a veil on the glass */
+:root[data-desktop="windows"][data-surfaces="acrylic"]:not([data-blur="off"]) :is(.tb-input, .tb-select):not(:focus) { background-color: var(--wf-acrylic-field); }
+/* The room cards of the overview keep the colour of their room (Maison), seen through */
+:root[data-desktop="windows"][data-surfaces="acrylic"]:not([data-blur="off"]) tb-room-card > :first-child {
+    background-image: var(--wf-acrylic-noise);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    backdrop-filter: blur(30px) saturate(150%);
+}
