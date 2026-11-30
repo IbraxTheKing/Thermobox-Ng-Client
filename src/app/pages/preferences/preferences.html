@@ -251,6 +251,24 @@
     </section>
   }
 
+  <!-- Desktop apps: their updates (core/app-update.ts) -->
+  @if (appUpdate.supported()) {
+    <section class="tb-panel tb-pref-group" aria-labelledby="tb-pref-updates">
+      <h2 i18n class="tb-pref-heading" id="tb-pref-updates">Mises à jour</h2>
+      <div class="tb-prefs">
+        <tb-app-update-row />
+        <div class="tb-pref">
+          <span class="tb-section-icon"><i class="pi pi-flag"></i></span>
+          <div class="tb-pref-text">
+            <strong i18n>Recevoir les préversions</strong>
+            <span i18n class="tb-muted">Les bêtas, les versions candidates (RC) et les nightlies, avant la version stable : les nouveautés plus tôt, avec plus de risques de bugs.</span>
+          </div>
+          <tb-switch [checked]="updates.prereleases()" (checkedChange)="prefs.prereleases.set($event)" i18n-label label="Recevoir les préversions" />
+        </div>
+      </div>
+    </section>
+  }
+
   <section class="tb-panel tb-pref-group" aria-labelledby="tb-pref-misc">
     <h2 i18n class="tb-pref-heading" id="tb-pref-misc">Divers</h2>
     <!-- Versions, repositories and credits (also behind « Plus » on phones); not in the settings of

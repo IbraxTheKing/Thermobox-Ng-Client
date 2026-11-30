@@ -32,6 +32,8 @@ interface Stored {
   notifyRooms?: NotifyRooms;
   /** Language of the app (core/i18n.ts reads it before the app starts). */
   language?: LanguageChoice;
+  /** Desktop apps: also offer the prereleases of the client (beta, RC, nightly) as updates. */
+  prereleases?: boolean;
 }
 
 /** Rooms followed by the notifications of the setpoint. */
@@ -87,6 +89,8 @@ export class PreferencesService {
   readonly notifyRooms = signal<NotifyRooms>(this.stored.notifyRooms ?? 'favorites');
   /** Language: the system's (French if it is French, English otherwise), or a chosen one. */
   readonly language = signal<LanguageChoice>(this.stored.language ?? 'auto');
+  /** Unset: as the client installed (a prerelease keeps receiving them). */
+  readonly prereleases = signal<boolean | null>(this.stored.prereleases ?? null);
 
   /** The system asks for less motion: no transitions between pages, nothing slides or pops. */
   readonly reducedMotion = signal(this.motionQuery.matches);
@@ -123,6 +127,7 @@ export class PreferencesService {
         notifications: this.notifications(),
         notifyRooms: this.notifyRooms(),
         language: this.language(),
+        prereleases: this.prereleases() ?? undefined,
       } satisfies Stored);
       // Only what changed here: a reload from another window writes nothing back
       if (json === this.written) return;
@@ -164,6 +169,7 @@ export class PreferencesService {
     if (p.seasons != null) this.seasons.set(p.seasons);
     if (p.notifications != null) this.notifications.set(p.notifications);
     if (p.notifyRooms) this.notifyRooms.set(p.notifyRooms);
+    if (p.prereleases != null) this.prereleases.set(p.prereleases);
     // Another window changed the language: this one starts again in it
     if (p.language && p.language !== this.language()) location.reload();
   }

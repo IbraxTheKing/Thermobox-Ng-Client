@@ -16,6 +16,9 @@ import { AccentService, DEFAULT_SWATCH, PALETTES, swatch } from '../../core/acce
 import { locale } from '../../core/i18n';
 import { OnboardingService } from '../../core/onboarding';
 import { TrPipe } from '../../ui/tr.pipe';
+import { AppUpdateService } from '../../core/app-update';
+import { ClientUpdateService } from '../../core/client-update';
+import { TbAppUpdateRow } from '../../ui/app-update';
 import { ToastService } from '../../core/messages';
 import { TARGET } from '../../../platforms/current';
 
@@ -26,7 +29,7 @@ import { TARGET } from '../../../platforms/current';
  */
 @Component({
   selector: 'tb-preferences',
-  imports: [TrPipe, TbSwitch, RouterLink, NgTemplateOutlet, NgComponentOutlet, DatePipe],
+  imports: [TrPipe, TbSwitch, RouterLink, NgTemplateOutlet, NgComponentOutlet, DatePipe, TbAppUpdateRow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './preferences.html',
 })
@@ -39,6 +42,8 @@ export class PreferencesPage {
   protected readonly accent = inject(AccentService);
   protected readonly features = inject(ServerFeaturesService);
   protected readonly desktop = inject(DesktopService);
+  protected readonly appUpdate = inject(AppUpdateService);
+  protected readonly updates = inject(ClientUpdateService);
   /** What this platform adds (platforms/<name>/: TARGET). */
   protected readonly appearanceRows = TARGET.appearanceRows;
   protected readonly preferenceGroups = TARGET.preferenceGroups;

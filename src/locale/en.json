@@ -115,6 +115,10 @@
     "fr": "Élément introuvable",
     "en": "Item not found"
   },
+  "7900635229802726029": {
+    "fr": "La mise à jour n'a pas pu être installée",
+    "en": "The update could not be installed"
+  },
   "4343556618804450079": {
     "fr": "Limite de requêtes GitHub atteinte, réessayez plus tard",
     "en": "GitHub request limit reached, try again later"
@@ -2051,6 +2055,18 @@
     "fr": "Favoris",
     "en": "Favourites"
   },
+  "1210526375101082699": {
+    "fr": "Mises à jour",
+    "en": "Updates"
+  },
+  "585968510944407835": {
+    "fr": "Recevoir les préversions",
+    "en": "Receive prereleases"
+  },
+  "6309736743456489049": {
+    "fr": "Les bêtas, les versions candidates (RC) et les nightlies, avant la version stable : les nouveautés plus tôt, avec plus de risques de bugs.",
+    "en": "Betas, release candidates (RC) and nightlies, before the stable version: new features sooner, with a higher risk of bugs."
+  },
   "7522974210957794701": {
     "fr": "Divers",
     "en": "Other"
@@ -3271,10 +3287,6 @@
     "fr": "Style",
     "en": "Style"
   },
-  "1210526375101082699": {
-    "fr": "Mises à jour",
-    "en": "Updates"
-  },
   "2272120300351402791": {
     "fr": "Mots de passe",
     "en": "Passwords"
@@ -4098,6 +4110,50 @@
   "2181042333039871943": {
     "fr": "Oublier",
     "en": "Forget"
+  },
+  "4059478665321993397": {
+    "fr": "Nouvelle version de Thermobox : {$INTERPOLATION}",
+    "en": "New version of Thermobox: {$INTERPOLATION}"
+  },
+  "8638300589309647783": {
+    "fr": "Téléchargement…{$INTERPOLATION}",
+    "en": "Downloading…{$INTERPOLATION}"
+  },
+  "5792688593391181551": {
+    "fr": "Installation, Thermobox va redémarrer…",
+    "en": "Installing, Thermobox will restart…"
+  },
+  "4109601293538653436": {
+    "fr": "Plus tard",
+    "en": "Later"
+  },
+  "7870061657882297765": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installer et redémarrer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Install and restart"
+  },
+  "3832733850129218787": {
+    "fr": "Version {$INTERPOLATION} disponible",
+    "en": "Version {$INTERPOLATION} available"
+  },
+  "4535191472980782678": {
+    "fr": "Mises à jour de l'application",
+    "en": "App updates"
+  },
+  "3603196079867627679": {
+    "fr": "Recherche…",
+    "en": "Checking…"
+  },
+  "2136375339686899012": {
+    "fr": "À jour · vérifié le {$INTERPOLATION}",
+    "en": "Up to date · checked on {$INTERPOLATION}"
+  },
+  "2072070052860467907": {
+    "fr": "Vérifiées au démarrage, puis une fois par jour.",
+    "en": "Checked at startup, then once a day."
+  },
+  "421348208037156113": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Rechercher",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Check now"
   },
   "16694699619925492": {
     "fr": "Graphique des températures",

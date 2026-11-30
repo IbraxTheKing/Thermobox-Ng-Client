@@ -13,6 +13,7 @@ import { AccentService } from './core/accent';
 import { ServerFeaturesService } from './services/server-features.service';
 import { TbConfirm, TbToasts } from './ui/hosts';
 import { DesktopService } from './core/desktop';
+import { AppUpdateService } from './core/app-update';
 import { TbSheet } from './ui/sheet';
 import { NgComponentOutlet } from '@angular/common';
 import { TARGET } from '../platforms/current';
@@ -77,6 +78,8 @@ export class App {
     inject(WindowColorService).start();
     // Desktop app (Tauri): menu bar of macOS, links in the browser (platforms/desktop/)
     inject(DesktopService).start();
+    // Desktop apps: their updates, checked at the start then once a day (core/app-update.ts)
+    void inject(AppUpdateService).start();
     // Apps: notifications of the setpoint (Préférences turns them on)
     inject(NotificationService).start();
     // The pages of the app (its side bar, the Acrylic of Windows around it) or those around it
