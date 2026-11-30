@@ -32,6 +32,7 @@ import { TbPhotoImg } from '../../ui/photo';
 import { ShownCount, TbMore } from '../../ui/more';
 import { TbDial } from '../../ui/dial';
 import { TrPipe } from '../../ui/tr.pipe';
+import { TbDeviceView } from './device-view';
 
 /** One colour per box or room, defined by the theme (light and dark differ). */
 const PALETTE = Array.from({ length: 8 }, (_, i) => `--tb-series-${i + 1}`);
@@ -48,7 +49,7 @@ const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
  */
 @Component({
   selector: 'tb-room-page',
-  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore],
+  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './room.html',
 })
@@ -313,6 +314,12 @@ export class RoomPage implements OnDestroy {
     return this.hierarchy.detail(id, quiet);
   }
 
+  /** The box was renamed or moved (device-view.ts): read again. */
+  protected reload(): void {
+    const id = this.detail()?.element.id;
+    if (id != null) void this.refresh(id, true);
+  }
+
   /** Back to where we came from (the dashboard card returns to its place), else to the dashboard. */
   protected back(e?: Event): void {
     e?.preventDefault();
@@ -426,7 +433,8 @@ export class RoomPage implements OnDestroy {
 
   private async loadHistory(): Promise<void> {
     const e = this.element();
-    if (!e) return;
+    // A box draws its own curves (device-view.ts)
+    if (!e || e.kind === 'DEVICE') return;
     const start = new Date(this.start());
     const end = new Date(this.end());
     if (isNaN(start.getTime()) || isNaN(end.getTime()) || start >= end) {

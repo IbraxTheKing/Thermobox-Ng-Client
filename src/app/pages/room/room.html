@@ -9,6 +9,10 @@
 
 @if (detail(); as d) {
   @let e = d.element;
+  @if (e.kind === 'DEVICE') {
+  <!-- A box: its own page (device-view.ts) -->
+  <tb-device-view [detail]="d" (changed)="reload()" (back)="back($event)" />
+  } @else {
   <header class="tb-page-head" data-flip="room-head">
     <a href="/app/overview" class="tb-btn tb-icon tb-flat tb-back" i18n-title title="Retour" i18n-aria-label aria-label="Retour" (click)="back($event)"><i class="pi pi-arrow-left"></i></a>
     <div class="tb-page-title">
@@ -345,6 +349,7 @@
       }
     </div>
   </div>
+  }
 } @else if (!missing()) {
   <div class="tb-page-head"><div class="tb-page-title"><span i18n class="tb-eyebrow">Chargement…</span><h1 class="tb-waiting-title">&nbsp;</h1></div></div>
   <div class="tb-hero">

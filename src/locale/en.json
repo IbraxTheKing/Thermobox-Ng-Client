@@ -2187,6 +2187,122 @@
     "fr": "Es-tu sûr ? Cette action est irréversible.",
     "en": "Are you sure? This cannot be undone."
   },
+  "5424978164501983823": {
+    "fr": "à l'instant",
+    "en": "just now"
+  },
+  "4151022226823155377": {
+    "fr": "il y a {$PH} min",
+    "en": "{$PH} min ago"
+  },
+  "7054443706144744682": {
+    "fr": "il y a {$PH} h",
+    "en": "{$PH} h ago"
+  },
+  "8967138241485980431": {
+    "fr": "il y a {$PH} j",
+    "en": "{$PH} d ago"
+  },
+  "7292948510706319360": {
+    "fr": "Emplacement",
+    "en": "Location"
+  },
+  "6909885285127467295": {
+    "fr": "Boîtier",
+    "en": "Box"
+  },
+  "3076795451960755370": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Renommer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Rename"
+  },
+  "19955019046386094": {
+    "fr": "Supprimer le boîtier",
+    "en": "Delete the box"
+  },
+  "4042881005456276773": {
+    "fr": "Aucune mesure reçue",
+    "en": "No measurement received"
+  },
+  "7686066432652036052": {
+    "fr": "En ligne",
+    "en": "Online"
+  },
+  "2352444693679294353": {
+    "fr": "Dernière mesure",
+    "en": "Last measurement"
+  },
+  "533364270770659266": {
+    "fr": "Consigne de la salle",
+    "en": "Setpoint of the room"
+  },
+  "8142874177184348276": {
+    "fr": "Identifiant",
+    "en": "Identifier"
+  },
+  "4454062642740536540": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Minimum",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Minimum"
+  },
+  "5471529299189080139": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Maximum",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Maximum"
+  },
+  "708110806364546718": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Moyenne",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Average"
+  },
+  "5401348194682390663": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Écart avec la salle",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Gap with the room"
+  },
+  "1814166594178156187": {
+    "fr": "Courbe",
+    "en": "Curve"
+  },
+  "6443146503726107702": {
+    "fr": "Température du boîtier, moyenne de sa salle et consigne",
+    "en": "Temperature of the box, average of its room and setpoint"
+  },
+  "5716937607019834264": {
+    "fr": "Aucune mesure sur la période.",
+    "en": "No measurement over the period."
+  },
+  "4029048439613612177": {
+    "fr": "Renommer le boîtier",
+    "en": "Rename the box"
+  },
+  "7953105106224297082": {
+    "fr": "Aucune (détaché)",
+    "en": "None (detached)"
+  },
+  "8260683089122244655": {
+    "fr": "Ses mesures compteront dans la salle choisie et il recevra sa consigne.",
+    "en": "Its measurements will count in the room chosen and it will receive its setpoint."
+  },
+  "2887229103754366767": {
+    "fr": "Moyenne de la salle",
+    "en": "Average of the room"
+  },
+  "3779872157385342432": {
+    "fr": "Boîtier renommé « {$PH} »",
+    "en": "Box renamed “{$PH}”"
+  },
+  "8142742327427688715": {
+    "fr": "Boîtier détaché",
+    "en": "Box detached"
+  },
+  "2915081217387266392": {
+    "fr": "Boîtier rattaché",
+    "en": "Box attached"
+  },
+  "2715794548678487768": {
+    "fr": "Supprimer « {$PH} » avec tout son historique ? S'il envoie encore des mesures, il réapparaîtra non rattaché.",
+    "en": "Delete “{$PH}” with all its history? If it still sends measurements, it will come back unattached."
+  },
+  "1134658022019311752": {
+    "fr": "Boîtier supprimé",
+    "en": "Box deleted"
+  },
   "4276265612180962288": {
     "fr": "Cet élément n'existe pas ou a été supprimé.",
     "en": "This item does not exist or has been deleted."
@@ -2194,10 +2310,6 @@
   "5662467722633842764": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retour aux bâtiments et salles",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back to buildings and rooms"
-  },
-  "7292948510706319360": {
-    "fr": "Emplacement",
-    "en": "Location"
   },
   "5859383440284818980": {
     "fr": "Contient",
@@ -2350,10 +2462,6 @@
   "9115103014226097531": {
     "fr": "Moyenne du bâtiment",
     "en": "Average of the building"
-  },
-  "2887229103754366767": {
-    "fr": "Moyenne de la salle",
-    "en": "Average of the room"
   },
   "8142135470871835095": {
     "fr": "Consigne de {$PH} {$PH_1} enregistrée",
@@ -4047,10 +4155,6 @@
     "fr": "Étage",
     "en": "Floor"
   },
-  "6909885285127467295": {
-    "fr": "Boîtier",
-    "en": "Box"
-  },
   "4584891950177848495": {
     "fr": "un bâtiment",
     "en": "a building"
@@ -5147,6 +5251,38 @@
     "fr": "aucun changement",
     "en": "no change"
   },
+  "8868803404274120738": {
+    "fr": "Changer de salle",
+    "en": "Change room"
+  },
+  "8871327039299256208": {
+    "fr": "Rattacher",
+    "en": "Attach"
+  },
+  "8854396703216426514": {
+    "fr": "Silencieux depuis ",
+    "en": "Silent for "
+  },
+  "7917952680535711969": {
+    "fr": "Plus d'un degré d'écart en moyenne : le capteur dérive peut-être, ou il est mal placé.",
+    "en": "More than one degree apart on average: the sensor may be drifting, or badly placed."
+  },
+  "3155630976695878416": {
+    "fr": "En moyenne sur la période.",
+    "en": "On average over the period."
+  },
+  "3310144939158449925": {
+    "fr": "Seul boîtier de la salle.",
+    "en": "Only box of the room."
+  },
+  "8532774601575712800": {
+    "fr": "Pas de salle.",
+    "en": "No room."
+  },
+  "4226205294408031897": {
+    "fr": "Rattacher à une salle",
+    "en": "Attach to a room"
+  },
   "4431218269864510098": {
     "fr": "au-dessus",
     "en": "above"
@@ -5182,10 +5318,6 @@
   "2034198357242213770": {
     "fr": "Consigne héritée de « {name} »",
     "en": "Setpoint inherited from “{name}”"
-  },
-  "533364270770659266": {
-    "fr": "Consigne de la salle",
-    "en": "Setpoint of the room"
   },
   "5583621315025727357": {
     "fr": "Historique de ",
