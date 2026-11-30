@@ -10,10 +10,13 @@ export const COMMIT_CLIENT: string = typeof THERMOBOX_COMMIT === 'string' ? THER
 const RANKS: Record<string, number> = { nightly: 0, alpha: 1, beta: 2, rc: 3 };
 
 /**
- * Version number of ThermoBox, same logic as the server (common/update/Version.kt):
+ * Version number, of the client and of the ThermoBox server (common/update/Version.kt):
  * `YY.MM.PATCH`, maybe followed by a prerelease (`-nightly.N`, `-beta.N`, `-rc.N`, or
- * `-nightly-N`), `v` prefix accepted. A monthly series (`26.11`): its versions are compatible with
- * each other, the update from one to another is a patch.
+ * `-nightly-N`), `v` prefix accepted.
+ * - The server: a monthly series (`26.11`) whose versions are compatible with each other, the
+ *   update from one to another is a patch (corrective), a new series a feature update.
+ * - The client is a rolling release: PATCH counts every update of the month, fixes and features
+ *   alike (26.12.0, 26.12.1… then 27.01.0); its updates have no type.
  */
 export class Version {
   private constructor(
@@ -48,11 +51,6 @@ export class Version {
 
   sameSeries(other: Version): boolean {
     return this.year === other.year && this.month === other.month;
-  }
-
-  /** Update from [installed]: a patch within the same series, a feature update otherwise. */
-  typeFrom(installed: Version | null): 'PATCH' | 'FEATURE' {
-    return installed && this.sameSeries(installed) ? 'PATCH' : 'FEATURE';
   }
 
   compare(o: Version): number {

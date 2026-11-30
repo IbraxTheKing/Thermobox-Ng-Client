@@ -6,6 +6,7 @@ import { Capacitor } from '@capacitor/core';
 import { firstValueFrom } from 'rxjs';
 
 import { ServerService } from './api.config';
+import { isMissingRoute } from './api-version';
 import { AuthService } from './auth';
 import { PreferencesService } from './preferences';
 import { DesktopService } from './desktop';
@@ -148,7 +149,7 @@ export class NotificationService {
       // The first time: from now on, not what happened before the notifications were on
       if (since) await this.notify(r.events);
     } catch (e) {
-      if (e instanceof HttpErrorResponse && (e.status === 404 || e.status === 405)) {
+      if (isMissingRoute(e)) {
         this.supported.set(false);
         this.stop();
       }

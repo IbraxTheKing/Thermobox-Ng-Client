@@ -1,10 +1,11 @@
-import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { ServerService, errorMessage } from '../core/api.config';
 import { onAccountChange } from '../core/auth';
 import { DISCRETE } from '../core/http';
+import { isMissingRoute } from '../core/api-version';
 import {
   AlertChannel,
   AlertChannelRequest,
@@ -84,7 +85,7 @@ export class AlertStore {
       this.available.set(true);
       this.error.set(null);
     } catch (e) {
-      if (e instanceof HttpErrorResponse && (e.status === 404 || e.status === 405)) this.available.set(false);
+      if (isMissingRoute(e)) this.available.set(false);
       else this.error.set(errorMessage(e));
     } finally {
       this.loading.set(false);
@@ -160,7 +161,7 @@ export class AlertStore {
       return rooms;
     } catch (e) {
       // An unknown rule answers 404 too: told apart by the rule being in the list
-      if (e instanceof HttpErrorResponse && (e.status === 404 || e.status === 405) && this.rules().some((r) => r.id === id)) {
+      if (isMissingRoute(e) && this.rules().some((r) => r.id === id)) {
         this.ruleRoomsAvailable.set(false);
         return null;
       }

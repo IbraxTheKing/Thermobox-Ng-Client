@@ -47,7 +47,7 @@
         <span class="tb-list-icon"><i class="pi pi-cloud-download"></i></span>
         <span class="tb-list-text">
           <strong>{{ updateClient.installed ? ('Nouvelle version du client' | tr) : ('Dernière version publiée du client' | tr) }}</strong>
-          <span class="tb-muted">{{ d.title }}@if (updateClient.installed) { · {{ updateType(d.type) }} }</span>
+          <span class="tb-muted">{{ d.title }}</span>
         </span>
         <span class="tb-about-version">{{ d.version.tag }}</span>
         <i class="pi pi-external-link tb-list-continuation"></i>
