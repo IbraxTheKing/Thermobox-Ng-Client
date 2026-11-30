@@ -83,6 +83,18 @@ servers:
 
 The server is asked again at each login (it may have been updated since).
 
+**Client ahead of the server.** The client often comes out before the server version that brings
+the routes it uses. A feature that needs such a route is hidden, not shown as broken:
+
+- when the server lists it in `features` of `GET /api/v2/server` (`ServerFeaturesService.has`,
+  e.g. `user-import`, `server-name`), it is offered; otherwise not;
+- a route the server does not have answers 404 (or 405): the page or the action is then hidden
+  (`isMissingRoute`, in `src/app/core/api-version.ts`), as the alerts, the log and the notifications
+  already do.
+
+A new feature of the client follows one of these two rules, and the server adds its name to
+`FEATURES` (`ServerResource.kt`) when it publishes the route.
+
 ## Requirements
 
 - Node ≥ 22.22.3 (or 24) and npm
@@ -136,16 +148,26 @@ after a failure.
 
 ## Versions
 
-The client follows **the same numbering as the ThermoBox server**: `YY.MM.PATCH`, maybe followed by
-a prerelease.
+The client is a **rolling release**: one line of versions, each one replacing the previous. The
+numbers look like the server's, `YY.MM.PATCH` maybe followed by a prerelease, but they do not mean
+the same thing:
 
-| Version            | What it is                                                                   |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `26.11.0`          | stable, first version of the November 2026 series                            |
-| `26.11.1`          | patch of the series (**patch** update, compatible)                           |
-| `26.12.0`          | next series (**feature** update)                                             |
-| `26.12.0-beta.1`   | beta of the next series, then `-rc.1`…                                       |
-| `26.12.0-nightly.3`| built every night from the `dev` branch                                      |
+- `YY.MM` is the month the version came out in, not a series kept compatible with a server;
+- `PATCH` counts the updates of that month, **fixes and new features alike**: there are no more
+  corrective and feature updates for the client, only the next version;
+- the first version of a month is `YY.MM.0`, even when the month before had no version.
+
+| Version             | What it is                                                                  |
+| ------------------- | --------------------------------------------------------------------------- |
+| `26.12.0`           | stable, first version of December 2026                                      |
+| `26.12.1`           | next version of December, with fixes and/or features                        |
+| `27.01.0`           | first version of January 2027                                               |
+| `26.12.1-beta.1`    | beta of the next version, then `-rc.1`…                                     |
+| `26.12.1-nightly.3` | built every night from the `dev` branch                                     |
+
+The client does not follow the server's versions: it is usually **ahead of the server**, and may
+already use API routes that the server has not published yet. What a server does not offer is
+hidden (see below), so any client works with any server it supports.
 
 **The version comes from GitHub, not from `package.json`** (which stays at `0.0.0`): `npm run build`
 (`scripts/build.mjs`) writes into the client
@@ -157,8 +179,7 @@ a prerelease.
 and the commit being built. `ng serve` and `ng build` alone give `dev`.
 
 The **About** page shows this version and reads the GitHub releases of the repository: it points out
-a newer version (stable, or also the prereleases when the client is one), patch or feature depending
-on the series, like the update system of the server.
+a newer version (stable, or also the prereleases when the client is one).
 
 ### Publishing (GitHub Actions)
 
@@ -166,13 +187,18 @@ Same workflows as the server (`.github/workflows`):
 
 - **Release assets** (`release.yml`): publishing a release by hand on GitHub (tag `26.11.0`…)
   attaches `thermobox-ng-client-<version>.zip`, the client built from that tag with its version
-- **Beta / RC** (`prerelease.yml`): started by hand (Actions tab); numbers the next series
-  (`26.12.0-beta.N`, `-rc.N`) from the last stable, builds the chosen branch, creates the pre-release
-- **Nightly** (`nightly.yml`): every night, builds `dev/<series>`, else `dev`, and publishes
-  `<series>.0-nightly.N` when there are new commits. The cron only reads the file on the default
+- **Beta / RC** (`prerelease.yml`): started by hand (Actions tab); numbers the next version
+  (`26.12.1-beta.N`, `-rc.N`) from the last stable, builds the chosen branch, creates the pre-release
+- **Nightly** (`nightly.yml`): every night, builds `dev/<YY.MM>`, else `dev`, and publishes
+  `<next version>-nightly.N` when there are new commits. The cron only reads the file on the default
   branch (`main`)
+
+The next version is given by `scripts/next-version.sh`: the patch after the last stable when it is
+of the current month (`26.12.0` → `26.12.1`), else `YY.MM.0` of the current month (`27.01.0`).
 - **Desktop apps** (`desktop.yml`): the Windows, macOS and Linux apps, added to each of these
-  releases (and built on each change of `src-tauri/`); see [docs/desktop.md](docs/desktop.md)
+  releases (and built on each change of `src-tauri/`); see [docs/desktop.md](docs/desktop.md). They
+  update themselves from these releases (signed files and `latest.json`, once the signing key is
+  set up: [docs/desktop.md](docs/desktop.md#updates-from-the-app))
 
 ## Production
 

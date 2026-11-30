@@ -11,6 +11,8 @@ import { ServerService } from '../../core/api.config';
 import { UpdatesState } from '../../models/models';
 import { UpdateService } from '../../services/update.service';
 import { ClientUpdateService } from '../../core/client-update';
+import { AppUpdateService } from '../../core/app-update';
+import { TbAppUpdateRow } from '../../ui/app-update';
 import { COMMIT_CLIENT, VERSION_CLIENT } from '../../core/version';
 import { AuthService } from '../../core/auth';
 import { DesktopService } from '../../core/desktop';
@@ -29,7 +31,7 @@ interface Link {
  */
 @Component({
   selector: 'tb-about',
-  imports: [TrPipe, TbServerLogo, NgTemplateOutlet],
+  imports: [TrPipe, TbServerLogo, NgTemplateOutlet, TbAppUpdateRow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './about.html',
 })
@@ -53,10 +55,22 @@ export class AboutPage {
     else void this.router.navigateByUrl('/login');
   }
 
+  /** The web, in the app: a back button in the head of the page. */
+  protected readonly webBack = this.platform.platform === 'web' && !this.desktop.active;
+
+  /** Back to the page before, or Préférences when About was opened directly. */
+  protected backInApp(e: Event): void {
+    e.preventDefault();
+    const state = this.location.getState() as { navigationId?: number } | null;
+    if (state?.navigationId && state.navigationId > 1) this.location.back();
+    else void this.router.navigateByUrl('/app/preferences');
+  }
+
   /** GitHub tag that was built (scripts/build.mjs), "dev" in development. */
   protected readonly versionClient = VERSION_CLIENT;
   protected readonly commitClient = COMMIT_CLIENT;
   protected readonly updateClient = inject(ClientUpdateService);
+  protected readonly appUpdate = inject(AppUpdateService);
   protected readonly versionAngular = VERSION.full;
   protected readonly platformName = this.desktop.active
     ? `Application ${this.desktop.name()}`
@@ -124,10 +138,6 @@ export class AboutPage {
         /* web */
       }
     }
-  }
-
-  protected updateType(t: string): string {
-    return t === 'PATCH' ? 'corrective' : 'fonctionnelle';
   }
 
   protected channel(c: string | undefined): string {

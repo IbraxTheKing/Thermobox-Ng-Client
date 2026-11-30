@@ -1,6 +1,7 @@
 import { Injectable, computed } from '@angular/core';
 
 import { TauriDesktopService } from '../desktop/desktop.service';
+import { startMouseWheel } from './wheel';
 
 /**
  * The macOS app: the settings are only in the menu bar (Thermobox › Réglages…, ⌘,), in a window
@@ -21,6 +22,8 @@ export class MacDesktopService extends TauriDesktopService {
   override start(): void {
     super.start();
     this.fillSliders();
+    // The wheel of a mouse scrolls, as the trackpad (wheel.ts)
+    startMouseWheel();
     // The links to « À propos » of the page (the login page, Préférences): the panel instead
     this.doc.addEventListener(
       'click',

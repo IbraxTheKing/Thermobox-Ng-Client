@@ -4,6 +4,9 @@ import { Router } from '@angular/router';
 import { TARGET } from '../../platforms/current';
 import { AuthService } from './auth';
 
+/** Progress of an update of the app: the download (bytes), then its installation. */
+export type AppUpdateProgress = { event: 'started'; total: number | null } | { event: 'progress'; received: number } | { event: 'installing' };
+
 /** A notification of the system: its title, its text. */
 export interface SystemNotification {
   title: string;
@@ -71,6 +74,25 @@ export class DesktopService {
   async notificationPermission(ask: boolean): Promise<boolean> {
     void ask;
     return false;
+  }
+
+  /**
+   * How the app updates itself ('app', 'nsis', 'appimage', 'deb', 'rpm'); null when it cannot (the
+   * web, the mobile apps, a desktop build without its signing key).
+   */
+  async updaterSupport(): Promise<string | null> {
+    return null;
+  }
+
+  /** The release [tag] for this system: its version, null when it has no file for it. */
+  async updaterCheck(tag: string): Promise<string | null> {
+    void tag;
+    return null;
+  }
+
+  /** Installs what [updaterCheck] found, then the app starts again. */
+  async updaterInstall(progress: (p: AppUpdateProgress) => void): Promise<void> {
+    void progress;
   }
 
   /** An image of a ThermoBox server for an <img src>: the address itself. */

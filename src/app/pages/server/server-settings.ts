@@ -16,70 +16,68 @@ import { TrPipe } from '../../ui/tr.pipe';
   imports: [TrPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="tb-panel tb-pref-server">
-    <div class="tb-prefs">
-      @if (features.nameable()) {
-        <form class="tb-pref tb-pref-name" (submit)="saveName($event)">
-          <span class="tb-section-icon"><i class="pi pi-tag"></i></span>
-          <div class="tb-pref-text">
-            <label i18n for="tb-server-name"><strong>Nom du serveur</strong></label>
-            <span i18n class="tb-muted">
-              Affiché à la place de son adresse dans la liste des comptes de chacun, sur la page de connexion, dans le titre de la fenêtre et des notifications. Vide : son adresse.
-            </span>
-            <div class="tb-name-row">
+    <form class="tb-panel tb-server-settings" (submit)="save($event)">
+      <div class="tb-prefs">
+        @if (features.nameable()) {
+          <div class="tb-pref tb-setting">
+            <span class="tb-section-icon"><i class="pi pi-tag"></i></span>
+            <div class="tb-pref-text">
+              <label i18n for="tb-server-name"><strong>Nom du serveur</strong></label>
+              <span i18n class="tb-muted">Affiché à la place de son adresse dans les comptes, sur la page de connexion, dans le titre de la fenêtre et les notifications. Vide : son adresse.</span>
+              @if (nameError(); as e) { <span class="tb-field-error">{{ e }}</span> }
+            </div>
+            <div class="tb-setting-control">
               <input id="tb-server-name" class="tb-input" maxlength="60" autocomplete="off" i18n-placeholder placeholder="Ex. : Siège social, Maison…"
                      [value]="name()" (input)="name.set($any($event.target).value)" />
-              <button i18n type="submit" class="tb-btn" [disabled]="nameSaving() || !nameChanged()">Enregistrer</button>
             </div>
-            @if (nameError(); as e) { <span class="tb-field-error">{{ e }}</span> }
           </div>
-        </form>
-      }
-      <div class="tb-pref tb-pref-logo">
-        <span class="tb-server-logo-preview">
-          @if (features.logo(); as l) { <img [src]="l" i18n-alt alt="Logo du serveur" /> } @else { <i class="pi pi-server"></i> }
-        </span>
-        <div class="tb-pref-text">
-          <strong i18n>Logo</strong>
-          <span i18n class="tb-muted">{{ logoSource() }} Affiché à côté du serveur dans la liste des comptes de chacun.</span>
-        </div>
-        <div class="tb-pref-actions">
-          <label i18n class="tb-btn tb-tonal" [class.tb-disabled]="logoSaving()">
-            <i class="pi pi-upload"></i>Changer
-            <input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml" hidden [disabled]="logoSaving()" (change)="changeLogo($event)" />
-          </label>
-          @if (features.info()?.logoSource === 'custom') {
-            <button i18n type="button" class="tb-btn tb-flat" [disabled]="logoSaving()" (click)="resetLogo()">Automatique</button>
-          }
-        </div>
-      </div>
-      <form class="tb-pref tb-pref-limits" (submit)="saveLimits($event)">
-        <span class="tb-section-icon"><i class="pi pi-sliders-h"></i></span>
-        <div class="tb-pref-text">
-          <strong i18n>Températures acceptées</strong>
-          <span i18n class="tb-muted">
-            Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée.
+        }
+        <div class="tb-pref tb-setting">
+          <span class="tb-section-icon tb-server-logo-preview">
+            @if (features.logo(); as l) { <img [src]="l" i18n-alt alt="Logo du serveur" /> } @else { <i class="pi pi-server"></i> }
           </span>
-          <div class="tb-limits">
+          <div class="tb-pref-text">
+            <strong i18n>Logo</strong>
+            <span i18n class="tb-muted">{{ logoSource() }} Affiché à côté du serveur dans les comptes. PNG, JPEG, GIF ou SVG, 5 Mo au plus.</span>
+          </div>
+          <div class="tb-setting-control">
+            @if (features.info()?.logoSource === 'custom') {
+              <button i18n type="button" class="tb-btn tb-flat" [disabled]="logoSaving()" (click)="resetLogo()">Automatique</button>
+            }
+            <label i18n class="tb-btn tb-tonal" [class.tb-disabled]="logoSaving()">
+              <i class="pi pi-upload"></i>Changer
+              <input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml" hidden [disabled]="logoSaving()" (change)="changeLogo($event)" />
+            </label>
+          </div>
+        </div>
+        <div class="tb-pref tb-setting">
+          <span class="tb-section-icon"><i class="pi pi-sliders-h"></i></span>
+          <div class="tb-pref-text">
+            <strong i18n>Températures acceptées</strong>
+            <span i18n class="tb-muted">Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée.</span>
+            <button i18n type="button" class="tb-link-btn" [disabled]="saving()" (click)="resetLimits()">Valeurs par défaut</button>
+            @if (limitsError(); as e) { <span class="tb-field-error">{{ e }}</span> }
+          </div>
+          <div class="tb-setting-control tb-limits">
             @for (l of limitRows; track l.key) {
-              <fieldset class="tb-limits-row">
-                <legend>{{ l.label }}</legend>
-                <label i18n>de <input class="tb-input" type="number" inputmode="decimal" step="0.5" [value]="limitValue(l.key, 'min')" (input)="setLimit(l.key, 'min', $event)" [attr.aria-label]="l.label + (' minimale' | tr)" /></label>
-                <label i18n>à <input class="tb-input" type="number" inputmode="decimal" step="0.5" [value]="limitValue(l.key, 'max')" (input)="setLimit(l.key, 'max', $event)" [attr.aria-label]="l.label + (' maximale' | tr)" /></label>
-                <span class="tb-muted">{{ unit.symbol() }}</span>
-              </fieldset>
+              <span class="tb-limits-label">{{ l.label }}</span>
+              <input class="tb-input" type="number" inputmode="decimal" step="0.5" [value]="limitValue(l.key, 'min')" (input)="setLimit(l.key, 'min', $event)" [attr.aria-label]="l.label + (' minimale' | tr)" />
+              <span class="tb-muted" aria-hidden="true">–</span>
+              <input class="tb-input" type="number" inputmode="decimal" step="0.5" [value]="limitValue(l.key, 'max')" (input)="setLimit(l.key, 'max', $event)" [attr.aria-label]="l.label + (' maximale' | tr)" />
+              <span class="tb-muted">{{ unit.symbol() }}</span>
             }
           </div>
-          @if (limitsError(); as e) { <span class="tb-field-error">{{ e }}</span> }
-          <div class="tb-limits-actions">
-            <button i18n type="submit" class="tb-btn" [disabled]="limitsSaving() || !limitsChanged()">Enregistrer</button>
-            <button i18n type="button" class="tb-btn tb-flat" [disabled]="limitsSaving()" (click)="resetLimits()">Valeurs par défaut</button>
-          </div>
         </div>
-      </form>
-    </div>
-
-    </section>
+      </div>
+      <!-- One save for the whole card, once something changed -->
+      @if (changed()) {
+        <div class="tb-setting-bar" role="status">
+          <span i18n class="tb-muted">Modifications non enregistrées</span>
+          <button i18n type="button" class="tb-btn tb-flat" [disabled]="saving()" (click)="cancel()">Annuler</button>
+          <button i18n type="submit" class="tb-btn" [disabled]="saving()"><i class="pi pi-check"></i>Enregistrer</button>
+        </div>
+      }
+    </form>
   `,
 })
 export class ServerSettings {
@@ -91,24 +89,9 @@ export class ServerSettings {
 
   /** The name being typed; follows the server's until edited. */
   protected readonly name = linkedSignal(() => this.features.name() ?? '');
-  protected readonly nameSaving = signal(false);
   protected readonly nameError = signal<string | null>(null);
   protected readonly nameChanged = computed(() => this.name().trim().replace(/\s+/g, ' ') !== (this.features.name() ?? ''));
 
-  protected async saveName(e: Event): Promise<void> {
-    e.preventDefault();
-    if (!this.nameChanged()) return;
-    this.nameSaving.set(true);
-    this.nameError.set(null);
-    try {
-      await this.features.setName(this.name());
-      this.toasts.info(this.features.name() ? $localize`Serveur renommé « ${this.features.name()} »` : $localize`Nom du serveur retiré`);
-    } catch (err) {
-      this.nameError.set(errorMessage(err));
-    } finally {
-      this.nameSaving.set(false);
-    }
-  }
   protected readonly logoSource = computed(
     () => ({ custom: $localize`Choisi par un administrateur.`, site: $localize`Celui du site du serveur.`, default: $localize`Celui de ThermoBox.` })[this.features.info()?.logoSource ?? 'default'] ?? '',
   );
@@ -119,7 +102,6 @@ export class ServerSettings {
   ];
   /** Typed values (in the unit shown), until saved. */
   private readonly typed = signal<Partial<Record<`${keyof TemperatureLimits}.${'min' | 'max'}`, number | null>>>({});
-  protected readonly limitsSaving = signal(false);
   protected readonly limitsError = signal<string | null>(null);
   protected readonly limitsChanged = computed(() => Object.keys(this.typed()).length > 0);
 
@@ -136,35 +118,81 @@ export class ServerSettings {
     this.limitsError.set(null);
   }
 
-  protected async saveLimits(e: Event): Promise<void> {
+  protected readonly saving = signal(false);
+  /** Something typed and not saved yet. */
+  protected readonly changed = computed(() => (this.features.nameable() && this.nameChanged()) || this.limitsChanged());
+
+  /** The name and the temperatures typed, back to what the server has. */
+  protected cancel(): void {
+    this.name.set(this.features.name() ?? '');
+    this.typed.set({});
+    this.nameError.set(null);
+    this.limitsError.set(null);
+  }
+
+  /** Saves what changed: the name, the temperatures. */
+  protected async save(e: Event): Promise<void> {
     e.preventDefault();
-    const current = this.features.limits();
-    if (!current) return;
-    const limits = structuredClone(current);
-    for (const [path, v] of Object.entries(this.typed())) {
-      const [k, b] = path.split('.') as [keyof TemperatureLimits, 'min' | 'max'];
-      if (v == null) return this.limitsError.set($localize`Chaque borne doit être un nombre`);
-      limits[k][b] = this.unit.inputToCelsius(v);
+    this.nameError.set(null);
+    this.limitsError.set(null);
+    let limits: TemperatureLimits | null = null;
+    if (this.limitsChanged()) {
+      limits = this.typedLimits();
+      if (!limits) return;
     }
-    for (const l of this.limitRows) {
-      if (limits[l.key].min >= limits[l.key].max) return this.limitsError.set($localize`${l.label} : le minimum doit être plus bas que le maximum`);
-      if (limits[l.key].min < ABSOLUTE_LIMITS.min || limits[l.key].max > ABSOLUTE_LIMITS.max)
-        return this.limitsError.set($localize`Les bornes restent entre ${this.unit.withSymbol(ABSOLUTE_LIMITS.min)} et ${this.unit.withSymbol(ABSOLUTE_LIMITS.max)}`);
-    }
-    this.limitsSaving.set(true);
+    this.saving.set(true);
     try {
-      await this.features.saveLimits(limits);
-      this.typed.set({});
-      this.toasts.info('Températures acceptées enregistrées');
-    } catch (err) {
-      this.limitsError.set(errorMessage(err));
+      if (this.features.nameable() && this.nameChanged()) {
+        try {
+          await this.features.setName(this.name());
+        } catch (err) {
+          this.nameError.set(errorMessage(err));
+          return;
+        }
+      }
+      if (limits) {
+        try {
+          await this.features.saveLimits(limits);
+          this.typed.set({});
+        } catch (err) {
+          this.limitsError.set(errorMessage(err));
+          return;
+        }
+      }
+      this.toasts.info($localize`Réglages du serveur enregistrés`);
     } finally {
-      this.limitsSaving.set(false);
+      this.saving.set(false);
     }
   }
 
+  /** The limits with what was typed, checked; null (and the error shown) when they are wrong. */
+  private typedLimits(): TemperatureLimits | null {
+    const current = this.features.limits();
+    if (!current) return null;
+    const limits = structuredClone(current);
+    for (const [path, v] of Object.entries(this.typed())) {
+      const [k, b] = path.split('.') as [keyof TemperatureLimits, 'min' | 'max'];
+      if (v == null) {
+        this.limitsError.set($localize`Chaque borne doit être un nombre`);
+        return null;
+      }
+      limits[k][b] = this.unit.inputToCelsius(v);
+    }
+    for (const l of this.limitRows) {
+      if (limits[l.key].min >= limits[l.key].max) {
+        this.limitsError.set($localize`${l.label} : le minimum doit être plus bas que le maximum`);
+        return null;
+      }
+      if (limits[l.key].min < ABSOLUTE_LIMITS.min || limits[l.key].max > ABSOLUTE_LIMITS.max) {
+        this.limitsError.set($localize`Les bornes restent entre ${this.unit.withSymbol(ABSOLUTE_LIMITS.min)} et ${this.unit.withSymbol(ABSOLUTE_LIMITS.max)}`);
+        return null;
+      }
+    }
+    return limits;
+  }
+
   protected async resetLimits(): Promise<void> {
-    this.limitsSaving.set(true);
+    this.saving.set(true);
     try {
       await this.features.resetLimits();
       this.typed.set({});
@@ -173,7 +201,7 @@ export class ServerSettings {
     } catch (err) {
       this.toasts.error('Réglage non enregistré', errorMessage(err));
     } finally {
-      this.limitsSaving.set(false);
+      this.saving.set(false);
     }
   }
 

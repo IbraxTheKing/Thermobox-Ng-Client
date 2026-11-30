@@ -18,7 +18,18 @@ name: Desktop apps
 #   - a push or pull request touching src-tauri/: built only, the files kept a week in the run.
 #
 # Version of the app: the tag (26.12.0, 26.12.0-beta.1…), written into the client too
-# (THERMOBOX_VERSION, scripts/build.mjs); 0.0.0-dev.<run> otherwise.
+# (THERMOBOX_VERSION, scripts/build.mjs); 0.0.0-dev.<run> otherwise. Tauri wants semver, without
+# the leading zero of a month: 27.01.0 is 27.1.0 for the app and its packages.
+#
+# Updates from the app (src-tauri/src/updater.rs), when the repository has
+#   - the variable TAURI_UPDATER_PUBKEY (Settings › Secrets and variables › Actions › Variables):
+#     the public key, built into the app, which checks the files it downloads;
+#   - the secret TAURI_SIGNING_PRIVATE_KEY (and TAURI_SIGNING_PRIVATE_KEY_PASSWORD if it has one):
+#     the private key that signs them (npx tauri signer generate -w thermobox.key).
+# Each file an app can update itself with gets its .sig (the .app in a .tar.gz on macOS, the
+# Windows installer, the .AppImage, .deb and .rpm), then the job "Update manifest" writes the
+# latest.json of the release: the file and the signature of each system. Without them, the app is
+# built as before and its About page links to the release.
 
 on:
   release:
@@ -91,8 +102,31 @@ jobs:
           else
             version="0.0.0-dev.${GITHUB_RUN_NUMBER}"
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Desktop app $version (${{ matrix.name }})"
+          # semver: no leading zero (27.01.0 -> 27.1.0)
+          app=$(echo "$version" | sed -E 's/^([0-9]+)\.0*([0-9]+)\.0*([0-9]+)/\1.\2.\3/')
+          {
+            echo "version=$version"
+            echo "app=$app"
+          } >> "$GITHUB_OUTPUT"
+          echo "Desktop app $version (app $app, ${{ matrix.name }})"
+
+      # The public key in the app, the private key to sign: both, or no updates from the app
+      - name: Updates from the app
+        id: updater
+        env:
+          PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          config=$(jq -cn --arg v "${{ steps.version.outputs.app }}" '{version: $v}')
+          if [ -n "$PUBKEY" ] && [ -n "$KEY" ]; then
+            config=$(jq -cn --arg v "${{ steps.version.outputs.app }}" --arg k "$PUBKEY" \
+              '{version: $v, plugins: {updater: {pubkey: $k, windows: {installMode: "passive"}}}}')
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No TAURI_UPDATER_PUBKEY variable or TAURI_SIGNING_PRIVATE_KEY secret: the app cannot update itself."
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "config=$config" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:
@@ -147,14 +181,14 @@ jobs:
         env:
           THERMOBOX_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          npx tauri build ${{ matrix.args }} --config "{\"version\":\"${{ steps.version.outputs.version }}\"}"
+          npx tauri build ${{ matrix.args }} --config '${{ steps.updater.outputs.config }}'
 
       # RPM refuses a dash in a version: a prerelease 26.12.0-beta.1 becomes version 26.12.0,
       # release 0.beta.1 (sorted before the stable 26.12.0-1), the convention of Fedora. Same binary.
       - name: RPM package
         if: runner.os == 'Linux'
         run: |
-          v="${{ steps.version.outputs.version }}"
+          v="${{ steps.version.outputs.app }}"
           base="${v%%-*}"
           if [ "$base" = "$v" ]; then release=1; else release="0.${v#*-}"; release="${release//-/.}"; fi
           npx tauri bundle --bundles rpm --config "{\"version\":\"$base\",\"bundle\":{\"linux\":{\"rpm\":{\"release\":\"$release\"}}}}"
@@ -179,6 +213,33 @@ jobs:
           esac
           ls -l deliverables
 
+      # The files the app updates itself with, signed (latest.json: job "Update manifest")
+      - name: Signatures of the updates
+        if: env.TAG != '' && steps.updater.outputs.sign == 'true'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          b="src-tauri/target/${{ matrix.target-dir }}/bundle"
+          case "${{ runner.os }}" in
+            macOS)
+              # The updater of macOS replaces the .app with the one in this archive
+              COPYFILE_DISABLE=1 tar -czf "deliverables/thermobox-$v-macos-universal.app.tar.gz" -C "$b/macos" Thermobox.app
+              files=("deliverables/thermobox-$v-macos-universal.app.tar.gz")
+              ;;
+            Windows)
+              files=("deliverables/thermobox-$v-windows-x64-setup.exe")
+              ;;
+            Linux)
+              files=("deliverables/thermobox-$v-linux-x86_64.AppImage" "deliverables/thermobox-$v-linux-amd64.deb" "deliverables/thermobox-$v-linux-x86_64.rpm")
+              ;;
+          esac
+          for f in "${files[@]}"; do
+            npx tauri signer sign "$f"
+          done
+          ls -l deliverables
+
       - name: Keep the files
         uses: actions/upload-artifact@v4
         with:
@@ -191,3 +252,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" deliverables/* --clobber
+
+      # This system can update itself at once, without waiting for the others (the job
+      # "Update manifest" writes the whole latest.json at the end)
+      - name: Update manifest (this system)
+        if: env.TAG != '' && steps.updater.outputs.sign == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/update-manifest.sh "$TAG"
+
+  # latest.json of the release: for each system, its file and its signature (the .sig added by the
+  # jobs above). The app reads it from the release it chose (src-tauri/src/updater.rs).
+  manifest:
+    name: Update manifest
+    needs: desktop
+    if: always() && (inputs.tag || github.event.release.tag_name)
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: latest.json
+        run: bash scripts/update-manifest.sh "$TAG"

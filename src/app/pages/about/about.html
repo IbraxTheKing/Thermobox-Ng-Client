@@ -11,6 +11,10 @@
 <div class="tb-narrow">
   @if (!dialog()) {
     <header class="tb-page-head">
+      <!-- Web: back to the page it was opened from (the apps have their own way back) -->
+      @if (webBack) {
+        <a href="/app/preferences" class="tb-btn tb-icon tb-flat tb-back" i18n-title title="Retour" i18n-aria-label aria-label="Retour" (click)="backInApp($event)"><i class="pi pi-arrow-left"></i></a>
+      }
       <div class="tb-page-title">
         <span i18n class="tb-eyebrow">Thermobox</span>
         <h1 i18n>À propos</h1>
@@ -41,13 +45,17 @@
       </span>
       <span class="tb-about-version" [class.tb-about-dev]="!updateClient.installed">{{ versionClient }}</span>
     </div>
-    <!-- Versions of this client published on GitHub (same numbering as the server) -->
+    <!-- Desktop apps: install the new version from here (core/app-update.ts) -->
+    @if (appUpdate.supported()) {
+      <tb-app-update-row list />
+    }
+    <!-- Versions of this client published on GitHub (rolling release) -->
     @if (updateClient.latestAvailable(); as d) {
       <a class="tb-list-row tb-about-update" [href]="d.page" target="_blank" rel="noopener">
         <span class="tb-list-icon"><i class="pi pi-cloud-download"></i></span>
         <span class="tb-list-text">
           <strong>{{ updateClient.installed ? ('Nouvelle version du client' | tr) : ('Dernière version publiée du client' | tr) }}</strong>
-          <span class="tb-muted">{{ d.title }}@if (updateClient.installed) { · {{ updateType(d.type) }} }</span>
+          <span class="tb-muted">{{ d.title }}</span>
         </span>
         <span class="tb-about-version">{{ d.version.tag }}</span>
         <i class="pi pi-external-link tb-list-continuation"></i>
