@@ -2115,3 +2115,13 @@ kbd {
 /* The overview with many cards keeps its place itself as cards are drawn (dashboard.ts,
    holdPlace): not the browser's anchoring as well */
 html.tb-anchor-manual { overflow-anchor: none; }
+
+/* Rooms floor by floor (Maison, the page of a building): a small title over each floor */
+.tb-floor-title { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; color: var(--md-on-surface-variant); font-size: .92rem; font-weight: 700; letter-spacing: .02em; }
+.tb-floor-title:first-child { margin-top: 4px; }
+.tb-floor-title .pi { font-size: .8rem; opacity: .7; }
+.tb-floor-title .tb-section-meta { font-size: .85rem; font-weight: 500; }
+/* The page of a building or a floor: the last 24 h on each room card */
+.tb-room-mini .tb-spark { height: 46px; margin: 10px -2px 0; }
+.tb-room-mini .tb-spark-caption { display: none; }
+.tb-room-mini .tb-spark-loading { height: 46px; margin-top: 10px; }
