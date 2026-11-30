@@ -4147,6 +4147,10 @@
     "fr": "Recherche…",
     "en": "Checking…"
   },
+  "8131546026715926710": {
+    "fr": "{$INTERPOLATION} publiée, son installation pour cet ordinateur est encore en préparation (quelques minutes). Nouvelle vérification dans 10 min.",
+    "en": "{$INTERPOLATION} is out; its installer for this computer is still being prepared (a few minutes). Checking again in 10 min."
+  },
   "2136375339686899012": {
     "fr": "À jour · vérifié le {$INTERPOLATION}",
     "en": "Up to date · checked on {$INTERPOLATION}"
