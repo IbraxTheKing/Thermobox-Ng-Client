@@ -1,10 +1,9 @@
 name: Nightly pre-release
 
 # Thermobox client, same logic as the ThermoBox server (its nightly.yml).
-# Nightly of the next feature version, built from the dev/ branch: after the stable 26.10.x, dev/
-# prepares 26.11.0 and the nightlies are named 26.11.0-nightly.<n> (format of the README; the
-# former nightlies in -nightly-<n> are still counted).
-# Patches (26.10.x) do not go through here: they are published as stable versions.
+# Nightly of the next version, built from the dev/ branch. The client is a rolling release: after
+# the stable 26.12.0, in December, dev/ prepares 26.12.1 (26.12.1-nightly.<n>); in January, 27.01.0
+# (format of the README; the former nightlies in -nightly-<n> are still counted).
 #
 # Branch built: dev/<series> (e.g. dev/26.11) when it exists, else the "dev" branch, else the only
 # dev/* branch.
@@ -37,41 +36,26 @@ jobs:
         with:
           fetch-depth: 0   # every tag and every branch
 
-      # Series: the one after the last stable (26.10.1 -> 26.11, 26.12.x -> 27.01).
-      # Without any stable: the series of the last prerelease, else the current month's.
+      # Version: the next one of the rolling release (scripts/next-version.sh), 26.12.1 after
+      # 26.12.0 in December, 27.01.0 in January. Series: its YY.MM, for the dev/<series> branch.
       - name: dev/ branch and version
         id: version
         env:
           REQUESTED: ${{ inputs.branch }}
         run: |
           stable=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n1 || true)
-          if [ -n "$stable" ]; then
-            yy=$((10#$(echo "$stable" | cut -d. -f1)))
-            mm=$((10#$(echo "$stable" | cut -d. -f2)))
-            if [ "$mm" -eq 12 ]; then yy=$((yy + 1)); mm=1; else mm=$((mm + 1)); fi
-          else
-            # No stable yet: the series of the last prerelease (26.11.0-beta.1 -> 26.11), else the
-            # current month's
-            pre=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+-' | sed -E 's/^v//; s/-.*//' | sort -V | tail -n1 || true)
-            if [ -n "$pre" ]; then
-              yy=$((10#$(echo "$pre" | cut -d. -f1)))
-              mm=$((10#$(echo "$pre" | cut -d. -f2)))
-            else
-              yy=$((10#$(date -u +%y)))
-              mm=$((10#$(date -u +%m)))
-            fi
-          fi
-          series=$(printf '%d.%02d' "$yy" "$mm")
+          base=$(bash scripts/next-version.sh)
+          series=${base%.*}
 
           branches=$(git branch -r --format='%(refname:short)' | sed -n 's#^origin/##p' | grep -E '^dev(/|$)' || true)
           if [ -n "$REQUESTED" ]; then
             branch="$REQUESTED"
-          elif echo "$branchs" | grep -qx "dev/$series"; then
+          elif echo "$branches" | grep -qx "dev/$series"; then
             branch="dev/$series"
-          elif echo "$branchs" | grep -qx "dev"; then
+          elif echo "$branches" | grep -qx "dev"; then
             branch="dev"
-          elif [ -n "$branchs" ] && [ "$(echo "$branchs" | wc -l)" -eq 1 ]; then
-            branch="$branchs"
+          elif [ -n "$branches" ] && [ "$(echo "$branches" | wc -l)" -eq 1 ]; then
+            branch="$branches"
           else
             echo "No dev/ branch to build (expected: dev/$series). dev/ branches: ${branches:-none}"
             echo "build=false" >> "$GITHUB_OUTPUT"
@@ -83,8 +67,7 @@ jobs:
           fi
           commit=$(git rev-parse "origin/$branch")
 
-          base="$series.0"
-          # Last nightly of the series, whichever separator it was named with
+          # Last nightly of this version, whichever separator it was named with
           last=$(git tag --list "${base}-nightly[.-]*" | sed -E "s/^${base//./\.}-nightly[.-]//" | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)
           if [ -n "$last" ]; then
             last_tag=$(git tag --list "${base}-nightly.${last}" "${base}-nightly-${last}" | head -n1)

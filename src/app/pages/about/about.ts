@@ -126,10 +126,6 @@ export class AboutPage {
     }
   }
 
-  protected updateType(t: string): string {
-    return t === 'PATCH' ? 'corrective' : 'fonctionnelle';
-  }
-
   protected channel(c: string | undefined): string {
     return c === 'PRERELEASE' ? $localize`préversions` : 'stable';
   }

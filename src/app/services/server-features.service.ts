@@ -43,10 +43,18 @@ export class ServerFeaturesService {
   readonly features = computed(() => new Set(this.info()?.features ?? []));
   /** The name an ADMIN gave the server, null without one. */
   readonly name = computed(() => this.info()?.displayName?.trim() || null);
+  /**
+   * The server says it has [feature] (`features` of GET /api/v2/server). The client is ahead of
+   * the server: a feature that needs a route the server may not have yet is offered only when the
+   * server lists it, or hidden when its route answers 404 (isMissingRoute).
+   */
+  has(feature: string): boolean {
+    return this.features().has(feature);
+  }
   /** The server can be named (PUT server/name, 26.12). */
-  readonly nameable = computed(() => this.features().has('server-name'));
+  readonly nameable = computed(() => this.has('server-name'));
   /** Accounts with a first name, a last name and an address (ThermoBox 26.12, V8). */
-  readonly people = computed(() => this.features().has('provisional-passwords'));
+  readonly people = computed(() => this.has('provisional-passwords'));
   /** Its logo, null before 26.12. */
   readonly logo = computed(() => (this.v2() ? this.versions.logo(this.server.base(), 192) : null));
 

@@ -1,10 +1,11 @@
-import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { ServerService, errorMessage } from '../core/api.config';
 import { onAccountChange } from '../core/auth';
 import { DISCRETE } from '../core/http';
+import { isMissingRoute } from '../core/api-version';
 import { AuditFilter, AuditPage } from '../models/models';
 
 /**
@@ -58,7 +59,7 @@ export class AuditStore {
       this.error.set(null);
     } catch (e) {
       if (ask !== this.asked) return;
-      if (e instanceof HttpErrorResponse && (e.status === 404 || e.status === 405)) this.available.set(false);
+      if (isMissingRoute(e)) this.available.set(false);
       else this.error.set(errorMessage(e));
     } finally {
       if (ask === this.asked) this.loading.set(false);

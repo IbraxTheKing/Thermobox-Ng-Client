@@ -7,7 +7,6 @@ export const CLIENT_REPOSITORY = 'IbraxTheKing/Thermobox-Ng-Client';
 
 export interface PublishedClientVersion {
   version: Version;
-  type: 'PATCH' | 'FEATURE';
   title: string;
   page: string;
   publishedOn: string | null;
@@ -50,7 +49,7 @@ export class ClientUpdateService {
         .filter((e): e is { x: (typeof releases)[number]; v: Version } => e.v != null)
         .filter((e) => (hasPrereleases || !e.v.isPrerelease) && (!installed || e.v.compare(installed) > 0))
         .sort((a, b) => b.v.compare(a.v))
-        .map((e) => ({ version: e.v, type: e.v.typeFrom(installed), title: e.x.name || e.x.tag_name, page: e.x.html_url, publishedOn: e.x.published_at }));
+        .map((e) => ({ version: e.v, title: e.x.name || e.x.tag_name, page: e.x.html_url, publishedOn: e.x.published_at }));
       this.available.set(list);
       this.error.set(null);
     } catch (e) {

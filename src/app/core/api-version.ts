@@ -18,6 +18,16 @@ import { firstValueFrom, from, map, switchMap } from 'rxjs';
  * 26.12; a server before 26.11 answers 404.
  */
 
+/**
+ * The client is a rolling release, usually ahead of the server: it may call routes that the
+ * server it talks to does not have yet. Such a route answers 404 (or 405 when the path exists
+ * with other methods): the feature is then hidden, not shown as an error. A feature also has its
+ * name in `features` of GET /api/v2/server when the server publishes it (ServerFeaturesService.has).
+ */
+export function isMissingRoute(e: unknown): boolean {
+  return e instanceof HttpErrorResponse && (e.status === 404 || e.status === 405);
+}
+
 /** GET /api/v2/server (or /api/server, with the same keys). */
 export interface ServerInfo {
   name: string;
