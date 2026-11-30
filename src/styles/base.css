@@ -822,6 +822,23 @@ a.tb-crumb:hover { background: var(--md-secondary-container); color: var(--md-on
 .tb-compare .tb-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
 .tb-compare .tb-stat { gap: 14px; padding: 20px 22px; }
+/* Historique: the hottest and the coldest open their room; their curve over the period */
+.tb-stat-link { position: relative; overflow: hidden; color: inherit; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
+.tb-stat-link:hover { box-shadow: 0 0 0 1px var(--tb-glass-line), 0 6px 18px color-mix(in srgb, #000 18%, transparent); }
+.tb-stat-link:active { transform: scale(.985); }
+.tb-stat-link:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+.tb-stat-link.tb-stat-off { pointer-events: none; }
+.tb-stat-go { margin-left: auto; opacity: .55; transition: opacity .16s ease, transform .16s ease; }
+.tb-stat-link:hover .tb-stat-go { opacity: 1; transform: translateX(2px); }
+.tb-stat-path { display: block; overflow: hidden; font-size: .82rem; opacity: .75; white-space: nowrap; text-overflow: ellipsis; }
+.tb-stat-spark { display: block; width: 100%; height: 34px; margin-top: auto; overflow: visible; }
+.tb-stat-spark-line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.tb-stat-spark-fill { fill: currentColor; opacity: .12; stroke: none; }
+.tb-stat-hot .tb-stat-spark { color: var(--md-error); }
+.tb-stat-cold .tb-stat-spark { color: #2b9fd1; }
+.tb-stat-spark-wait { border-radius: 6px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--md-on-surface) 8%, transparent), transparent) 0 0 / 200% 100%; animation: tb-stat-wait 1.4s linear infinite; }
+@keyframes tb-stat-wait { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .tb-stat-spark-wait { animation: none; } .tb-stat-link { transition: none; } }
 
 /* Every room on one chart */
 

@@ -60,10 +60,11 @@
 }
 
 /* Computers: the size of the cards, beside the refresh button */
-.tb-size-cards { display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 8px; color: var(--md-on-surface-variant); }
-.tb-size-cards .pi:first-child { font-size: .75rem; }
-.tb-size-cards .pi:last-child { font-size: 1.05rem; }
-.tb-size-cards input { width: 110px; accent-color: var(--md-on-surface); }
+.tb-size-cards { margin-left: auto; margin-right: 8px; }
+.tb-size-cards button { display: grid; place-items: center; width: 32px; height: 28px; padding: 0; }
+.tb-size-cards .tb-size-s .pi { font-size: .7rem; }
+.tb-size-cards .tb-size-m .pi { font-size: .88rem; }
+.tb-size-cards .tb-size-l .pi { font-size: 1.05rem; }
 @media (max-width: 840px), (hover: none) {
     .tb-size-cards { display: none; }
     tb-dashboard { --z: 1 !important; }

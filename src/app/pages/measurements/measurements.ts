@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -20,10 +20,27 @@ import { ClimateService } from '../../services/climate.service';
 import { TemperatureService, TemperatureTyped } from '../../services/temperature.service';
 import { ChartSeries, TbChart } from '../../ui/chart';
 import { TbSheet } from '../../ui/sheet';
-import { ShownCount, TbMore } from '../../ui/more';
+import { ShownCount } from '../../ui/more';
 import { RawFeed } from './raw-feed';
 import { TrPipe } from '../../ui/tr.pipe';
 import { MenuList, TbContextMenu } from '../../core/context-menu';
+
+/** The line and the area of a small curve (100 × 32), the gaps of [values] skipped. */
+function miniCurve(values: (number | null)[]): { line: string; area: string } | null {
+  const points = values.map((v, i) => [i, v] as const).filter((p): p is readonly [number, number] => p[1] != null);
+  if (points.length < 2) return null;
+  const n = Math.max(1, values.length - 1);
+  let lo = Math.min(...points.map((p) => p[1]));
+  let hi = Math.max(...points.map((p) => p[1]));
+  if (hi - lo < 1) {
+    const mid = (hi + lo) / 2;
+    lo = mid - 0.5;
+    hi = mid + 0.5;
+  }
+  const xy = points.map(([i, v]) => [(i / n) * 100, 30 - ((v - lo) / (hi - lo)) * 28] as const);
+  const line = xy.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+  return { line, area: `${line} L${xy[xy.length - 1][0].toFixed(2)} 32 L${xy[0][0].toFixed(2)} 32 Z` };
+}
 
 /** One curve: a room or a building, with its figures over the period (Celsius). */
 interface Row {
@@ -62,7 +79,7 @@ const BATCH = 6;
 const PARALLEL = 4;
 
 /** Rows shown (and curves read) at a time. */
-const ROWS = 24;
+const ROWS = 20;
 
 /** No curve read yet for [key], over the [hours] ending now. Those of [kept] stay meanwhile. */
 function emptyCurves(key: string, hours = 24, kept?: Curves): Curves {
@@ -83,7 +100,7 @@ const NO_BUILDING = -1;
  */
 @Component({
   selector: 'tb-measurements',
-  imports: [TbContextMenu, TrPipe, RouterLink, DecimalPipe, TbChart, TbSheet, TbMore],
+  imports: [TbContextMenu, TrPipe, RouterLink, DecimalPipe, TbChart, TbSheet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './measurements.html',
 })
@@ -98,6 +115,7 @@ export class MeasurementsPage implements OnInit {
   private readonly climate = inject(ClimateService);
   private readonly temperatures = inject(TemperatureService);
   private readonly toasts = inject(ToastService);
+  private readonly host = inject(ElementRef).nativeElement as HTMLElement;
   private readonly confirm = inject(ConfirmService);
 
   protected readonly periodHours = signal(24);
@@ -164,6 +182,13 @@ export class MeasurementsPage implements OnInit {
     const l = this.hasData();
     return l.length ? l.reduce((s, x) => s + x.current!, 0) / l.length : null;
   });
+  /** The cards of the hottest and the coldest: their row, and their curve over the period. */
+  protected readonly extremes = computed(() =>
+    [
+      { kind: 'hot', icon: 'pi-arrow-up', label: $localize`La plus chaude`, row: this.hottest() },
+      { kind: 'cold', icon: 'pi-arrow-down', label: $localize`La plus froide`, row: this.coldest() },
+    ].map((s) => ({ ...s, spark: s.row?.curve ? miniCurve(s.row.curve.values) : null })),
+  );
   protected readonly offSetpoint = computed(() => this.rows().filter((l) => offSetpoint(l.state)).length);
 
   /** The table, sorted as asked (clicking a column title). */
@@ -184,11 +209,22 @@ export class MeasurementsPage implements OnInit {
   });
 
   /**
-   * Many rooms: the table and the chart show the first [ROWS] (in the order of the table), more
-   * as the end of the table comes near; only their curves are read. Hundreds of curves on one
+   * Many rooms: the table and the chart show the first [ROWS] (in the order of the table), all of
+   * them with « Voir tout » (the end of the page stays within reach); only their curves are read. Hundreds of curves on one
    * chart read as nothing, and cost as much to download.
    */
   protected readonly shown = new ShownCount(ROWS);
+  protected readonly firstRows = ROWS;
+
+  protected showAll(): void {
+    this.shown.count.set(this.rows().length);
+  }
+
+  /** Back to the first rows, the table in view. */
+  protected showFirst(): void {
+    this.shown.reset();
+    this.host.querySelector('.tb-compare-table')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
   protected readonly shownRows = computed(() => this.sortedRows().slice(0, this.shown.count()));
   /** Curves of the rows shown not read yet. */
   protected readonly waiting = computed(() => this.shownRows().filter((l) => !l.curve).length);
@@ -210,7 +246,9 @@ export class MeasurementsPage implements OnInit {
     // Rows shown without their curve: read (a little later, the table may still grow)
     effect((onCleanup) => {
       const fresh = this.curves().fresh;
-      const missing = this.shownRows().filter((l) => !fresh.has(l.element.id) && !this.asked.has(l.element.id)).map((l) => l.element.id);
+      // …and the hottest and the coldest, for the curve of their card
+      const wanted = new Set([...this.shownRows(), this.hottest(), this.coldest()].filter((l): l is Row => l != null));
+      const missing = [...wanted].filter((l) => !fresh.has(l.element.id) && !this.asked.has(l.element.id)).map((l) => l.element.id);
       if (!missing.length || !this.started()) return;
       const t = setTimeout(() => void untracked(() => this.read(missing)), 120);
       onCleanup(() => clearTimeout(t));

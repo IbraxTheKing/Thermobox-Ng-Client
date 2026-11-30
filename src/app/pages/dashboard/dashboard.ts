@@ -79,7 +79,7 @@ interface Block {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.html',
   // Computers: the size of the cards (the slider of the header)
-  host: { '[style.--z]': 'prefs.cardSize()' },
+  host: { '[style.--z]': 'cardSize()' },
 })
 export class DashboardPage implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
@@ -92,6 +92,17 @@ export class DashboardPage implements OnInit, OnDestroy {
   private readonly toasts = inject(ToastService);
   private readonly platform = inject(PlatformService);
   private readonly transitions = inject(TransitionsService);
+  /** The three sizes of the cards (the value is the zoom of the grid, --z). */
+  protected readonly cardSizes = [
+    { id: 's', value: 0.85, icon: 'pi-th-large', label: $localize`Petites cartes` },
+    { id: 'm', value: 1, icon: 'pi-table', label: $localize`Cartes moyennes` },
+    { id: 'l', value: 1.3, icon: 'pi-stop', label: $localize`Grandes cartes` },
+  ];
+  /** The size chosen, a former value of the slider counted as the nearest of the three. */
+  protected readonly cardSize = computed(() => {
+    const z = this.prefs.cardSize();
+    return this.cardSizes.reduce((a, b) => (Math.abs(b.value - z) < Math.abs(a.value - z) ? b : a)).value;
+  });
   protected readonly prefs = inject(PreferencesService);
   protected readonly seasons = inject(SeasonService);
   protected readonly range = inject(DeltaRange);
@@ -341,7 +352,7 @@ export class DashboardPage implements OnInit, OnDestroy {
   protected heightOf(b: Block): number {
     const known = this.heights().get(b.key);
     if (known != null) return known;
-    const row = this.rowHeight ?? (this.panel() ? 116 : 168) * this.prefs.cardSize();
+    const row = this.rowHeight ?? (this.panel() ? 116 : 168) * this.cardSize();
     return b.rows * row + Math.max(0, b.rows - 1) * this.rowGap;
   }
 

@@ -585,3 +585,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tb-pager .tb-pagination { flex-wrap: wrap; border-top: 0; }
 .tb-pager-gap { min-width: 20px; text-align: center; }
 .tb-pagination button.tb-pager-n { min-width: 36px; font-variant-numeric: tabular-nums; }
+
+/* Group of users (Utilisateurs et groupes): wide, who on the left, what they see on the right */
+.tb-group-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 28px; align-items: start; }
+.tb-group-col { display: flex; flex-direction: column; min-width: 0; }
+.tb-group-col > .tb-access-rule { margin-top: 2px; }
+.tb-group-form .tb-tree-access { max-height: min(58vh, 520px); }
+.tb-group-form .tb-choice-list { max-height: min(40vh, 340px); }
+@media (max-width: 860px) {
+    .tb-group-cols { grid-template-columns: minmax(0, 1fr); }
+    .tb-group-form .tb-tree-access { max-height: min(46vh, 420px); }
+    .tb-group-form .tb-choice-list { max-height: 200px; }
+}

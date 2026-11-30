@@ -302,8 +302,11 @@
 </tb-sheet>
 
 <!-- Group of users: name, members, elements it gives access to -->
-<tb-sheet [(open)]="dlgGroup" [title]="editingId() == null ? ('Nouveau groupe' | tr) : ('Modifier le groupe' | tr)" [width]="560">
-  <form (submit)="saveGroup($event)" novalidate>
+<tb-sheet [(open)]="dlgGroup" [title]="editingId() == null ? ('Nouveau groupe' | tr) : ('Modifier le groupe' | tr)" [width]="980">
+  <form class="tb-group-form" (submit)="saveGroup($event)" novalidate>
+    <!-- Wide screens: who on the left, what they see on the right -->
+    <div class="tb-group-cols">
+    <div class="tb-group-col">
     <div class="tb-field">
       <label i18n class="tb-label" for="tb-g-name">Nom</label>
       <input id="tb-g-name" class="tb-input" maxlength="100" [value]="formName()" (input)="formName.set($any($event.target).value)" [class.tb-invalid]="formSubmitted() && !formName().trim()" />
@@ -319,8 +322,13 @@
       <span i18n class="tb-label">Membres</span>
       <tb-choice-multiple [options]="memberOptions()" [(value)]="formMembers" i18n-placeholder placeholder="Rechercher un utilisateur…" i18n-empty empty="Aucun membre" />
     </div>
-    <p i18n class="tb-muted tb-access-rule">Ses membres voient en plus ce qui est coché, avec tout ce que cela contient (sauf ceux qui voient déjà tout).</p>
-    <tb-tree-access [nodes]="tree.nodes()" [(checked)]="formChecked" />
+    </div>
+    <div class="tb-group-col">
+      <span i18n class="tb-label">Accès</span>
+      <p i18n class="tb-muted tb-access-rule">Ses membres voient en plus ce qui est coché, avec tout ce que cela contient (sauf ceux qui voient déjà tout).</p>
+      <tb-tree-access [nodes]="tree.nodes()" [(checked)]="formChecked" />
+    </div>
+    </div>
     <div class="tb-actions">
       <button i18n type="button" class="tb-btn tb-flat" (click)="dlgGroup.set(false)">Annuler</button>
       <button i18n type="submit" class="tb-btn"><i class="pi pi-check"></i>Enregistrer</button>

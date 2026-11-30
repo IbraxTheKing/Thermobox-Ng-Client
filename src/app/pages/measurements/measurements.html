@@ -16,16 +16,26 @@
       <span class="tb-temp-l">{{ unit.t(overallAverage()) }}<span class="tb-deg">{{ unit.symbol() }}</span></span>
       <span i18n class="tb-stat-note">{{ hasData().length }} sur {{ rows().length }} avec des mesures</span>
     </div>
-    <div class="tb-stat tb-stat-hot">
-      <span i18n class="tb-stat-label"><i class="pi pi-arrow-up"></i> La plus chaude</span>
-      <span class="tb-temp-l">{{ unit.t(hottest()?.current) }}<span class="tb-deg">{{ unit.symbol() }}</span></span>
-      <span class="tb-stat-note">{{ hottest()?.element?.name ?? '—' }}</span>
-    </div>
-    <div class="tb-stat tb-stat-cold">
-      <span i18n class="tb-stat-label"><i class="pi pi-arrow-down"></i> La plus froide</span>
-      <span class="tb-temp-l">{{ unit.t(coldest()?.current) }}<span class="tb-deg">{{ unit.symbol() }}</span></span>
-      <span class="tb-stat-note">{{ coldest()?.element?.name ?? '—' }}</span>
-    </div>
+    <!-- The hottest and the coldest: their curve over the period, a tap opens them -->
+    @for (s of extremes(); track s.kind) {
+      <a class="tb-stat tb-stat-{{ s.kind }} tb-stat-link" [class.tb-stat-off]="!s.row" [routerLink]="s.row ? ['/app/room', s.row.element.id] : null"
+         [attr.aria-disabled]="s.row ? null : true" [title]="s.row ? ('Voir le détail de ' | tr) + s.row.element.name : ''">
+        <span class="tb-stat-label"><i class="pi" [class]="s.icon"></i> {{ s.label }}<i class="pi pi-angle-right tb-stat-go" aria-hidden="true"></i></span>
+        <span class="tb-temp-l">{{ unit.t(s.row?.current) }}<span class="tb-deg">{{ unit.symbol() }}</span></span>
+        <span class="tb-stat-note">
+          {{ s.row?.element?.name ?? '—' }}
+          @if (s.row?.path; as p) { <span class="tb-stat-path">{{ p }}</span> }
+        </span>
+        @if (s.spark; as k) {
+          <svg class="tb-stat-spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="tb-stat-spark-fill" [attr.d]="k.area" />
+            <path class="tb-stat-spark-line" [attr.d]="k.line" />
+          </svg>
+        } @else if (s.row) {
+          <span class="tb-stat-spark tb-stat-spark-wait" aria-hidden="true"></span>
+        }
+      </a>
+    }
     <div class="tb-stat tb-stat-tertiary">
       <span i18n class="tb-stat-label"><i class="pi pi-sliders-h"></i> Loin de la consigne</span>
       <span class="tb-temp-l">{{ offSetpoint() }}<span class="tb-deg"> / {{ rows().length }}</span></span>
@@ -145,7 +155,18 @@
           </tbody>
         </table>
       </div>
-      <tb-more [total]="rows().length" [shown]="shownRows().length" (more)="shown.more()" [label]="byBuilding() ? ('Afficher d\'autres bâtiments' | tr) : ('Afficher d\'autres salles' | tr)" />
+      <!-- The first ones only, the end of the page within reach; all of them on demand -->
+      @if (rows().length > firstRows) {
+        <div class="tb-more">
+          @if (shownRows().length < rows().length) {
+            <button type="button" class="tb-btn tb-flat" (click)="showAll()">
+              <i class="pi pi-angle-down"></i>{{ ('Voir tout' | tr) + ' (' + rows().length + ')' }}
+            </button>
+          } @else {
+            <button i18n type="button" class="tb-btn tb-flat" (click)="showFirst()"><i class="pi pi-angle-up"></i>Afficher moins</button>
+          }
+        </div>
+      }
       <p i18n class="tb-muted tb-compare-hint">
         Températures en {{ unit.symbol() }} ; minimum, maximum et moyenne sur la période choisie.
         @if (rows().length > shownRows().length) {
