@@ -5,7 +5,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { errorMessage } from '../../core/api.config';
 import { AuthService } from '../../core/auth';
-import { PointT, forChart } from '../../core/curves';
+import { PointT, Sparkline, forChart, sparkline } from '../../core/curves';
 import { full, ddmmAtHHmm, ddmmHHmm, time, toField } from '../../core/dates';
 import { stateOf } from '../../core/state';
 import { ConfirmService, ToastService } from '../../core/messages';
@@ -21,7 +21,7 @@ import { UnitService } from '../../core/unit';
 import { DetailElement, History, Node, Point } from '../../models/models';
 import { TreeStore, LABELS } from '../../services/tree.store';
 import { CurveCache, freshness } from '../../core/curve-cache';
-import { ClimateService } from '../../services/climate.service';
+import { ClimateService, SPARKLINE_POINTS } from '../../services/climate.service';
 import { FavoriteService } from '../../services/favorite.service';
 import { HierarchyService } from '../../services/hierarchy.service';
 import { ImagesService } from '../../services/images.service';
@@ -33,6 +33,7 @@ import { ShownCount, TbMore } from '../../ui/more';
 import { TbDial } from '../../ui/dial';
 import { TrPipe } from '../../ui/tr.pipe';
 import { TbDeviceView } from './device-view';
+import { TbSpark } from '../../ui/spark';
 
 /** One colour per box or room, defined by the theme (light and dark differ). */
 const PALETTE = Array.from({ length: 8 }, (_, i) => `--tb-series-${i + 1}`);
@@ -49,7 +50,7 @@ const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
  */
 @Component({
   selector: 'tb-room-page',
-  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView],
+  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbSpark, TbDeviceView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './room.html',
 })
@@ -83,6 +84,66 @@ export class RoomPage implements OnDestroy {
   protected readonly detail = signal<DetailElement | null>(null);
   /** Many rooms in a floor or a building: their tiles a part at a time. */
   protected readonly shownRooms = new ShownCount(ROOM_TILES);
+
+  /**
+   * The rooms of a building or a floor, floor by floor (a building: a title for each floor; the
+   * rooms directly in the building first, without one), by name in each; the first ones only.
+   */
+  protected readonly roomFloors = computed(() => {
+    const d = this.detail();
+    if (!d) return [];
+    const here = d.element.id;
+    const floorOf = (s: Node) => this.store.path(s.id).find((n) => n.kind === 'FLOOR' && n.id !== here) ?? null;
+    const groups = new Map<number | null, { key: string; name: string | null; all: Node[] }>();
+    for (const s of d.rooms) {
+      const f = floorOf(s);
+      const k = f?.id ?? null;
+      const g = groups.get(k) ?? { key: k == null ? 'none' : `e${k}`, name: f?.name ?? null, all: [] };
+      g.all.push(s);
+      groups.set(k, g);
+    }
+    const ordered = [...groups.values()].sort(
+      (a, b) => Number(a.name != null) - Number(b.name != null) || (a.name ?? '').localeCompare(b.name ?? '', 'fr', { numeric: true }),
+    );
+    let left = this.shownRooms.count();
+    const out: { key: string; name: string | null; total: number; rooms: Node[] }[] = [];
+    for (const g of ordered) {
+      if (left <= 0) break;
+      const rooms = [...g.all].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', 'fr', { numeric: true })).slice(0, left);
+      left -= rooms.length;
+      out.push({ key: g.key, name: g.name, total: g.all.length, rooms });
+    }
+    return out;
+  });
+
+  /** The last 24 h of each room shown (its card), by id; absent while on its way. */
+  protected readonly roomTrends = signal<Map<number, Sparkline | null>>(new Map());
+  private readonly trendsAsked = new Set<number>();
+
+  /** The curves of the room cards shown not read yet. */
+  private async loadRoomTrends(ids: number[]): Promise<void> {
+    const wanted = ids.filter((id) => !this.roomTrends().has(id) && !this.trendsAsked.has(id));
+    if (!wanted.length) return;
+    wanted.forEach((id) => this.trendsAsked.add(id));
+    const end = new Date();
+    const start = new Date(end.getTime() - 24 * 3_600_000);
+    const byId = this.store.byId();
+    try {
+      const r = await firstValueFrom(this.climate.averages(wanted, start, end, true, SPARKLINE_POINTS));
+      const m = new Map(this.roomTrends());
+      for (const id of wanted) {
+        const pts: PointT[] = (r[String(id)] ?? []).filter((p) => p.value != null).map((p) => ({ t: time(p.date), v: p.value! })).filter((p) => !isNaN(p.t));
+        m.set(id, sparkline(pts, start.getTime(), end.getTime(), byId.get(id)?.setpoint?.value ?? null));
+      }
+      this.roomTrends.set(m);
+    } catch {
+      const m = new Map(this.roomTrends());
+      for (const id of wanted) m.set(id, null);
+      this.roomTrends.set(m);
+    } finally {
+      wanted.forEach((id) => this.trendsAsked.delete(id));
+    }
+  }
   protected readonly missing = signal(false);
   /**
    * The boxes of the room are known: read from the server, or from the tree of the dashboard
@@ -204,6 +265,11 @@ export class RoomPage implements OnDestroy {
   protected readonly setpointPages = computed(() => Math.max(1, Math.ceil(this.periodSetpoints().length / 10)));
 
   constructor() {
+    // The cards of the rooms shown: their curve
+    effect(() => {
+      const ids = this.roomFloors().flatMap((f) => f.rooms.map((s) => s.id));
+      if (ids.length) untracked(() => void this.loadRoomTrends(ids));
+    });
     // The page takes the colour of the state of the room, at once from what the dashboard
     // already knows (it then comes with the card that morphs into this page)
     const startId = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));

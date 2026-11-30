@@ -940,35 +940,7 @@ a.tb-crumb:hover { background: var(--md-secondary-container); color: var(--md-on
     .tb-compare-table .tb-gap { margin: 0; }
     .tb-compare-table .tb-on-target { gap: 6px; }
     .tb-compare-table .tb-target-bar { display: block; width: 48px; }
-    /* Raw history: one block per temperature */
-    .tb-raw > summary { padding: 16px; gap: 10px; }
-    .tb-raw-body { padding: 0 12px 16px; }
-    :root body .tb-raw .tb-table thead { display: none; }
-    :root body .tb-raw .tb-table tbody tr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 6px; border-bottom: 1px solid var(--md-outline-variant); }
-    :root body .tb-raw .tb-table tbody td { display: block; padding: 0; border: 0; width: auto; }
-    :root body .tb-raw .tb-table td.tb-col-actions { grid-row: 1 / span 2; grid-column: 3; }
-    :root body .tb-raw .tb-table tbody td:nth-child(3) { grid-column: 1 / span 2; color: var(--md-on-surface-variant); font-size: .85rem; }
 }
-
-/* Raw history, folded */
-
-.tb-raw { padding: 0; }
-
-.tb-raw > summary { display: flex; align-items: center; gap: 14px; padding: 20px 24px; cursor: pointer; list-style: none; }
-
-.tb-raw > summary::-webkit-details-marker { display: none; }
-
-.tb-raw-title { display: flex; flex-direction: column; flex: 1 1 auto; }
-
-.tb-raw .tb-section-chevron { transition: transform .3s var(--tb-ease); }
-
-.tb-raw[open] .tb-section-chevron { transform: rotate(180deg); }
-
-.tb-raw-body { padding: 0 24px 24px; }
-
-.tb-raw-loading { position: relative; height: 120px; display: grid; place-items: center; border-radius: var(--tb-shape-lg); }
-
-.tb-raw-tools { margin-bottom: 12px; }
 
 /* ============================== Gestion page (MANAGER, ADMIN) ============================== */
 
@@ -2138,3 +2110,12 @@ html.tb-anchor-manual { overflow-anchor: none; }
     .tb-device-now { padding: 18px; }
 }
 .tb-device-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+/* Rooms floor by floor (Maison, the page of a building): a small title over each floor */
+.tb-floor-title { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; color: var(--md-on-surface-variant); font-size: .92rem; font-weight: 700; letter-spacing: .02em; }
+.tb-floor-title:first-child { margin-top: 4px; }
+.tb-floor-title .pi { font-size: .8rem; opacity: .7; }
+.tb-floor-title .tb-section-meta { font-size: .85rem; font-weight: 500; }
+/* The page of a building or a floor: the last 24 h on each room card */
+.tb-room-mini .tb-spark { height: 46px; margin: 10px -2px 0; }
+.tb-room-mini .tb-spark-caption { display: none; }
+.tb-room-mini .tb-spark-loading { height: 46px; margin-top: 10px; }
