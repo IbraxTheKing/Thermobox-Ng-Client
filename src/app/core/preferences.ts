@@ -4,7 +4,7 @@ import { Injectable, computed, effect, inject, signal, untracked } from '@angula
 import { StyleSite } from '../models/models';
 import { TARGET } from '../../platforms/current';
 import { LanguageChoice } from './i18n';
-import { HomeColors } from './colors';
+import { HomeColors, StateColors } from './colors';
 
 export type Theme = 'light' | 'dark';
 /** What the user picked on the Preferences page: a theme, or the one of the system. */
@@ -32,9 +32,20 @@ interface Stored {
   notifyRooms?: NotifyRooms;
   /** Language of the app (core/i18n.ts reads it before the app starts). */
   language?: LanguageChoice;
+  /** The colours of the states chosen; absent: ThermoBox's. */
+  stateColors?: StateColors;
+  /** Colours for a colour vision deficiency (state-colors.ts). */
+  colorBlind?: ColorBlind;
+  /** The page behind the content: the colour of what is shown, neutral, or the accent. */
+  pageBackground?: PageBackground;
   /** Desktop apps: also offer the prereleases of the client (beta, RC, nightly) as updates. */
   prereleases?: boolean;
 }
+
+/** none, or the colours made for a red-green (deuteranopia, protanopia) or blue-yellow (tritanopia) vision. */
+export type ColorBlind = 'none' | 'red-green' | 'blue-yellow';
+/** state: the colour of the room or of the state shown; neutral: none; accent: the accent colour. */
+export type PageBackground = 'state' | 'neutral' | 'accent';
 
 /** Rooms followed by the notifications of the setpoint. */
 export type NotifyRooms = 'favorites' | 'all';
@@ -67,6 +78,10 @@ export class PreferencesService {
     return c === 'auto' ? (this.systemDark() ? 'dark' : 'light') : c;
   });
   readonly tint = signal(this.stored.tint ?? true);
+  /** The page behind the content; « Couleurs selon l'état » (tint) of before is its state / neutral. */
+  readonly pageBackground = signal<PageBackground>(this.stored.pageBackground ?? (this.stored.tint === false ? 'neutral' : 'state'));
+  readonly stateColors = signal<StateColors | null>(this.stored.stateColors ?? null);
+  readonly colorBlind = signal<ColorBlind>(this.stored.colorBlind ?? 'none');
   readonly unit = signal<Unit>(this.stored.unit ?? 'C');
   readonly keyboard = signal(this.stored.keyboard ?? true);
   /** Computers: the side bar shows the names of the pages, or only their icons. */
@@ -81,7 +96,8 @@ export class PreferencesService {
   readonly buildingOrder = signal<string[]>(this.stored.buildingOrder ?? []);
   readonly style = signal<StyleSite>('glass');
   /** Accent colour: the ThermoBox green, the system's, or a palette (AccentService applies it). */
-  readonly accent = signal<string>(this.stored.accent ?? 'default');
+  /** The desktop apps follow the accent colour of the system by default, the others ThermoBox's green. */
+  readonly accent = signal<string>(this.stored.accent ?? (TARGET.desktopOs ? 'system' : 'default'));
   /** « Maison »: Christmas, Halloween… change the look of the app on their days (on by default). */
   readonly seasons = signal(this.stored.seasons ?? true);
   /** Apps: notifications of the setpoint (off until the user turns them on). */
@@ -106,6 +122,9 @@ export class PreferencesService {
       root.dataset['theme'] = this.theme();
       root.dataset['motion'] = this.reducedMotion() ? 'off' : 'on';
       root.dataset['tint'] = this.tint() ? 'on' : 'off';
+      root.dataset['pageBackground'] = this.pageBackground();
+      if (this.colorBlind() === 'none') delete root.dataset['colorblind'];
+      else root.dataset['colorblind'] = this.colorBlind();
       root.dataset['style'] = this.style();
       root.dataset['unit'] = this.unit() === 'F' ? '°F' : '°C';
       root.dataset['sidebar'] = this.sidebarCollapsed() ? 'collapsed' : 'full';
@@ -115,6 +134,9 @@ export class PreferencesService {
       const json = JSON.stringify({
         theme: this.themeChoice(),
         tint: this.tint(),
+        pageBackground: this.pageBackground(),
+        stateColors: this.stateColors() ?? undefined,
+        colorBlind: this.colorBlind(),
         unit: this.unit(),
         keyboard: this.keyboard(),
         sidebarCollapsed: this.sidebarCollapsed(),
@@ -140,6 +162,12 @@ export class PreferencesService {
     addEventListener('storage', (e) => e.key === KEY && this.reload());
   }
 
+  /** Préférences › Fond des pages: the page tint (« Couleurs selon l'état ») follows. */
+  setPageBackground(b: PageBackground): void {
+    this.pageBackground.set(b);
+    this.tint.set(b === 'state');
+  }
+
   /** What was written last (or read at start): the stored text of these preferences. */
   private written = JSON.stringify(this.stored);
   /** How many times this window wrote the preferences (not those read from another window). */
@@ -158,6 +186,9 @@ export class PreferencesService {
     this.written = raw;
     if (p.theme) this.themeChoice.set(p.theme);
     if (p.tint != null) this.tint.set(p.tint);
+    if (p.pageBackground) this.pageBackground.set(p.pageBackground);
+    this.stateColors.set(p.stateColors ?? null);
+    if (p.colorBlind) this.colorBlind.set(p.colorBlind);
     if (p.unit) this.unit.set(p.unit);
     if (p.keyboard != null) this.keyboard.set(p.keyboard);
     if (p.sidebarCollapsed != null) this.sidebarCollapsed.set(p.sidebarCollapsed);

@@ -811,13 +811,13 @@ a.tb-crumb:hover { background: var(--md-secondary-container); color: var(--md-on
 
 .tb-stat-note { margin-top: -8px; color: var(--md-on-surface-variant); font-size: .9rem; overflow-wrap: anywhere; }
 
-.tb-stat-hot { background: linear-gradient(140deg, color-mix(in srgb, var(--md-error) 18%, transparent), transparent), var(--tb-glass); }
+.tb-stat-hot { background: linear-gradient(140deg, color-mix(in srgb, var(--tb-hot, var(--md-error)) 18%, transparent), transparent), var(--tb-glass); }
 
-.tb-stat-cold { background: linear-gradient(140deg, color-mix(in srgb, #2bb3d1 22%, transparent), transparent), var(--tb-glass); }
+.tb-stat-cold { background: linear-gradient(140deg, color-mix(in srgb, var(--tb-cold, #2bb3d1) 22%, transparent), transparent), var(--tb-glass); }
 
-.tb-stat-hot .tb-deg { color: var(--md-error); }
+.tb-stat-hot .tb-deg { color: var(--tb-hot, var(--md-error)); }
 
-.tb-stat-cold .tb-deg { color: #2b9fd1; }
+.tb-stat-cold .tb-deg { color: var(--tb-cold, #2b9fd1); }
 
 .tb-compare .tb-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
@@ -834,8 +834,8 @@ a.tb-crumb:hover { background: var(--md-secondary-container); color: var(--md-on
 .tb-stat-spark { display: block; width: 100%; height: 34px; margin-top: auto; overflow: visible; }
 .tb-stat-spark-line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .tb-stat-spark-fill { fill: currentColor; opacity: .12; stroke: none; }
-.tb-stat-hot .tb-stat-spark { color: var(--md-error); }
-.tb-stat-cold .tb-stat-spark { color: #2b9fd1; }
+.tb-stat-hot .tb-stat-spark { color: var(--tb-hot, var(--md-error)); }
+.tb-stat-cold .tb-stat-spark { color: var(--tb-cold, #2b9fd1); }
 .tb-stat-spark-wait { border-radius: 6px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--md-on-surface) 8%, transparent), transparent) 0 0 / 200% 100%; animation: tb-stat-wait 1.4s linear infinite; }
 @keyframes tb-stat-wait { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .tb-stat-spark-wait { animation: none; } .tb-stat-link { transition: none; } }
@@ -2088,6 +2088,30 @@ kbd {
    holdPlace): not the browser's anchoring as well */
 html.tb-anchor-manual { overflow-anchor: none; }
 
+/* Colour-blind modes (Préférences): each state also shows a sign, its colour is not the only clue */
+:root[data-colorblind] .tb-state::before { width: auto; height: auto; border-radius: 0; background: none; color: var(--tone); font-size: .72rem; line-height: 1; }
+:root[data-colorblind] .tb-tone-stable .tb-state::before, :root[data-colorblind] .tb-state.tb-tone-stable::before { content: "●"; }
+:root[data-colorblind] .tb-tone-heating .tb-state::before, :root[data-colorblind] .tb-state.tb-tone-heating::before { content: "▼"; }
+:root[data-colorblind] .tb-tone-hot .tb-state::before, :root[data-colorblind] .tb-state.tb-tone-hot::before { content: "▲"; }
+:root[data-colorblind] .tb-tone-unknown .tb-state::before, :root[data-colorblind] .tb-state.tb-tone-unknown::before { content: "?"; font-weight: 800; }
+
+/* Fond des pages › Accent: the page takes a soft tint of the accent, whatever is shown */
+:root[data-page-background="accent"]:not([data-style="panel"]) .tb-background-page { display: block; background-color: color-mix(in oklab, var(--md-primary) 14%, var(--tb-background)) !important; }
+
+/* Préférences › Couleurs des états */
+.tb-state-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tb-state-preset { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid var(--tb-glass-line); border-radius: 999px; background: var(--tb-field); color: var(--md-on-surface); font: inherit; font-size: .85rem; cursor: pointer; }
+.tb-state-preset[aria-checked="true"] { border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary); }
+.tb-state-preset:disabled { opacity: .5; cursor: default; }
+.tb-state-swatches { display: inline-flex; }
+.tb-state-swatches > span { width: 14px; height: 14px; margin-left: -4px; border: 2px solid var(--md-surface); border-radius: 50%; }
+.tb-state-swatches > span:first-child { margin-left: 0; }
+.tb-state-pickers { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; }
+.tb-state-picker { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; cursor: pointer; }
+.tb-state-picker input[type="color"] { width: 30px; height: 30px; padding: 0; border: 1px solid var(--tb-glass-line); border-radius: 8px; background: none; cursor: pointer; }
+.tb-state-picker input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+.tb-state-picker input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.tb-state-picker input:disabled { opacity: .5; cursor: default; }
 /* ============================== The page of a box (device-view.ts) ============================== */
 
 .tb-device-now { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; margin-bottom: 16px; padding: 24px 28px; }

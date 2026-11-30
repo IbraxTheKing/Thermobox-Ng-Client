@@ -5,7 +5,9 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth';
 import { KeyboardService } from '../../core/keyboard';
 import { PlatformService } from '../../core/platform';
-import { ThemeChoice, PreferencesService } from '../../core/preferences';
+import { ColorBlind, PageBackground, ThemeChoice, PreferencesService } from '../../core/preferences';
+import { STATE_PRESETS, StateColorService, THERMOBOX_STATES } from '../../core/state-colors';
+import { StateColors } from '../../core/colors';
 import { ServerFeaturesService } from '../../services/server-features.service';
 import { TbSwitch } from '../../ui/controls';
 import { DesktopService } from '../../core/desktop';
@@ -78,6 +80,40 @@ export class PreferencesPage {
     { id: 'auto', label: $localize`Système`, icon: 'pi-mobile' },
   ];
   protected readonly panel = computed(() => this.prefs.style() === 'panel');
+
+  protected readonly backgrounds: { id: PageBackground; label: string }[] = [
+    { id: 'state', label: $localize`Selon l'état` },
+    { id: 'neutral', label: $localize`Neutre` },
+    { id: 'accent', label: $localize`Accent` },
+  ];
+  protected readonly colorBlindModes: { id: ColorBlind; label: string }[] = [
+    { id: 'none', label: $localize`Aucun` },
+    { id: 'red-green', label: $localize`Rouge-vert` },
+    { id: 'blue-yellow', label: $localize`Bleu-jaune` },
+  ];
+  protected readonly statePresets = STATE_PRESETS;
+  protected readonly stateKeys: { key: keyof StateColors; label: string }[] = [
+    { key: 'below', label: $localize`En chauffe` },
+    { key: 'stable', label: $localize`Stable` },
+    { key: 'above', label: $localize`Trop chaud` },
+  ];
+  private readonly stateColors = inject(StateColorService);
+  /** The colours shown in the pickers: those in use. */
+  protected readonly shownStates = computed(() => this.stateColors.colors() ?? THERMOBOX_STATES);
+  /** The ready-made set chosen, null: colours of one's own. */
+  protected readonly statePreset = computed(() => {
+    const c = this.prefs.stateColors();
+    if (!c) return 'thermobox';
+    return STATE_PRESETS.find((p) => p.colors.below === c.below && p.colors.stable === c.stable && p.colors.above === c.above)?.id ?? null;
+  });
+
+  protected choosePreset(id: string): void {
+    this.prefs.stateColors.set(id === 'thermobox' ? null : (STATE_PRESETS.find((p) => p.id === id)?.colors ?? null));
+  }
+
+  protected setStateColor(k: keyof StateColors, color: string): void {
+    this.prefs.stateColors.set({ ...(this.prefs.stateColors() ?? THERMOBOX_STATES), [k]: color });
+  }
   protected readonly palettes = PALETTES;
   protected readonly defaultSwatch = DEFAULT_SWATCH;
   protected readonly swatch = swatch;

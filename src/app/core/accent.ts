@@ -35,6 +35,15 @@ export const PALETTES: Palette[] = [
   { id: 'rose', label: $localize`Rose`, h: 355, c: 0.12 },
   { id: 'lavender', label: $localize`Lavande`, h: 295, c: 0.12 },
   { id: 'slate', label: $localize`Ardoise`, h: 255, c: 0.025 },
+  { id: 'mint', label: $localize`Menthe`, h: 165, c: 0.09 },
+  { id: 'sky', label: $localize`Ciel`, h: 230, c: 0.1 },
+  { id: 'indigo', label: $localize`Indigo`, h: 275, c: 0.14 },
+  { id: 'plum', label: $localize`Prune`, h: 320, c: 0.11 },
+  { id: 'raspberry', label: $localize`Framboise`, h: 5, c: 0.15 },
+  { id: 'terracotta', label: $localize`Terre cuite`, h: 45, c: 0.1 },
+  { id: 'olive', label: $localize`Olive`, h: 110, c: 0.08 },
+  { id: 'sand', label: $localize`Sable`, h: 80, c: 0.05 },
+  { id: 'graphite', label: $localize`Graphite`, h: 0, c: 0 },
 ];
 
 /**
