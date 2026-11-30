@@ -21,7 +21,8 @@
 //!   Or, as Préférences choose, the window of the system with a native header bar of GTK 3; the
 //!   rendering on the processor where there is no graphics card (linux.rs).
 //!
-//! API calls go through tauri-plugin-http (see src/app/core/desktop.ts).
+//! API calls go through tauri-plugin-http (see src/app/core/desktop.ts). Updates of the app
+//! itself: updater.rs.
 
 #[cfg(target_os = "linux")]
 mod linux;
@@ -30,6 +31,7 @@ mod mac;
 #[cfg(target_os = "macos")]
 mod menu;
 mod tls;
+mod updater;
 #[cfg(windows)]
 mod win;
 
@@ -321,6 +323,9 @@ fn main() {
         sys_locale::get_locale().is_some_and(|l| l.to_lowercase().starts_with("fr")),
         std::sync::atomic::Ordering::Relaxed,
     );
+    let context = tauri::generate_context!();
+    // Updates from the app: only a build with a public key (desktop.yml, updater.rs)
+    let updates = updater::configured(&context);
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
@@ -328,6 +333,7 @@ fn main() {
         .manage(PageReady::default())
         .manage(tls::Tls::default())
         .manage(Backdrop::default())
+        .manage(updater::Updates::new(updates))
         .setup(|app| {
             // macOS: Liquid Glass (26 and up) or the vibrancy of a side bar behind the window
             #[cfg(target_os = "macos")]
@@ -362,12 +368,13 @@ fn main() {
             let _ = app;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![settings_window, snap_layouts, system_accent, page_ready, window_acrylic, window_theme, app_language, decoration_layout, clipboard_text, linux_options, set_linux_options, native_chrome, mac_style, settings_height, about_window, tls::tls_pins, tls::tls_probe, tls::tls_fetch]);
+        .invoke_handler(tauri::generate_handler![settings_window, snap_layouts, system_accent, page_ready, window_acrylic, window_theme, app_language, decoration_layout, clipboard_text, linux_options, set_linux_options, native_chrome, mac_style, settings_height, about_window, tls::tls_pins, tls::tls_probe, tls::tls_fetch, updater::updater_support, updater::updater_check, updater::updater_install]);
+    let builder = if updates { builder.plugin(tauri_plugin_updater::Builder::new().build()) } else { builder };
     #[cfg(target_os = "macos")]
     let builder = builder
         .plugin(tauri_plugin_liquid_glass::init())
         .manage(mac::Materials::default())
         .menu(menu::build)
         .on_menu_event(menu::on_event);
-    builder.run(tauri::generate_context!()).expect("Thermobox could not start");
+    builder.run(context).expect("Thermobox could not start");
 }

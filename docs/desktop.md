@@ -70,3 +70,45 @@ Signing (optional secrets):
   right click › Ouvrir (or System Settings › Privacy & Security › Open anyway).
 - Windows: not signed; SmartScreen asks to confirm the first time (« Informations complémentaires ›
   Exécuter quand même »).
+
+## Updates from the app
+
+The apps update themselves (`src-tauri/src/updater.rs`, `src/app/core/app-update.ts`):
+
+- a few seconds after the start, then once a day, the newest version on GitHub is checked: the
+  stable ones, or also the prereleases with **Préférences › Mises à jour › Recevoir les
+  préversions** (on by default on a prerelease);
+- a version ready for this system shows a banner on the overview, **Installer et redémarrer** or
+  **Plus tard**; À propos and Préférences offer it too, with **Rechercher** to check now;
+- the file is downloaded, its signature checked against the public key built into the app, then:
+  macOS replaces the `.app`, Windows runs the installer in passive mode (it starts the app again),
+  Linux replaces the `.AppImage` or installs the `.deb` / `.rpm` (the system asks for the password).
+
+The app chooses the release (the order of the client's versions, `core/version.ts`) and reads its
+`latest.json`, written by `desktop.yml` (job « Update manifest »): for each system, its file and its
+signature.
+
+### Setting it up (once)
+
+```bash
+npx tauri signer generate -w thermobox-updater.key   # a password is asked (can be empty)
+```
+
+In the repository, **Settings › Secrets and variables › Actions**:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `TAURI_UPDATER_PUBKEY` | the content of `thermobox-updater.key.pub` |
+| Secret | `TAURI_SIGNING_PRIVATE_KEY` | the content of `thermobox-updater.key` |
+| Secret | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | its password (only if it has one) |
+
+Keep the private key out of the repository, and safe: an app only accepts files signed with it. A
+new key means apps built with the former one can no longer update themselves (they need the new
+version installed by hand once).
+
+Without these, the apps are built as before: no updates from the app, the About page links to the
+release. Versions published before this cannot update themselves either: the first one with the
+key is installed by hand.
+
+Version of the app: semver for Tauri, the month without its leading zero (`27.01.0` → `27.1.0`); the
+client shows the tag.

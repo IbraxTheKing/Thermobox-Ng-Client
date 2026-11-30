@@ -13,6 +13,7 @@ const ICONS: Record<string, string> = {
   'tb-pref-look': 'pi-palette',
   'tb-pref-tools': 'pi-wrench',
   'tb-pref-notify': 'pi-bell',
+  'tb-pref-updates': 'pi-download',
   'tb-pref-misc': 'pi-sliders-h',
 };
 const KEY = 'tb-mac-settings-tab';

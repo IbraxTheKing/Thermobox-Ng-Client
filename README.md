@@ -196,7 +196,9 @@ Same workflows as the server (`.github/workflows`):
 The next version is given by `scripts/next-version.sh`: the patch after the last stable when it is
 of the current month (`26.12.0` → `26.12.1`), else `YY.MM.0` of the current month (`27.01.0`).
 - **Desktop apps** (`desktop.yml`): the Windows, macOS and Linux apps, added to each of these
-  releases (and built on each change of `src-tauri/`); see [docs/desktop.md](docs/desktop.md)
+  releases (and built on each change of `src-tauri/`); see [docs/desktop.md](docs/desktop.md). They
+  update themselves from these releases (signed files and `latest.json`, once the signing key is
+  set up: [docs/desktop.md](docs/desktop.md#updates-from-the-app))
 
 ## Production
 

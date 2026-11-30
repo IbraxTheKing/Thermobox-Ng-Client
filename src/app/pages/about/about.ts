@@ -11,6 +11,8 @@ import { ServerService } from '../../core/api.config';
 import { UpdatesState } from '../../models/models';
 import { UpdateService } from '../../services/update.service';
 import { ClientUpdateService } from '../../core/client-update';
+import { AppUpdateService } from '../../core/app-update';
+import { TbAppUpdateRow } from '../../ui/app-update';
 import { COMMIT_CLIENT, VERSION_CLIENT } from '../../core/version';
 import { AuthService } from '../../core/auth';
 import { DesktopService } from '../../core/desktop';
@@ -29,7 +31,7 @@ interface Link {
  */
 @Component({
   selector: 'tb-about',
-  imports: [TrPipe, TbServerLogo, NgTemplateOutlet],
+  imports: [TrPipe, TbServerLogo, NgTemplateOutlet, TbAppUpdateRow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './about.html',
 })
@@ -57,6 +59,7 @@ export class AboutPage {
   protected readonly versionClient = VERSION_CLIENT;
   protected readonly commitClient = COMMIT_CLIENT;
   protected readonly updateClient = inject(ClientUpdateService);
+  protected readonly appUpdate = inject(AppUpdateService);
   protected readonly versionAngular = VERSION.full;
   protected readonly platformName = this.desktop.active
     ? `Application ${this.desktop.name()}`

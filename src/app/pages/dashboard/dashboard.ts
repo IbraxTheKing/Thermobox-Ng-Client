@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { errorMessage } from '../../core/api.config';
 import { AuthService } from '../../core/auth';
 import { UpdateNoticeService } from '../../core/update-notice';
+import { TbAppUpdateBanner } from '../../ui/app-update';
 import { PointT, Sparkline, sparkline } from '../../core/curves';
 import { clockTime, time } from '../../core/dates';
 import { STATES, RoomState, STATE_ORDER, countLabel, stateOf } from '../../core/state';
@@ -74,7 +75,7 @@ interface Block {
  */
 @Component({
   selector: 'tb-dashboard',
-  imports: [TbContextMenu, TrPipe, RouterLink, TbRoomCard, TbRoomOverview],
+  imports: [TbContextMenu, TrPipe, RouterLink, TbRoomCard, TbRoomOverview, TbAppUpdateBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.html',
   // Computers: the size of the cards (the slider of the header)

@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, Injector, effect, inject, runInInjectionContext } from '@angular/core';
 
-import { DesktopService, SystemNotification } from '../../app/core/desktop';
+import { AppUpdateProgress, DesktopService, SystemNotification } from '../../app/core/desktop';
 import { language } from '../../app/core/i18n';
 import { ConfirmService } from '../../app/core/messages';
 import { PreferencesService } from '../../app/core/preferences';
@@ -117,6 +117,24 @@ export class TauriDesktopService extends DesktopService {
     const n = await import('@tauri-apps/plugin-notification');
     if (await n.isPermissionGranted()) return true;
     return ask && (await n.requestPermission()) === 'granted';
+  }
+
+  // Updates of the app itself (src-tauri/src/updater.rs)
+  override async updaterSupport(): Promise<string | null> {
+    const { invoke } = await import('@tauri-apps/api/core');
+    return (await invoke<string | null>('updater_support').catch(() => null)) ?? null;
+  }
+
+  override async updaterCheck(tag: string): Promise<string | null> {
+    const { invoke } = await import('@tauri-apps/api/core');
+    return (await invoke<string | null>('updater_check', { tag })) ?? null;
+  }
+
+  override async updaterInstall(progress: (p: AppUpdateProgress) => void): Promise<void> {
+    const { Channel, invoke } = await import('@tauri-apps/api/core');
+    const channel = new Channel<AppUpdateProgress>();
+    channel.onmessage = progress;
+    await invoke('updater_install', { progress: channel });
   }
 
   private readonly images = new Map<string, Promise<string>>();
