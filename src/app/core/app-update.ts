@@ -47,6 +47,12 @@ export class AppUpdateService {
   readonly state = signal<AppUpdateState>('idle');
   /** The version ready to install (its file found for this system). */
   readonly ready = signal<PublishedClientVersion | null>(null);
+  /**
+   * A newer version published, whose file for this system is not there yet (its build is still
+   * running, a few minutes after the release): checked again every 10 minutes until it is.
+   */
+  readonly pending = signal<PublishedClientVersion | null>(null);
+  private pendingTimer: ReturnType<typeof setTimeout> | null = null;
   /** 0 to 1 while downloading, null when the size is not known. */
   readonly progress = signal<number | null>(null);
   readonly error = signal<string | null>(null);
@@ -105,10 +111,22 @@ export class AppUpdateService {
       const now = new Date();
       this.checkedAt.set(now);
       write(CHECKED_KEY, String(now.getTime()));
-      // The newest that has the files of the desktop apps
-      const latest = this.versions.available()?.find((v) => v.installable) ?? null;
-      const found = latest ? await this.desktop.updaterCheck(latest.version.tag) : null;
-      this.ready.set(found ? latest : null);
+      // The newest that has the file of this system (latest.json, desktop.yml)
+      const available = this.versions.available() ?? [];
+      let found: PublishedClientVersion | null = null;
+      for (const v of available.filter((x) => x.installable)) {
+        // A latest.json without this system yet: its build is not done
+        if (await this.desktop.updaterCheck(v.version.tag).catch(() => null)) {
+          found = v;
+          break;
+        }
+      }
+      this.ready.set(found);
+      // Newer than what can be installed: on its way
+      const newest = available[0] ?? null;
+      this.pending.set(newest && newest !== found ? newest : null);
+      if (this.pendingTimer) clearTimeout(this.pendingTimer);
+      this.pendingTimer = this.pending() ? setTimeout(() => void this.check(true), 10 * 60_000) : null;
       this.state.set(found ? 'ready' : 'idle');
     } catch (e) {
       this.fail(e);

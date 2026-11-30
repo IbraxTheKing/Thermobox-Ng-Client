@@ -76,6 +76,8 @@ export class TbAppUpdateBanner {
           <span i18n class="tb-muted">Recherche…</span>
         } @else if (u.error(); as err) {
           <span class="tb-muted tb-pref-note-off">{{ err }}</span>
+        } @else if (u.pending(); as p) {
+          <span i18n class="tb-muted">{{ p.version.tag }} publiée, son installation pour cet ordinateur est encore en préparation (quelques minutes). Nouvelle vérification dans 10 min.</span>
         } @else if (u.checkedAt(); as at) {
           <span i18n class="tb-muted">À jour · vérifié le {{ at.toLocaleString() }}</span>
         } @else {
