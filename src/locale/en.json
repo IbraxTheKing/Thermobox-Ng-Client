@@ -91,6 +91,42 @@
     "fr": "Ardoise",
     "en": "Slate"
   },
+  "7872105885995635637": {
+    "fr": "Menthe",
+    "en": "Mint"
+  },
+  "8518814629747057507": {
+    "fr": "Ciel",
+    "en": "Sky"
+  },
+  "6019292516079167066": {
+    "fr": "Indigo",
+    "en": "Indigo"
+  },
+  "405111989589730898": {
+    "fr": "Prune",
+    "en": "Plum"
+  },
+  "3857590672724927386": {
+    "fr": "Framboise",
+    "en": "Raspberry"
+  },
+  "7691272069887540626": {
+    "fr": "Terre cuite",
+    "en": "Terracotta"
+  },
+  "6294189844728482923": {
+    "fr": "Olive",
+    "en": "Olive"
+  },
+  "6000877320447989096": {
+    "fr": "Sable",
+    "en": "Sand"
+  },
+  "6676568526397940446": {
+    "fr": "Graphite",
+    "en": "Graphite"
+  },
   "1642377808028774180": {
     "fr": "Ce navigateur ne donne pas la couleur d'accent du système (Firefox et Safari la donnent).",
     "en": "This browser does not share the system accent colour (Firefox and Safari do)."
@@ -330,6 +366,26 @@
   "2707735591768808379": {
     "fr": "Joyeux Noël",
     "en": "Merry Christmas"
+  },
+  "8775352138813492924": {
+    "fr": "ThermoBox",
+    "en": "ThermoBox"
+  },
+  "9001150950010496173": {
+    "fr": "Classique",
+    "en": "Classic"
+  },
+  "3322320002026576470": {
+    "fr": "Chaleureux",
+    "en": "Warm"
+  },
+  "1911151952265094170": {
+    "fr": "Pastel",
+    "en": "Pastel"
+  },
+  "7514617750126566083": {
+    "fr": "Vif",
+    "en": "Vivid"
   },
   "3905239345805877394": {
     "fr": "Stable",
@@ -1939,17 +1995,13 @@
     "fr": "Accent de couleur {$START_TAG_SPAN}{$INTERPOLATION}{$CLOSE_TAG_SPAN}",
     "en": "Accent colour {$START_TAG_SPAN}{$INTERPOLATION}{$CLOSE_TAG_SPAN}"
   },
-  "8706254270589558171": {
-    "fr": "Teinte du fond, des surfaces et des boutons. Les couleurs des états et des courbes ne changent pas.",
-    "en": "Tint of the background, the surfaces and the buttons. The colours of the states and the curves do not change."
+  "7122984760129005584": {
+    "fr": "Teinte des surfaces et des boutons. Les couleurs des états se choisissent plus bas.",
+    "en": "Tint of the surfaces and the buttons. The colours of the states are chosen below."
   },
   "8101673460567019475": {
     "fr": "Accent de couleur",
     "en": "Accent colour"
-  },
-  "8775352138813492924": {
-    "fr": "ThermoBox",
-    "en": "ThermoBox"
   },
   "8869735381476040155": {
     "fr": "Couleur du système",
@@ -1963,17 +2015,37 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Suit la couleur d'accent de l'appareil, aussi quand elle change.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Follows the accent colour of the device, also when it changes."
   },
-  "1969443142938618319": {
-    "fr": "Couleurs selon l'état",
-    "en": "Colours by state"
+  "501119611328736047": {
+    "fr": "Fond des pages",
+    "en": "Page background"
   },
-  "4758862687136975148": {
-    "fr": " La page prend la teinte de ce qui est affiché : verte pour une salle stable, orange en chauffe, rouge trop chaude. Désactivées, les couleurs restent les mêmes partout. ",
-    "en": " The page takes the tint of what is shown: green for a stable room, orange when heating, red when too warm. Turned off, the colours stay the same everywhere. "
+  "2839039654525335339": {
+    "fr": "Selon l'état : verte pour une salle stable, orange en chauffe, rouge trop chaude. Neutre : la même partout. Accent : une teinte légère de l'accent de couleur.",
+    "en": "By state: green for a stable room, orange while heating, red when too hot. Neutral: the same everywhere. Accent: a light tint of the accent colour."
   },
   "826698338795263308": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet avec le style panneau de configuration choisi par l'administrateur.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect with the control panel style chosen by the administrator."
+  },
+  "888840722819083390": {
+    "fr": "Couleurs des états",
+    "en": "State colours"
+  },
+  "2768810572513678632": {
+    "fr": "En chauffe (sous la consigne), stable, trop chaud : les pastilles, les cartes, les courbes et les couleurs des pièces.",
+    "en": "Heating (below the setpoint), stable, too hot: the badges, the cards, the curves and the colours of the rooms."
+  },
+  "6882845956692032127": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Remplacées par celles du mode daltonien choisi.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Replaced by those of the colour-blind mode chosen."
+  },
+  "1353811663709823588": {
+    "fr": "Mode daltonien",
+    "en": "Colour-blind mode"
+  },
+  "7051773574118212889": {
+    "fr": "Des couleurs qui restent distinctes pour une vision rouge-vert (deutéranopie, protanopie) ou bleu-jaune (tritanopie), pour les états, les pièces et les courbes ; chaque état montre aussi un signe (▼ ● ▲).",
+    "en": "Colours that stay apart for red-green (deuteranopia, protanopia) or blue-yellow (tritanopia) vision, for the states, the rooms and the curves; each state also shows a sign (▼ ● ▲)."
   },
   "8843753180417342333": {
     "fr": "Couleur des pièces",
@@ -2126,6 +2198,30 @@
   "1894701547497580370": {
     "fr": "Système",
     "en": "System"
+  },
+  "6303278141905555270": {
+    "fr": "Selon l'état",
+    "en": "By state"
+  },
+  "1573535685583811628": {
+    "fr": "Neutre",
+    "en": "Neutral"
+  },
+  "162289955305905606": {
+    "fr": "Accent",
+    "en": "Accent"
+  },
+  "4574589003110423438": {
+    "fr": "Aucun",
+    "en": "None"
+  },
+  "9198385439476503458": {
+    "fr": "Rouge-vert",
+    "en": "Red-green"
+  },
+  "42153972559716112": {
+    "fr": "Bleu-jaune",
+    "en": "Blue-yellow"
   },
   "3530042965492468435": {
     "fr": "Application {$PH}",
@@ -4210,10 +4306,6 @@
   "7170003222905485444": {
     "fr": "Afficher la suite",
     "en": "Show more"
-  },
-  "4574589003110423438": {
-    "fr": "Aucun",
-    "en": "None"
   },
   "1511129190715440835": {
     "fr": "Fermer le guide",

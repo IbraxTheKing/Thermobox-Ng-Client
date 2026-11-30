@@ -48,7 +48,7 @@
         <span class="tb-section-icon"><i class="pi pi-palette"></i></span>
         <div class="tb-pref-text">
           <strong i18n>Accent de couleur <span class="tb-accent-name">{{ accentName() }}</span></strong>
-          <span i18n class="tb-muted">Teinte du fond, des surfaces et des boutons. Les couleurs des états et des courbes ne changent pas.</span>
+          <span i18n class="tb-muted">Teinte des surfaces et des boutons. Les couleurs des états se choisissent plus bas.</span>
           <div class="tb-accents" role="radiogroup" i18n-aria-label aria-label="Accent de couleur">
             <button type="button" role="radio" class="tb-accent" i18n-title title="ThermoBox" i18n-aria-label aria-label="ThermoBox"
                     [attr.aria-checked]="prefs.accent() === 'default'" [style.--accent]="defaultSwatch" (click)="prefs.accent.set('default')">
@@ -73,20 +73,62 @@
           }
         </div>
       </div>
-      <!-- The panel style keeps its enamel everywhere: the tint of the page has no effect there -->
+      <!-- The page behind the content: the colour of what is shown, none, or the accent (not in the panel style) -->
       <div class="tb-pref" [class.tb-pref-off]="panel()">
-        <span class="tb-section-icon"><i class="pi pi-palette"></i></span>
+        <span class="tb-section-icon"><i class="pi pi-image"></i></span>
         <div class="tb-pref-text">
-          <strong i18n>Couleurs selon l'état</strong>
-          <span i18n class="tb-muted">
-            La page prend la teinte de ce qui est affiché : verte pour une salle stable, orange en chauffe, rouge trop chaude.
-            Désactivées, les couleurs restent les mêmes partout.
-          </span>
+          <strong i18n>Fond des pages</strong>
+          <span i18n class="tb-muted">Selon l'état : verte pour une salle stable, orange en chauffe, rouge trop chaude. Neutre : la même partout. Accent : une teinte légère de l'accent de couleur.</span>
           @if (panel()) {
             <span i18n class="tb-pref-note tb-pref-note-off"><i class="pi pi-info-circle"></i> Sans effet avec le style panneau de configuration choisi par l'administrateur.</span>
           }
         </div>
-        <tb-switch [checked]="prefs.tint() && !panel()" [disabled]="panel()" (checkedChange)="prefs.tint.set($event)" i18n-label label="Couleurs selon l'état" />
+        <div class="tb-segmented" role="radiogroup" i18n-aria-label aria-label="Fond des pages">
+          @for (b of backgrounds; track b.id) {
+            <button type="button" role="radio" [attr.aria-checked]="prefs.pageBackground() === b.id" [class.tb-seg-on]="prefs.pageBackground() === b.id" [disabled]="panel()" (click)="prefs.setPageBackground(b.id)">{{ b.label }}</button>
+          }
+        </div>
+      </div>
+      <!-- The colours of the states, and the colour-blind modes that replace them -->
+      <div class="tb-pref tb-pref-states">
+        <span class="tb-section-icon"><i class="pi pi-circle-fill"></i></span>
+        <div class="tb-pref-text">
+          <strong i18n>Couleurs des états</strong>
+          <span i18n class="tb-muted">En chauffe (sous la consigne), stable, trop chaud : les pastilles, les cartes, les courbes et les couleurs des pièces.</span>
+          <div class="tb-state-presets" role="radiogroup" i18n-aria-label aria-label="Couleurs des états">
+            @for (p of statePresets; track p.id) {
+              <button type="button" role="radio" class="tb-state-preset" [attr.aria-checked]="statePreset() === p.id" [disabled]="prefs.colorBlind() !== 'none'" (click)="choosePreset(p.id)">
+                <span class="tb-state-swatches" aria-hidden="true">
+                  <span [style.background]="p.colors.below"></span><span [style.background]="p.colors.stable"></span><span [style.background]="p.colors.above"></span>
+                </span>
+                {{ p.label }}
+              </button>
+            }
+          </div>
+          <div class="tb-state-pickers">
+            @for (k of stateKeys; track k.key) {
+              <label class="tb-state-picker">
+                <input type="color" [value]="shownStates()[k.key]" [disabled]="prefs.colorBlind() !== 'none'" (input)="setStateColor(k.key, $any($event.target).value)" />
+                {{ k.label }}
+              </label>
+            }
+          </div>
+          @if (prefs.colorBlind() !== 'none') {
+            <span i18n class="tb-pref-note"><i class="pi pi-info-circle"></i> Remplacées par celles du mode daltonien choisi.</span>
+          }
+        </div>
+      </div>
+      <div class="tb-pref">
+        <span class="tb-section-icon"><i class="pi pi-eye"></i></span>
+        <div class="tb-pref-text">
+          <strong i18n>Mode daltonien</strong>
+          <span i18n class="tb-muted">Des couleurs qui restent distinctes pour une vision rouge-vert (deutéranopie, protanopie) ou bleu-jaune (tritanopie), pour les états, les pièces et les courbes ; chaque état montre aussi un signe (▼ ● ▲).</span>
+        </div>
+        <div class="tb-segmented" role="radiogroup" i18n-aria-label aria-label="Mode daltonien">
+          @for (m of colorBlindModes; track m.id) {
+            <button type="button" role="radio" [attr.aria-checked]="prefs.colorBlind() === m.id" [class.tb-seg-on]="prefs.colorBlind() === m.id" (click)="prefs.colorBlind.set(m.id)">{{ m.label }}</button>
+          }
+        </div>
       </div>
       @if (!panel()) {
         <div class="tb-pref">
