@@ -4719,6 +4719,18 @@
     "fr": "Le flou de Windows (Acrylic) derrière la barre de navigation et la barre de titre, et le flou de ce qui passe sous les barres. Désactivés, tout est opaque : un peu moins de travail pour la carte graphique.",
     "en": "The Windows blur (Acrylic) behind the navigation bar and the title bar, and the blur of what goes under the bars. Turned off, everything is opaque: a little less work for the graphics card."
   },
+  "1673047947042388540": {
+    "fr": "Surfaces en Acrylic",
+    "en": "Acrylic surfaces"
+  },
+  "5322793723387367382": {
+    "fr": "Les cartes, les listes, les champs de recherche et les panneaux prennent le verre dépoli de Windows, sur le fond de la page. Désactivé : surfaces unies.",
+    "en": "The cards, lists, search boxes and panels take the frosted glass of Windows, over the page. Off: solid surfaces."
+  },
+  "3706676999143430667": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet tant que les effets de transparence sont désactivés.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect while the transparency effects are off."
+  },
   "5157829887517927872": {
     "fr": "Retour (Alt+Gauche)",
     "en": "Back (Alt+Left)"
