@@ -259,8 +259,12 @@
       @if (!d.rooms.length) {
         <div i18n class="tb-empty tb-empty-sm">Aucune salle ici pour le moment.</div>
       }
+      @for (f of roomFloors(); track f.key) {
+      @if (f.name) {
+        <h3 class="tb-floor-title"><i class="pi pi-bars" aria-hidden="true"></i>{{ f.name }}<span class="tb-section-meta">{{ f.total }}</span></h3>
+      }
       <div class="tb-boxes">
-        @for (s of d.rooms.slice(0, shownRooms.count()); track s.id) {
+        @for (s of f.rooms; track s.id) {
           <a [routerLink]="['/app/room', s.id]" class="tb-box tb-room-mini tb-tone-{{ toneOf(s) }}">
             <span class="tb-box-name"><i class="pi pi-home"></i>{{ s.name }}</span>
             <span class="tb-temp-l" [tbWatch]="s.temperature">{{ unit.t(s.temperature) }}<span class="tb-deg">°</span></span>
@@ -271,9 +275,12 @@
                 {{ unit.t(s.setpoint?.value) }} {{ unit.symbol() }}
               </span>
             </span>
+            <!-- Its last 24 h -->
+            <tb-spark [data]="roomTrends().get(s.id) ?? null" [pending]="!roomTrends().has(s.id)" />
           </a>
         }
       </div>
+      }
       <tb-more [total]="d.rooms.length" [shown]="shownRooms.count()" (more)="shownRooms.more()" i18n-label label="Afficher d'autres salles" />
     </section>
   }
