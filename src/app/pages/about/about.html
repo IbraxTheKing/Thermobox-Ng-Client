@@ -11,6 +11,10 @@
 <div class="tb-narrow">
   @if (!dialog()) {
     <header class="tb-page-head">
+      <!-- Web: back to the page it was opened from (the apps have their own way back) -->
+      @if (webBack) {
+        <a href="/app/preferences" class="tb-btn tb-icon tb-flat tb-back" i18n-title title="Retour" i18n-aria-label aria-label="Retour" (click)="backInApp($event)"><i class="pi pi-arrow-left"></i></a>
+      }
       <div class="tb-page-title">
         <span i18n class="tb-eyebrow">Thermobox</span>
         <h1 i18n>À propos</h1>

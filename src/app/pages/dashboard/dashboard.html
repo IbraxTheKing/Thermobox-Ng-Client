@@ -17,13 +17,15 @@
       }
     }
   </div>
-  <!-- Computers: the size of the cards -->
-  <label class="tb-size-cards" i18n-title title="Taille des cartes">
-    <i class="pi pi-th-large" aria-hidden="true"></i>
-    <input type="range" min="0.75" max="1.6" step="0.05" [value]="prefs.cardSize()" (input)="prefs.cardSize.set(+$any($event.target).value)"
-           i18n-aria-label aria-label="Taille des cartes" />
-    <i class="pi pi-stop" aria-hidden="true"></i>
-  </label>
+  <!-- Computers: the size of the cards, three of them -->
+  <div class="tb-segmented tb-size-cards" role="radiogroup" i18n-aria-label aria-label="Taille des cartes">
+    @for (s of cardSizes; track s.value) {
+      <button type="button" role="radio" class="tb-size-{{ s.id }}" [attr.aria-checked]="cardSize() === s.value" [class.tb-seg-on]="cardSize() === s.value"
+              [title]="s.label" [attr.aria-label]="s.label" (click)="prefs.cardSize.set(s.value)">
+        <i class="pi" [class]="s.icon" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
   <!-- Phones: pull the page down instead (PullToRefresh) -->
   @if (!pull()) {
     <button type="button" class="tb-btn tb-icon tb-tonal" data-action="refresh" i18n-title title="Actualiser" i18n-aria-label aria-label="Actualiser"

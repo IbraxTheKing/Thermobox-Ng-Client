@@ -404,19 +404,31 @@ a.tb-pref-link:hover strong { color: var(--md-primary); }
 .tb-accounts-server span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tb-accounts-server .tb-server-logo { width: 22px; height: 22px; }
 /* Preferences: the server (ADMIN, 26.12) */
-.tb-server-logo-preview { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-on-surface) 12%, transparent); color: var(--md-on-surface-variant); }
-.tb-server-logo-preview img { width: 100%; height: 100%; padding: 4px; object-fit: contain; }
 .tb-pref-actions { display: flex; flex: none; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-.tb-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
-:root body .tb-name-row > .tb-input { flex: 1 1 220px; max-width: 360px; width: auto; }
-.tb-pref-actions label.tb-btn { cursor: pointer; }
 .tb-pref-actions .tb-disabled { opacity: .5; pointer-events: none; }
-.tb-limits { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.tb-limits-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; padding: 0; border: 0; }
-.tb-limits-row legend { float: left; width: 96px; padding: 0; font-weight: 600; }
-.tb-limits-row label { display: inline-flex; align-items: center; gap: 6px; }
-.tb-limits-row .tb-input { width: 92px; }
-.tb-limits-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tb-pref-actions label.tb-btn { cursor: pointer; }
+
+/* Serveur › Réglages: one card, each row icon · text · its control on the right; one save */
+.tb-server-settings .tb-setting { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
+.tb-server-settings .tb-setting > .tb-pref-text { align-self: center; }
+.tb-server-settings .tb-setting-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; align-self: center; }
+:root body .tb-server-settings .tb-setting-control > .tb-input { width: 280px; }
+.tb-server-settings label.tb-btn { cursor: pointer; }
+.tb-server-settings .tb-disabled { opacity: .5; pointer-events: none; }
+.tb-server-settings .tb-link-btn { align-self: flex-start; margin: 4px 0 0; font-size: .9rem; }
+.tb-server-settings .tb-link-btn:disabled { opacity: .5; cursor: default; }
+.tb-server-logo-preview { overflow: hidden; padding: 0; background: #fff; color: var(--md-on-surface-variant); }
+.tb-server-logo-preview img { width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+.tb-server-settings .tb-limits { display: grid; grid-template-columns: auto 84px auto 84px auto; align-items: center; gap: 8px; }
+.tb-server-settings .tb-limits-label { font-weight: 600; }
+:root body .tb-server-settings .tb-limits .tb-input { width: 84px; text-align: right; }
+.tb-setting-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--md-outline-variant); }
+.tb-setting-bar > .tb-muted { margin-right: auto; }
+@media (max-width: 720px) {
+    .tb-server-settings .tb-setting { grid-template-columns: 40px minmax(0, 1fr); }
+    .tb-server-settings .tb-setting-control { grid-column: 2; justify-content: flex-start; }
+    :root body .tb-server-settings .tb-setting-control > .tb-input { width: 100%; }
+}
 /* Temperature alerts of the server (ADMIN, 26.12): rows of the Préférences, sheets to edit */
 .tb-alert-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .tb-alert-head > .tb-pref-heading { margin: 0; }

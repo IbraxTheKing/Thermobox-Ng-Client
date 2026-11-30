@@ -55,6 +55,17 @@ export class AboutPage {
     else void this.router.navigateByUrl('/login');
   }
 
+  /** The web, in the app: a back button in the head of the page. */
+  protected readonly webBack = this.platform.platform === 'web' && !this.desktop.active;
+
+  /** Back to the page before, or Préférences when About was opened directly. */
+  protected backInApp(e: Event): void {
+    e.preventDefault();
+    const state = this.location.getState() as { navigationId?: number } | null;
+    if (state?.navigationId && state.navigationId > 1) this.location.back();
+    else void this.router.navigateByUrl('/app/preferences');
+  }
+
   /** GitHub tag that was built (scripts/build.mjs), "dev" in development. */
   protected readonly versionClient = VERSION_CLIENT;
   protected readonly commitClient = COMMIT_CLIENT;

@@ -387,6 +387,10 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retour",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back"
   },
+  "8168765646794661881": {
+    "fr": "Retour",
+    "en": "Back"
+  },
   "6157803967017724460": {
     "fr": "Thermobox",
     "en": "Thermobox"
@@ -902,6 +906,18 @@
   "4474804019393362662": {
     "fr": ", moyenne {$INTERPOLATION} {$INTERPOLATION_1}",
     "en": ", average {$INTERPOLATION} {$INTERPOLATION_1}"
+  },
+  "6473707480725200450": {
+    "fr": "Petites cartes",
+    "en": "Small cards"
+  },
+  "6791415819637363319": {
+    "fr": "Cartes moyennes",
+    "en": "Medium cards"
+  },
+  "5390397032389420999": {
+    "fr": "Grandes cartes",
+    "en": "Large cards"
   },
   "4781526624154906682": {
     "fr": "{$PH} et moins",
@@ -1679,14 +1695,6 @@
     "fr": "{$INTERPOLATION} sur {$INTERPOLATION_1} avec des mesures",
     "en": "{$INTERPOLATION} of {$INTERPOLATION_1} with measurements"
   },
-  "881868024114131935": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} La plus chaude",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} The warmest"
-  },
-  "892136728680028718": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} La plus froide",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} The coldest"
-  },
   "6215519566846230974": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Loin de la consigne",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Far from the setpoint"
@@ -1775,6 +1783,10 @@
     "fr": "Part de la période à moins d'un demi-degré de la consigne actuelle",
     "en": "Share of the period within half a degree of the current setpoint"
   },
+  "7759548100767539075": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Afficher moins",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Show less"
+  },
   "1956992772772067215": {
     "fr": " Températures en {$INTERPOLATION} ; minimum, maximum et moyenne sur la période choisie. {$START_BLOCK_IF} Le graphique montre les {$INTERPOLATION_1} premières lignes du tableau ; un tri sur le minimum, le maximum, la moyenne ou la part à la consigne porte sur les lignes déjà chargées. {$CLOSE_BLOCK_IF}",
     "en": " Temperatures in {$INTERPOLATION}; minimum, maximum and average over the chosen period. {$START_BLOCK_IF} The chart shows the first {$INTERPOLATION_1} rows of the table; sorting by minimum, maximum, average or share at the setpoint applies to the rows already loaded. {$CLOSE_BLOCK_IF}"
@@ -1838,6 +1850,14 @@
   "3871461229940796048": {
     "fr": "Valeur ({$INTERPOLATION})",
     "en": "Value ({$INTERPOLATION})"
+  },
+  "4446507310998539994": {
+    "fr": "La plus chaude",
+    "en": "Hottest"
+  },
+  "6861674454456401565": {
+    "fr": "La plus froide",
+    "en": "Coldest"
   },
   "7258177364040874833": {
     "fr": "tranche de 4 h",
@@ -2174,10 +2194,6 @@
   "5662467722633842764": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retour aux bâtiments et salles",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back to buildings and rooms"
-  },
-  "8168765646794661881": {
-    "fr": "Retour",
-    "en": "Back"
   },
   "7292948510706319360": {
     "fr": "Emplacement",
@@ -3579,53 +3595,37 @@
     "fr": "{$START_TAG_STRONG}Nom du serveur{$CLOSE_TAG_STRONG}",
     "en": "{$START_TAG_STRONG}Server name{$CLOSE_TAG_STRONG}"
   },
-  "7556784791015235548": {
-    "fr": " Affiché à la place de son adresse dans la liste des comptes de chacun, sur la page de connexion, dans le titre de la fenêtre et des notifications. Vide : son adresse. ",
-    "en": " Shown instead of its address in everyone’s list of accounts, on the login page, in the title of the window and of the notifications. Empty: its address. "
+  "3880326944330181989": {
+    "fr": "Affiché à la place de son adresse dans les comptes, sur la page de connexion, dans le titre de la fenêtre et les notifications. Vide : son adresse.",
+    "en": "Shown instead of its address in the accounts, on the sign-in page, in the window title and the notifications. Empty: its address."
   },
   "7103144334407043761": {
     "fr": "Ex. : Siège social, Maison…",
     "en": "E.g. Head office, Home…"
   },
-  "4977912145007192180": {
-    "fr": "Enregistrer",
-    "en": "Save"
-  },
   "4550958265168690830": {
     "fr": "Logo",
     "en": "Logo"
   },
-  "2209323787314769945": {
-    "fr": "{$INTERPOLATION} Affiché à côté du serveur dans la liste des comptes de chacun.",
-    "en": "{$INTERPOLATION} Shown next to the server in everyone's list of accounts."
+  "2653882287910911928": {
+    "fr": "{$INTERPOLATION} Affiché à côté du serveur dans les comptes. PNG, JPEG, GIF ou SVG, 5 Mo au plus.",
+    "en": "{$INTERPOLATION} Shown next to the server in the accounts. PNG, JPEG, GIF or SVG, 5 MB at most."
   },
   "2725946787939964395": {
     "fr": "Automatique",
     "en": "Automatic"
   },
-  "1192065282467644189": {
-    "fr": " Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée. ",
-    "en": " A setpoint outside these limits is refused; a measurement outside them is taken for a sensor error and ignored. "
-  },
-  "1612483175760862209": {
-    "fr": "de {$TAG_INPUT}",
-    "en": "from {$TAG_INPUT}"
-  },
-  "2648812615662880720": {
-    "fr": "à {$TAG_INPUT}",
-    "en": "to {$TAG_INPUT}"
+  "651512327928581508": {
+    "fr": "Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée.",
+    "en": "A setpoint outside these bounds is refused; a measurement outside them is taken for a sensor error and ignored."
   },
   "7532284812892965574": {
     "fr": "Valeurs par défaut",
     "en": "Default values"
   },
-  "8283518462540054214": {
-    "fr": "Serveur renommé « {$PH} »",
-    "en": "Server renamed “{$PH}”"
-  },
-  "7349321098017547805": {
-    "fr": "Nom du serveur retiré",
-    "en": "Server name removed"
+  "1140877002957190551": {
+    "fr": "Modifications non enregistrées",
+    "en": "Unsaved changes"
   },
   "1778597973847119963": {
     "fr": "Choisi par un administrateur.",
@@ -3638,6 +3638,10 @@
   "5766119186325052674": {
     "fr": "Celui de ThermoBox.",
     "en": "The ThermoBox one."
+  },
+  "2259603622103774000": {
+    "fr": "Réglages du serveur enregistrés",
+    "en": "Server settings saved"
   },
   "1867897483179013181": {
     "fr": "Chaque borne doit être un nombre",
@@ -5091,6 +5095,10 @@
     "fr": "Toutes les salles",
     "en": "All rooms"
   },
+  "1331013210849441340": {
+    "fr": "Voir le détail de ",
+    "en": "See the details of "
+  },
   "1937232366398429466": {
     "fr": "Aucun bâtiment entièrement accessible.",
     "en": "No building fully accessible."
@@ -5103,9 +5111,9 @@
     "fr": "Masquer ou afficher la courbe de ",
     "en": "Hide or show the curve of "
   },
-  "5636627590260411773": {
-    "fr": "Afficher d'autres bâtiments",
-    "en": "Show other buildings"
+  "8874543985358049965": {
+    "fr": "Voir tout",
+    "en": "Show all"
   },
   "3907651074164776323": {
     "fr": " autre",
