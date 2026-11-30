@@ -4437,11 +4437,11 @@
   },
   "8098967882530337118": {
     "fr": "Courbe des dernières 24 h en cours de chargement",
-    "en": ""
+    "en": "Curve of the last 24 h loading"
   },
   "97706483327735558": {
     "fr": "Pas encore assez de mesures pour une courbe",
-    "en": ""
+    "en": "Not enough measurements for a curve yet"
   },
   "345382201476557852": {
     "fr": " Ce que {$START_TAG_STRONG}{$INTERPOLATION}{$CLOSE_TAG_STRONG} ({$INTERPOLATION_1}) peut consulter{$INTERPOLATION_2}. ",
