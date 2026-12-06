@@ -8,7 +8,7 @@ import { PlatformTarget, WEB_TRAITS } from '../target';
 import { WindowsDesktopService, applyAcrylic } from './desktop.service';
 import { trackPointer, winuiMenus } from './menus';
 import { WindowsMotion } from './motion';
-import { TbWindowsPreferences, TbWindowsSurfaces } from './preferences';
+import { TbWindowsPreferences } from './preferences';
 import { readWindowsSettings } from './settings';
 import { TbWindowsTitlebar } from './titlebar';
 
@@ -25,8 +25,6 @@ export const TARGET: PlatformTarget = {
     // The blur chosen in Préférences (on by default), before Angular: not awaited, Angular starts
     // meanwhile
     void applyAcrylic(readWindowsSettings().blur ?? true);
-    // The surfaces in Acrylic from the first frame (settings.ts keeps it in step)
-    if (readWindowsSettings().acrylicSurfaces ?? true) document.documentElement.dataset['surfaces'] = 'acrylic';
     installMenus(document, winuiMenus);
     trackPointer();
     // The page calls the server itself (http://tauri.localhost), through Rust only without CORS
@@ -39,7 +37,7 @@ export const TARGET: PlatformTarget = {
   ],
   rootComponents: [TbWindowsTitlebar],
   rootOverlays: [],
-  appearanceRows: [TbWindowsPreferences, TbWindowsSurfaces],
+  appearanceRows: [TbWindowsPreferences],
   preferenceGroups: [],
   traits: {
     ...WEB_TRAITS,
