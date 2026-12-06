@@ -135,3 +135,11 @@ jobs:
     with:
       tag: ${{ needs.prerelease.outputs.tag }}
     secrets: inherit
+
+  # The iOS app, added to the same pre-release (ios.yml)
+  ios:
+    needs: prerelease
+    uses: ./.github/workflows/ios.yml
+    with:
+      tag: ${{ needs.prerelease.outputs.tag }}
+    secrets: inherit

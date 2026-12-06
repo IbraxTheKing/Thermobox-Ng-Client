@@ -251,3 +251,8 @@
 :root[data-platform="ios"] .tb-btn.tb-icon { border-radius: 50%; }
 :root[data-platform="ios"] .tb-btn:active { transform: scale(.95); opacity: .85; }
 :root[data-platform="ios"] .tb-switch[aria-checked="true"] { background: var(--md-primary); }
+
+/* ============================== The iOS app: the native tab bar (platforms/ios/native.ts) ==============================
+   A real UITabBar, Liquid Glass on iOS 26, is laid over the page: the page's own bar goes, and
+   --tb-nav-bottom is the room the native one takes. The sidebar of wide screens stays the page's. */
+:root.tb-ios-native-bar .tb-rail { display: none !important; }
