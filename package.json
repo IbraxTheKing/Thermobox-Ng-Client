@@ -16,7 +16,9 @@
     "cap:sync": "npm run cap:android && npm run cap:ios",
     "desktop": "tauri dev",
     "desktop:build": "tauri build",
-    "i18n": "node scripts/i18n.mjs"
+    "i18n": "node scripts/i18n.mjs",
+    "plugin:pack": "node scripts/plugin-pack.mjs",
+    "plugin:repo": "node scripts/plugin-repo.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
@@ -43,6 +45,7 @@
     "@tauri-apps/plugin-opener": "^2.7.2",
     "chart.js": "^4.5.1",
     "dompurify": "^3.4.17",
+    "fflate": "^0.8.4",
     "marked": "^18.1.2",
     "primeicons": "^8.0.2",
     "rxjs": "~7.8.0",

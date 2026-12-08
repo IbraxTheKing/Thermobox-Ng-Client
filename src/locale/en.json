@@ -43,6 +43,14 @@
     "fr": "Serveur",
     "en": "Server"
   },
+  "6901018060567164184": {
+    "fr": "Plugins",
+    "en": "Plugins"
+  },
+  "4562362040556606648": {
+    "fr": "Plugin",
+    "en": "Plugin"
+  },
   "1385594240385466640": {
     "fr": "Mon profil",
     "en": "My profile"
@@ -1899,6 +1907,146 @@
     "fr": "Administrateur",
     "en": "Administrator"
   },
+  "295600234147106271": {
+    "fr": "Application de bureau",
+    "en": "Desktop app"
+  },
+  "7039912975598614349": {
+    "fr": "Installer une archive…",
+    "en": "Install an archive…"
+  },
+  "3129609652437058751": {
+    "fr": "Les plugins sont réservés aux applications de bureau",
+    "en": "Plugins are for the desktop apps only"
+  },
+  "6727507385075175569": {
+    "fr": "Windows, macOS et Linux : installez l'application Thermobox pour en ajouter.",
+    "en": "Windows, macOS and Linux: install the Thermobox app to add some."
+  },
+  "5411875488374887353": {
+    "fr": " Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Il s'exécute isolé, sans accès à Internet : il ne passe que par l'API du client, avec les permissions que vous acceptez. ",
+    "en": " A plugin adds pages, panels or a look to Thermobox. It runs isolated, without Internet access: it only goes through the API of the client, with the permissions you accept. "
+  },
+  "8598625242506617016": {
+    "fr": "Installés",
+    "en": "Installed"
+  },
+  "2406958209215312548": {
+    "fr": "Parcourir",
+    "en": "Browse"
+  },
+  "7022289836969540868": {
+    "fr": "Dépôts",
+    "en": "Repositories"
+  },
+  "6504936893199780691": {
+    "fr": "Aucun plugin installé",
+    "en": "No plugin installed"
+  },
+  "3946575020155563919": {
+    "fr": "Parcourez les dépôts, ou installez une archive .tbplugin.",
+    "en": "Browse the repositories, or install a .tbplugin archive."
+  },
+  "3447334699700837182": {
+    "fr": "Aucune permission",
+    "en": "No permission"
+  },
+  "1152282994804098892": {
+    "fr": "Mettre à jour ({$INTERPOLATION})",
+    "en": "Update ({$INTERPOLATION})"
+  },
+  "7431110403877654794": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Relancer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Restart"
+  },
+  "6478636219926300343": {
+    "fr": "Lecture du dépôt…",
+    "en": "Reading the repository…"
+  },
+  "1259669128544145984": {
+    "fr": "Ce dépôt ne propose aucun plugin pour l'instant.",
+    "en": "This repository offers no plugin yet."
+  },
+  "4952368382995553460": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installé",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installed"
+  },
+  "3942269186674557801": {
+    "fr": "Ajouter un dépôt",
+    "en": "Add a repository"
+  },
+  "1090741562860667739": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
+  },
+  "8835779245607076489": {
+    "fr": "L'adresse du fichier index.json du dépôt (format décrit dans docs/plugins.md).",
+    "en": "The address of the index.json file of the repository (format described in docs/plugins.md)."
+  },
+  "872002202592749774": {
+    "fr": "Ce plugin pourra",
+    "en": "This plugin will be able to"
+  },
+  "4019422797206036470": {
+    "fr": "Nouveau",
+    "en": "New"
+  },
+  "7457629631342779160": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}Rien de plus que s'exécuter, isolé{$CLOSE_TAG_SPAN}",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}Nothing more than run, isolated{$CLOSE_TAG_SPAN}"
+  },
+  "3675586819438451687": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Dans tous les cas, il s'exécute isolé : pas d'accès à Internet, ni à vos fichiers, ni au reste de l'application en dehors de ces permissions.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} In any case, it runs isolated: no access to the Internet, to your files, or to the rest of the app beyond these permissions."
+  },
+  "6927719614656530884": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Archive installée à la main : n'installez que des plugins dont vous connaissez l'auteur.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Archive installed by hand: only install plugins whose author you know."
+  },
+  "7356876025308748403": {
+    "fr": "Supprimer le plugin",
+    "en": "Remove the plugin"
+  },
+  "6528335920760941218": {
+    "fr": "{$INTERPOLATION} et ses données sur cet appareil seront supprimés.",
+    "en": "{$INTERPOLATION} and its data on this device will be removed."
+  },
+  "1954593904018740152": {
+    "fr": "Archive refusée",
+    "en": "Archive refused"
+  },
+  "3665708014954608098": {
+    "fr": "{$PH} demande le client {$PH_1} ou plus récent",
+    "en": "{$PH} needs client {$PH_1} or newer"
+  },
+  "1557734791536570570": {
+    "fr": "Installation impossible",
+    "en": "Installation failed"
+  },
+  "8290764979498641291": {
+    "fr": "{$PH} mis à jour ({$PH_1})",
+    "en": "{$PH} updated ({$PH_1})"
+  },
+  "6263762698616240097": {
+    "fr": "{$PH} installé",
+    "en": "{$PH} installed"
+  },
+  "3360776221426834819": {
+    "fr": "{$PH} supprimé",
+    "en": "{$PH} removed"
+  },
+  "1055686627716339120": {
+    "fr": "Archive",
+    "en": "Archive"
+  },
+  "562933765708132211": {
+    "fr": "Dépôt officiel",
+    "en": "Official repository"
+  },
+  "6663120064073934898": {
+    "fr": "Dépôt refusé",
+    "en": "Repository refused"
+  },
   "864350178004485878": {
     "fr": "Mon expérience",
     "en": "My experience"
@@ -2038,6 +2186,10 @@
   "1859693947045353647": {
     "fr": "La liste des touches, par page ; aussi avec {$START_TAG_KBD}?{$CLOSE_TAG_KBD}",
     "en": "The list of keys, page by page; also with {$START_TAG_KBD}?{$CLOSE_TAG_KBD}"
+  },
+  "8276660208901015052": {
+    "fr": "Des pages, des panneaux ou un style en plus, installés depuis un dépôt ou une archive",
+    "en": "Extra pages, panels or a look, installed from a repository or an archive"
   },
   "5851560788527570644": {
     "fr": "Notifications",
@@ -3203,10 +3355,6 @@
     "fr": "Canaux",
     "en": "Channels"
   },
-  "1090741562860667739": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
-  },
   "1959296520657522910": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Secrets illisibles : modifie le canal pour les saisir à nouveau.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Unreadable secrets: edit the channel to enter them again."
@@ -4338,6 +4486,134 @@
   "6603147664824613497": {
     "fr": "Nightly",
     "en": "Nightly"
+  },
+  "8548920608325108003": {
+    "fr": "Plugins illisibles",
+    "en": "Plugins unreadable"
+  },
+  "4233187384852917079": {
+    "fr": "Le plugin s'est arrêté : {$PH}",
+    "en": "The plugin stopped: {$PH}"
+  },
+  "6667847765724744804": {
+    "fr": "Permission non déclarée : {$PH}",
+    "en": "Permission not declared: {$PH}"
+  },
+  "8323809053585650662": {
+    "fr": "Lire les données du serveur (salles, températures, consignes…) avec vos droits",
+    "en": "Read the data of the server (rooms, temperatures, setpoints…) with your rights"
+  },
+  "264961111470707291": {
+    "fr": "Modifier les données du serveur (consignes, salles…) avec vos droits",
+    "en": "Change the data of the server (setpoints, rooms…) with your rights"
+  },
+  "8889014962606774273": {
+    "fr": "Connaître votre nom d'utilisateur, votre rôle et le serveur",
+    "en": "Know your username, your role and the server"
+  },
+  "6619749434328945720": {
+    "fr": "Ajouter des pages à la navigation",
+    "en": "Add pages to the navigation"
+  },
+  "972618420590267348": {
+    "fr": "Ajouter des panneaux dans l'Aperçu et les salles",
+    "en": "Add panels to the Overview and the rooms"
+  },
+  "8433713439397449849": {
+    "fr": "Modifier l'apparence de toute l'application",
+    "en": "Change the look of the whole app"
+  },
+  "2326581830061289510": {
+    "fr": "Afficher des notifications",
+    "en": "Show notifications"
+  },
+  "3755881607230547096": {
+    "fr": "plugin.json illisible",
+    "en": "plugin.json unreadable"
+  },
+  "8878864085561073329": {
+    "fr": "Identifiant de plugin invalide (minuscules, chiffres, points et tirets)",
+    "en": "Invalid plugin id (lower case, digits, dots and dashes)"
+  },
+  "4537554700212609914": {
+    "fr": "Nom de plugin manquant ou trop long",
+    "en": "Plugin name missing or too long"
+  },
+  "5555202057870658378": {
+    "fr": "Version de plugin invalide (ex. 1.0.0)",
+    "en": "Invalid plugin version (e.g. 1.0.0)"
+  },
+  "1750244972998886378": {
+    "fr": "Permission inconnue dans plugin.json",
+    "en": "Unknown permission in plugin.json"
+  },
+  "8497608436101263264": {
+    "fr": "Chemin de fichier invalide dans plugin.json",
+    "en": "Invalid file path in plugin.json"
+  },
+  "4221254252585069037": {
+    "fr": "Archive trop grosse (10 Mo, 500 fichiers au plus)",
+    "en": "Archive too big (10 MB, 500 files at most)"
+  },
+  "4480993040078121055": {
+    "fr": "Ce fichier n'est pas une archive de plugin (.tbplugin)",
+    "en": "This file is not a plugin archive (.tbplugin)"
+  },
+  "1739881154403971882": {
+    "fr": "plugin.json introuvable dans l'archive",
+    "en": "plugin.json not found in the archive"
+  },
+  "6417705137299020535": {
+    "fr": "Chemin interdit dans l'archive : {$PH}",
+    "en": "Forbidden path in the archive: {$PH}"
+  },
+  "6017518593398430197": {
+    "fr": "plugin.json n'est pas du JSON valide",
+    "en": "plugin.json is not valid JSON"
+  },
+  "5637386191172597089": {
+    "fr": "Le code du plugin ({$PH}) manque dans l'archive",
+    "en": "The code of the plugin ({$PH}) is missing from the archive"
+  },
+  "4811833768345896587": {
+    "fr": "Le thème ({$PH}) manque dans l'archive",
+    "en": "The theme ({$PH}) is missing from the archive"
+  },
+  "6143401316968271537": {
+    "fr": "L'adresse d'un dépôt commence par https://",
+    "en": "The address of a repository starts with https://"
+  },
+  "7295029087442409102": {
+    "fr": "Le dépôt a répondu {$PH}",
+    "en": "The repository answered {$PH}"
+  },
+  "8533708691926349941": {
+    "fr": "Le dépôt donne une adresse non sécurisée",
+    "en": "The repository gives an insecure address"
+  },
+  "2889394327350219035": {
+    "fr": "Téléchargement impossible ({$PH})",
+    "en": "Download failed ({$PH})"
+  },
+  "1516753859406313754": {
+    "fr": "L'archive téléchargée ne correspond pas au dépôt (SHA-256) : installation refusée",
+    "en": "The downloaded archive does not match the repository (SHA-256): installation refused"
+  },
+  "604207449023206325": {
+    "fr": "L'archive ne contient pas le plugin annoncé par le dépôt",
+    "en": "The archive does not hold the plugin the repository announces"
+  },
+  "2082232244103492564": {
+    "fr": "Archive trop grosse",
+    "en": "Archive too big"
+  },
+  "937865402455767501": {
+    "fr": "Ce n'est pas un index de dépôt de plugins",
+    "en": "This is not a plugin repository index"
+  },
+  "8217045774850995170": {
+    "fr": "Dépôt",
+    "en": "Repository"
   },
   "8100419939780124251": {
     "fr": "Tout (administrateur)",
@@ -5499,6 +5775,42 @@
     "fr": "Ajouter un compte, sur ce serveur ou un autre",
     "en": "Add an account, on this server or another one"
   },
+  "7405880855511163400": {
+    "fr": "Désactiver",
+    "en": "Turn off"
+  },
+  "6990670812577066714": {
+    "fr": "Activer",
+    "en": "Turn on"
+  },
+  "686458846943820481": {
+    "fr": "Mettre à jour",
+    "en": "Update"
+  },
+  "1023477359868839802": {
+    "fr": "Installer…",
+    "en": "Install…"
+  },
+  "5452053695747318821": {
+    "fr": "Retirer ce dépôt",
+    "en": "Remove this repository"
+  },
+  "4458415566499755649": {
+    "fr": "Mettre à jour le plugin",
+    "en": "Update the plugin"
+  },
+  "5691661161169937044": {
+    "fr": "Installer le plugin",
+    "en": "Install the plugin"
+  },
+  "3210778143496232113": {
+    "fr": "Provenance",
+    "en": "Source"
+  },
+  "5309977433967237512": {
+    "fr": "Installer",
+    "en": "Install"
+  },
   "4636779706042015840": {
     "fr": "Dernière vérification à ",
     "en": "Last check at "
@@ -5803,10 +6115,6 @@
     "fr": "Revenir à",
     "en": "Go back to"
   },
-  "5309977433967237512": {
-    "fr": "Installer",
-    "en": "Install"
-  },
   "6569516258852271683": {
     "fr": "Version antérieure",
     "en": "Older version"
@@ -5818,10 +6126,6 @@
   "9183300865750086131": {
     "fr": "Réinstaller…",
     "en": "Reinstall…"
-  },
-  "1023477359868839802": {
-    "fr": "Installer…",
-    "en": "Install…"
   },
   "7405943678457125906": {
     "fr": "Plus ancienne que la version installée.",
@@ -5842,6 +6146,14 @@
   "6040762625213540018": {
     "fr": "Sauvegarder aussi la base de données (facultatif : une corrective ne la modifie pas)",
     "en": "Also back up the database (optional: a patch does not change it)"
+  },
+  "7132775653151675687": {
+    "fr": "Page de plugin indisponible",
+    "en": "Plugin page unavailable"
+  },
+  "931567804976129331": {
+    "fr": "Le plugin est désactivé, supprimé, ou ne déclare plus cette page.",
+    "en": "The plugin is turned off, removed, or no longer declares this page."
   },
   "5674489727898568930": {
     "fr": "Afficher le nom des pages",

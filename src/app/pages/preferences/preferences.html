@@ -249,6 +249,19 @@
         </button>
       </div>
     }
+    <!-- Desktop apps: their plugins, in a page of their own -->
+    @if (desktop.active && !standalone()) {
+      <div class="tb-prefs tb-prefs-more">
+        <a routerLink="/app/plugins" class="tb-pref tb-pref-link tb-pref-plugins">
+          <span class="tb-section-icon"><i class="pi pi-box"></i></span>
+          <span class="tb-pref-text">
+            <strong i18n>Plugins</strong>
+            <span i18n class="tb-muted">Des pages, des panneaux ou un style en plus, installés depuis un dépôt ou une archive</span>
+          </span>
+          <i class="pi pi-angle-right tb-pref-chevron" aria-hidden="true"></i>
+        </a>
+      </div>
+    }
   </section>
 
   <!-- Apps only (mobile, desktop), once logged in -->

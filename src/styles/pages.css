@@ -1094,3 +1094,45 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 /* The search of the Linux dialog looks in every group */
 .tb-adw-searching .tb-pref-sections { display: none; }
 .tb-adw-searching .tb-pref-group.tb-pref-away:not([hidden]) { display: block; }
+
+/* ---------------------------------------------------------------- plugins (desktop apps) */
+
+/* Their sandboxes: nothing to see */
+.tb-plugin-sandbox { position: absolute; width: 0; height: 0; border: 0; visibility: hidden; pointer-events: none; }
+
+/* A panel of a plugin in a page of the app: a card with its title and where it comes from */
+.tb-plugin-panel { display: grid; gap: 10px; margin: 0 0 16px; padding: 14px 16px; }
+.tb-plugin-panel-head { display: flex; align-items: baseline; gap: 8px; }
+.tb-plugin-panel-title { font-weight: 700; }
+.tb-plugin-panel-source { color: var(--md-on-surface-variant); font-size: .8rem; }
+.tb-plugin-view { display: block; min-width: 0; }
+.tb-plugin-body { min-width: 0; overflow-wrap: anywhere; }
+.tb-plugin-body img { max-width: 100%; height: auto; }
+.tb-plugin-body table { width: 100%; border-collapse: collapse; }
+.tb-plugin-body :is(th, td) { padding: 6px 8px; border-bottom: 1px solid var(--tb-glass-line); text-align: left; }
+
+/* The page of the plugins */
+.tb-plugins-intro { margin: 0 0 14px; }
+.tb-plugins-tabs { margin: 0 0 18px; }
+.tb-plugin-card { display: grid; gap: 10px; margin: 0 0 12px; padding: 14px 16px; }
+.tb-plugin-card.tb-plugin-off { opacity: .7; }
+.tb-plugin-card-head { display: flex; align-items: center; gap: 12px; }
+.tb-plugin-card-text { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.tb-plugin-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.tb-plugin-icon-none { display: grid; place-items: center; background: var(--md-surface-container-high, var(--tb-field)); color: var(--md-on-surface-variant); }
+.tb-plugin-desc { margin: 0; }
+.tb-plugin-perms { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-plugin-perms .tb-tag { gap: 5px; }
+.tb-plugin-error { margin: 0; color: var(--tb-danger, #c0392b); font-size: .9rem; }
+.tb-plugin-settings { display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--tb-shape-sm); background: var(--md-surface-container, transparent); }
+.tb-plugin-url { overflow-wrap: anywhere; }
+.tb-plugin-add { display: grid; gap: 6px; margin-top: 16px; }
+.tb-plugin-add-row { display: flex; gap: 8px; }
+.tb-plugin-add-row .tb-input { flex: 1; min-width: 0; }
+.tb-plugin-confirm { display: grid; gap: 6px; }
+.tb-plugin-confirm p { margin: 0; }
+.tb-plugin-confirm h3 { margin: 10px 0 2px; font-size: 1rem; }
+.tb-plugin-confirm-name { font-size: 1.1rem; }
+.tb-plugin-confirm-perms { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tb-plugin-confirm-perms li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--tb-shape-sm); background: var(--md-surface-container, transparent); }
+.tb-plugin-confirm-perms li.tb-plugin-risky { box-shadow: inset 3px 0 0 var(--tb-heating, #e67e22); }

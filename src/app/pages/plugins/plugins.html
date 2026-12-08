@@ -1,0 +1,230 @@
+<div class="tb-page tb-narrow tb-plugins">
+  <header class="tb-page-head">
+    <div class="tb-page-title">
+      <span i18n class="tb-eyebrow">Application de bureau</span>
+      <h1 i18n>Plugins</h1>
+    </div>
+    @if (host.supported) {
+      <div class="tb-head-actions">
+        <label class="tb-btn" [class.tb-busy]="busy() === 'archive'">
+          <i class="pi pi-upload"></i><ng-container i18n>Installer une archive…</ng-container>
+          <input #file type="file" accept=".tbplugin,.zip" hidden (change)="pickArchive(file)" />
+        </label>
+      </div>
+    }
+  </header>
+
+  @if (!host.supported) {
+    <div class="tb-empty">
+      <span class="tb-empty-icon"><i class="pi pi-box"></i></span>
+      <strong i18n>Les plugins sont réservés aux applications de bureau</strong>
+      <span i18n>Windows, macOS et Linux : installez l'application Thermobox pour en ajouter.</span>
+    </div>
+  } @else {
+    <p i18n class="tb-muted tb-plugins-intro">
+      Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Il s'exécute isolé, sans accès à Internet : il ne passe que par
+      l'API du client, avec les permissions que vous acceptez.
+    </p>
+
+    <div class="tb-segmented tb-plugins-tabs" role="tablist" i18n-aria-label aria-label="Plugins">
+      <button type="button" role="tab" [class.tb-seg-on]="tab() === 'installed'" [attr.aria-selected]="tab() === 'installed'" (click)="show('installed')">
+        <i class="pi pi-check-square"></i><ng-container i18n>Installés</ng-container>
+        @if (updates().length) { <span class="tb-chip-n">{{ updates().length }}</span> }
+      </button>
+      <button type="button" role="tab" [class.tb-seg-on]="tab() === 'browse'" [attr.aria-selected]="tab() === 'browse'" (click)="show('browse')">
+        <i class="pi pi-search"></i><ng-container i18n>Parcourir</ng-container>
+      </button>
+      <button type="button" role="tab" [class.tb-seg-on]="tab() === 'repositories'" [attr.aria-selected]="tab() === 'repositories'" (click)="show('repositories')">
+        <i class="pi pi-database"></i><ng-container i18n>Dépôts</ng-container>
+      </button>
+    </div>
+
+    @switch (tab()) {
+      @case ('installed') {
+        @let list = host.installed();
+        @if (list === null) {
+          <p i18n class="tb-muted">Chargement…</p>
+        } @else if (!list.length) {
+          <div class="tb-empty">
+            <span class="tb-empty-icon"><i class="pi pi-box"></i></span>
+            <strong i18n>Aucun plugin installé</strong>
+            <span i18n>Parcourez les dépôts, ou installez une archive .tbplugin.</span>
+          </div>
+        }
+        @for (p of list ?? []; track p.manifest.id) {
+          <article class="tb-card tb-plugin-card" [class.tb-plugin-off]="!p.enabled">
+            <div class="tb-plugin-card-head">
+              @if (iconOf(p); as src) {
+                <img class="tb-plugin-icon" [src]="src" alt="" />
+              } @else {
+                <span class="tb-plugin-icon tb-plugin-icon-none"><i class="pi pi-box"></i></span>
+              }
+              <div class="tb-plugin-card-text">
+                <strong>{{ p.manifest.name }} <span class="tb-muted">{{ p.manifest.version }}</span></strong>
+                <span class="tb-muted">
+                  @if (p.manifest.author) { {{ p.manifest.author }} · }{{ sourceLabel(p.source) }}
+                </span>
+              </div>
+              <tb-switch [checked]="p.enabled" (checkedChange)="toggle(p, $event)" [label]="p.enabled ? ('Désactiver' | tr) : ('Activer' | tr)" />
+            </div>
+            @if (p.manifest.description) {
+              <p class="tb-plugin-desc">{{ p.manifest.description }}</p>
+            }
+            <div class="tb-plugin-perms">
+              @for (perm of p.manifest.permissions ?? []; track perm) {
+                <span class="tb-tag" [class.tb-tag-warning]="label(perm).risky" [title]="label(perm).label"><i class="pi {{ label(perm).icon }}"></i>{{ perm }}</span>
+              } @empty {
+                <span i18n class="tb-tag">Aucune permission</span>
+              }
+            </div>
+            @if (host.errors()[p.manifest.id]; as err) {
+              <p class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> {{ err }}</p>
+            }
+            <!-- Its settings: the panels it shows here -->
+            @if (p.enabled) {
+              @for (s of settingsOf(p.manifest.id); track s.id) {
+                <div class="tb-plugin-settings">
+                  <span class="tb-plugin-panel-title">{{ s.title }}</span>
+                  <tb-plugin-view [plugin]="s.plugin" [view]="s.id" />
+                </div>
+              }
+            }
+            <div class="tb-actions">
+              @for (u of updates(); track u.entry.id) {
+                @if (u.plugin.manifest.id === p.manifest.id) {
+                  <button type="button" class="tb-btn" [disabled]="busy() === u.entry.id" (click)="fromRepository(u.entry, p.source)">
+                    <i class="pi pi-download"></i><ng-container i18n>Mettre à jour ({{ u.entry.version }})</ng-container>
+                  </button>
+                }
+              }
+              @if (p.enabled) {
+                <button i18n type="button" class="tb-btn tb-flat" (click)="host.restart(p.manifest.id)"><i class="pi pi-refresh"></i>Relancer</button>
+              }
+              <button i18n type="button" class="tb-btn tb-flat tb-danger" (click)="askRemove(p)"><i class="pi pi-trash"></i>Supprimer</button>
+            </div>
+          </article>
+        }
+      }
+
+      @case ('browse') {
+        @for (r of repos.repositories(); track r.url) {
+          <section class="tb-section">
+            <h2 class="tb-section-title">
+              <span class="tb-section-icon"><i class="pi" [class.pi-verified]="r.official" [class.pi-database]="!r.official"></i></span>
+              {{ r.index?.name ?? (r.official ? ('Dépôt officiel' | tr) : r.url) }}
+              @if (r.index) { <span class="tb-section-meta">{{ r.index.plugins.length }}</span> }
+            </h2>
+            @if (r.error) {
+              <p class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> {{ r.error }}</p>
+            } @else if (!r.index) {
+              <p i18n class="tb-muted">Lecture du dépôt…</p>
+            } @else if (!r.index.plugins.length) {
+              <p i18n class="tb-muted">Ce dépôt ne propose aucun plugin pour l'instant.</p>
+            }
+            @for (e of r.index?.plugins ?? []; track e.id) {
+              <article class="tb-card tb-plugin-card">
+                <div class="tb-plugin-card-head">
+                  @if (e.icon) {
+                    <img class="tb-plugin-icon" [src]="e.icon" alt="" />
+                  } @else {
+                    <span class="tb-plugin-icon tb-plugin-icon-none"><i class="pi pi-box"></i></span>
+                  }
+                  <div class="tb-plugin-card-text">
+                    <strong>{{ e.name }} <span class="tb-muted">{{ e.version }}</span></strong>
+                    @if (e.author) { <span class="tb-muted">{{ e.author }}</span> }
+                  </div>
+                  @if (installedVersion(e.id); as v) {
+                    @if (newer(e)) {
+                      <button type="button" class="tb-btn" [disabled]="busy() === e.id" (click)="fromRepository(e, r.url)"><i class="pi pi-download"></i>{{ 'Mettre à jour' | tr }}</button>
+                    } @else {
+                      <span i18n class="tb-tag tb-tag-success"><i class="pi pi-check"></i>Installé</span>
+                    }
+                  } @else {
+                    <button type="button" class="tb-btn" [disabled]="busy() === e.id" (click)="fromRepository(e, r.url)"><i class="pi pi-download"></i>{{ 'Installer…' | tr }}</button>
+                  }
+                </div>
+                @if (e.description) { <p class="tb-plugin-desc">{{ e.description }}</p> }
+                <div class="tb-plugin-perms">
+                  @for (perm of e.permissions ?? []; track perm) {
+                    <span class="tb-tag" [class.tb-tag-warning]="label(perm).risky" [title]="label(perm).label"><i class="pi {{ label(perm).icon }}"></i>{{ perm }}</span>
+                  }
+                </div>
+              </article>
+            }
+          </section>
+        }
+      }
+
+      @case ('repositories') {
+        <div class="tb-card tb-plugin-repos">
+          @for (r of repos.repositories(); track r.url) {
+            <div class="tb-pref">
+              <span class="tb-section-icon"><i class="pi" [class.pi-verified]="r.official" [class.pi-database]="!r.official"></i></span>
+              <div class="tb-pref-text">
+                <strong>{{ r.index?.name ?? (r.official ? ('Dépôt officiel' | tr) : ('Dépôt' | tr)) }}</strong>
+                <span class="tb-muted tb-plugin-url">{{ r.url }}</span>
+                @if (r.error) { <span class="tb-plugin-error">{{ r.error }}</span> }
+              </div>
+              @if (!r.official) {
+                <button type="button" class="tb-btn tb-flat tb-icon" [title]="'Retirer ce dépôt' | tr" [attr.aria-label]="'Retirer ce dépôt' | tr" (click)="repos.remove(r.url)"><i class="pi pi-times"></i></button>
+              }
+            </div>
+          }
+        </div>
+        <form class="tb-plugin-add" (submit)="addRepository($event)">
+          <label i18n class="tb-label" for="tb-plugin-repo">Ajouter un dépôt</label>
+          <div class="tb-plugin-add-row">
+            <input id="tb-plugin-repo" class="tb-input" type="url" placeholder="https://exemple.org/thermobox/index.json" [value]="newRepo()" (input)="newRepo.set($any($event.target).value)" />
+            <button i18n type="submit" class="tb-btn" [disabled]="!newRepo().trim()"><i class="pi pi-plus"></i>Ajouter</button>
+          </div>
+          <p i18n class="tb-muted">L'adresse du fichier index.json du dépôt (format décrit dans docs/plugins.md).</p>
+        </form>
+      }
+    }
+  }
+</div>
+
+<!-- Before installing: what the plugin is, what it asks -->
+<tb-sheet [(open)]="confirming" [title]="pending()?.before ? ('Mettre à jour le plugin' | tr) : ('Installer le plugin' | tr)" [width]="520">
+  @if (pending(); as p) {
+    <div class="tb-plugin-confirm">
+      <strong class="tb-plugin-confirm-name">{{ p.pkg.manifest.name }} <span class="tb-muted">{{ p.before ? p.before.version + ' → ' : '' }}{{ p.pkg.manifest.version }}</span></strong>
+      @if (p.pkg.manifest.author) { <span class="tb-muted">{{ p.pkg.manifest.author }}</span> }
+      @if (p.pkg.manifest.description) { <p>{{ p.pkg.manifest.description }}</p> }
+      <p class="tb-muted">{{ 'Provenance' | tr }} : {{ sourceLabel(p.source) }} · SHA-256 {{ p.pkg.sha256.slice(0, 16) }}…</p>
+
+      <h3 i18n>Ce plugin pourra</h3>
+      <ul class="tb-plugin-confirm-perms">
+        @for (perm of p.pkg.manifest.permissions ?? []; track perm) {
+          <li [class.tb-plugin-risky]="label(perm).risky" [class.tb-plugin-new]="added(p).includes(perm)">
+            <i class="pi {{ label(perm).icon }}"></i>
+            <span>{{ label(perm).label }}</span>
+            @if (added(p).includes(perm)) { <span i18n class="tb-tag tb-tag-warning">Nouveau</span> }
+          </li>
+        } @empty {
+          <li i18n><i class="pi pi-check"></i><span>Rien de plus que s'exécuter, isolé</span></li>
+        }
+      </ul>
+      <p i18n class="tb-muted"><i class="pi pi-lock"></i> Dans tous les cas, il s'exécute isolé : pas d'accès à Internet, ni à vos fichiers, ni au reste de l'application en dehors de ces permissions.</p>
+      @if (p.source === 'archive') {
+        <p i18n class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> Archive installée à la main : n'installez que des plugins dont vous connaissez l'auteur.</p>
+      }
+    </div>
+    <div class="tb-actions">
+      <button i18n type="button" class="tb-btn tb-flat" (click)="confirming.set(false)">Annuler</button>
+      <button type="button" class="tb-btn" [disabled]="busy() === 'install'" (click)="accept()">
+        <i class="pi pi-check"></i>{{ p.before ? ('Mettre à jour' | tr) : ('Installer' | tr) }}
+      </button>
+    </div>
+  }
+</tb-sheet>
+
+<tb-sheet [(open)]="removeOpen" i18n-title title="Supprimer le plugin" [width]="420">
+  @if (removing(); as p) {
+    <p i18n>{{ p.manifest.name }} et ses données sur cet appareil seront supprimés.</p>
+    <div class="tb-actions">
+      <button i18n type="button" class="tb-btn tb-flat" (click)="removeOpen.set(false)">Annuler</button>
+      <button i18n type="button" class="tb-btn tb-danger" (click)="remove()"><i class="pi pi-trash"></i>Supprimer</button>
+    </div>
+  }
+</tb-sheet>
