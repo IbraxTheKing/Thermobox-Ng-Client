@@ -91,6 +91,42 @@
     "fr": "Ardoise",
     "en": "Slate"
   },
+  "7872105885995635637": {
+    "fr": "Menthe",
+    "en": "Mint"
+  },
+  "8518814629747057507": {
+    "fr": "Ciel",
+    "en": "Sky"
+  },
+  "6019292516079167066": {
+    "fr": "Indigo",
+    "en": "Indigo"
+  },
+  "405111989589730898": {
+    "fr": "Prune",
+    "en": "Plum"
+  },
+  "3857590672724927386": {
+    "fr": "Framboise",
+    "en": "Raspberry"
+  },
+  "7691272069887540626": {
+    "fr": "Terre cuite",
+    "en": "Terracotta"
+  },
+  "6294189844728482923": {
+    "fr": "Olive",
+    "en": "Olive"
+  },
+  "6000877320447989096": {
+    "fr": "Sable",
+    "en": "Sand"
+  },
+  "6676568526397940446": {
+    "fr": "Graphite",
+    "en": "Graphite"
+  },
   "1642377808028774180": {
     "fr": "Ce navigateur ne donne pas la couleur d'accent du système (Firefox et Safari la donnent).",
     "en": "This browser does not share the system accent colour (Firefox and Safari do)."
@@ -330,6 +366,26 @@
   "2707735591768808379": {
     "fr": "Joyeux Noël",
     "en": "Merry Christmas"
+  },
+  "8775352138813492924": {
+    "fr": "ThermoBox",
+    "en": "ThermoBox"
+  },
+  "9001150950010496173": {
+    "fr": "Classique",
+    "en": "Classic"
+  },
+  "3322320002026576470": {
+    "fr": "Chaleureux",
+    "en": "Warm"
+  },
+  "1911151952265094170": {
+    "fr": "Pastel",
+    "en": "Pastel"
+  },
+  "7514617750126566083": {
+    "fr": "Vif",
+    "en": "Vivid"
   },
   "3905239345805877394": {
     "fr": "Stable",
@@ -1791,66 +1847,6 @@
     "fr": " Températures en {$INTERPOLATION} ; minimum, maximum et moyenne sur la période choisie. {$START_BLOCK_IF} Le graphique montre les {$INTERPOLATION_1} premières lignes du tableau ; un tri sur le minimum, le maximum, la moyenne ou la part à la consigne porte sur les lignes déjà chargées. {$CLOSE_BLOCK_IF}",
     "en": " Temperatures in {$INTERPOLATION}; minimum, maximum and average over the chosen period. {$START_BLOCK_IF} The chart shows the first {$INTERPOLATION_1} rows of the table; sorting by minimum, maximum, average or share at the setpoint applies to the rows already loaded. {$CLOSE_BLOCK_IF}"
   },
-  "8250389386870446316": {
-    "fr": "Historique brut",
-    "en": "Raw history"
-  },
-  "31186525457371282": {
-    "fr": "Chaque mesure et chaque consigne enregistrée",
-    "en": "Every measurement and every setpoint saved"
-  },
-  "8650499415827640724": {
-    "fr": "Type",
-    "en": "Type"
-  },
-  "4219144114605760638": {
-    "fr": "Mesures",
-    "en": "Measurements"
-  },
-  "3069404814865522603": {
-    "fr": "Consignes",
-    "en": "Setpoints"
-  },
-  "1090741562860667739": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
-  },
-  "3717603792840045364": {
-    "fr": "Valeur",
-    "en": "Value"
-  },
-  "3973931101896534797": {
-    "fr": "Date",
-    "en": "Date"
-  },
-  "1785052497460968940": {
-    "fr": "Modifier",
-    "en": "Edit"
-  },
-  "3213135682062096259": {
-    "fr": "Aucune température",
-    "en": "No temperature"
-  },
-  "6192588720783125155": {
-    "fr": "Première page",
-    "en": "First page"
-  },
-  "7552263467224867927": {
-    "fr": "Page précédente",
-    "en": "Previous page"
-  },
-  "1473859770372031045": {
-    "fr": "Page suivante",
-    "en": "Next page"
-  },
-  "4719456209194625968": {
-    "fr": "Mesure",
-    "en": "Measurement"
-  },
-  "3871461229940796048": {
-    "fr": "Valeur ({$INTERPOLATION})",
-    "en": "Value ({$INTERPOLATION})"
-  },
   "4446507310998539994": {
     "fr": "La plus chaude",
     "en": "Hottest"
@@ -1870,22 +1866,6 @@
   "7646430375120621776": {
     "fr": "Moment",
     "en": "Time"
-  },
-  "4098433181436267436": {
-    "fr": "Valeur obligatoire",
-    "en": "Value required"
-  },
-  "3011354989610566206": {
-    "fr": "Entre {$PH} et {$PH_1} {$PH_2}",
-    "en": "Between {$PH} and {$PH_1} {$PH_2}"
-  },
-  "2010510490092568729": {
-    "fr": "Date obligatoire",
-    "en": "Date required"
-  },
-  "2844207811170584090": {
-    "fr": "Supprimer cette température ?",
-    "en": "Delete this temperature?"
   },
   "3630208426772363579": {
     "fr": "{$INTERPOLATION} · Mon profil",
@@ -1923,6 +1903,14 @@
     "fr": "Mon expérience",
     "en": "My experience"
   },
+  "5548709065918599010": {
+    "fr": "Sections des préférences",
+    "en": "Preference sections"
+  },
+  "7995613001278383127": {
+    "fr": "Tout",
+    "en": "All"
+  },
   "5552180613117457843": {
     "fr": "Apparence",
     "en": "Appearance"
@@ -1939,17 +1927,13 @@
     "fr": "Accent de couleur {$START_TAG_SPAN}{$INTERPOLATION}{$CLOSE_TAG_SPAN}",
     "en": "Accent colour {$START_TAG_SPAN}{$INTERPOLATION}{$CLOSE_TAG_SPAN}"
   },
-  "8706254270589558171": {
-    "fr": "Teinte du fond, des surfaces et des boutons. Les couleurs des états et des courbes ne changent pas.",
-    "en": "Tint of the background, the surfaces and the buttons. The colours of the states and the curves do not change."
+  "7122984760129005584": {
+    "fr": "Teinte des surfaces et des boutons. Les couleurs des états se choisissent plus bas.",
+    "en": "Tint of the surfaces and the buttons. The colours of the states are chosen below."
   },
   "8101673460567019475": {
     "fr": "Accent de couleur",
     "en": "Accent colour"
-  },
-  "8775352138813492924": {
-    "fr": "ThermoBox",
-    "en": "ThermoBox"
   },
   "8869735381476040155": {
     "fr": "Couleur du système",
@@ -1963,17 +1947,37 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Suit la couleur d'accent de l'appareil, aussi quand elle change.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Follows the accent colour of the device, also when it changes."
   },
-  "1969443142938618319": {
-    "fr": "Couleurs selon l'état",
-    "en": "Colours by state"
+  "501119611328736047": {
+    "fr": "Fond des pages",
+    "en": "Page background"
   },
-  "4758862687136975148": {
-    "fr": " La page prend la teinte de ce qui est affiché : verte pour une salle stable, orange en chauffe, rouge trop chaude. Désactivées, les couleurs restent les mêmes partout. ",
-    "en": " The page takes the tint of what is shown: green for a stable room, orange when heating, red when too warm. Turned off, the colours stay the same everywhere. "
+  "2839039654525335339": {
+    "fr": "Selon l'état : verte pour une salle stable, orange en chauffe, rouge trop chaude. Neutre : la même partout. Accent : une teinte légère de l'accent de couleur.",
+    "en": "By state: green for a stable room, orange while heating, red when too hot. Neutral: the same everywhere. Accent: a light tint of the accent colour."
   },
-  "826698338795263308": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet avec le style panneau de configuration choisi par l'administrateur.",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect with the control panel style chosen by the administrator."
+  "6192690159290894727": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet en mode Pro, choisi par l'administrateur.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect in Pro mode, chosen by the administrator."
+  },
+  "888840722819083390": {
+    "fr": "Couleurs des états",
+    "en": "State colours"
+  },
+  "2768810572513678632": {
+    "fr": "En chauffe (sous la consigne), stable, trop chaud : les pastilles, les cartes, les courbes et les couleurs des pièces.",
+    "en": "Heating (below the setpoint), stable, too hot: the badges, the cards, the curves and the colours of the rooms."
+  },
+  "6882845956692032127": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Remplacées par celles du mode daltonien choisi.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Replaced by those of the colour-blind mode chosen."
+  },
+  "1353811663709823588": {
+    "fr": "Mode daltonien",
+    "en": "Colour-blind mode"
+  },
+  "7051773574118212889": {
+    "fr": "Des couleurs qui restent distinctes pour une vision rouge-vert (deutéranopie, protanopie) ou bleu-jaune (tritanopie), pour les états, les pièces et les courbes ; chaque état montre aussi un signe (▼ ● ▲).",
+    "en": "Colours that stay apart for red-green (deuteranopia, protanopia) or blue-yellow (tritanopia) vision, for the states, the rooms and the curves; each state also shows a sign (▼ ● ▲)."
   },
   "8843753180417342333": {
     "fr": "Couleur des pièces",
@@ -2127,6 +2131,30 @@
     "fr": "Système",
     "en": "System"
   },
+  "6303278141905555270": {
+    "fr": "Selon l'état",
+    "en": "By state"
+  },
+  "1573535685583811628": {
+    "fr": "Neutre",
+    "en": "Neutral"
+  },
+  "162289955305905606": {
+    "fr": "Accent",
+    "en": "Accent"
+  },
+  "4574589003110423438": {
+    "fr": "Aucun",
+    "en": "None"
+  },
+  "9198385439476503458": {
+    "fr": "Rouge-vert",
+    "en": "Red-green"
+  },
+  "42153972559716112": {
+    "fr": "Bleu-jaune",
+    "en": "Blue-yellow"
+  },
   "3530042965492468435": {
     "fr": "Application {$PH}",
     "en": "{$PH} app"
@@ -2187,6 +2215,182 @@
     "fr": "Es-tu sûr ? Cette action est irréversible.",
     "en": "Are you sure? This cannot be undone."
   },
+  "5424978164501983823": {
+    "fr": "à l'instant",
+    "en": "just now"
+  },
+  "4151022226823155377": {
+    "fr": "il y a {$PH} min",
+    "en": "{$PH} min ago"
+  },
+  "7054443706144744682": {
+    "fr": "il y a {$PH} h",
+    "en": "{$PH} h ago"
+  },
+  "8967138241485980431": {
+    "fr": "il y a {$PH} j",
+    "en": "{$PH} d ago"
+  },
+  "7292948510706319360": {
+    "fr": "Emplacement",
+    "en": "Location"
+  },
+  "6909885285127467295": {
+    "fr": "Boîtier",
+    "en": "Box"
+  },
+  "3076795451960755370": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Renommer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Rename"
+  },
+  "19955019046386094": {
+    "fr": "Supprimer le boîtier",
+    "en": "Delete the box"
+  },
+  "5673069880019155663": {
+    "fr": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}Aucune mesure reçue",
+    "en": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}No measurement received"
+  },
+  "2352444693679294353": {
+    "fr": "Dernière mesure",
+    "en": "Last measurement"
+  },
+  "533364270770659266": {
+    "fr": "Consigne de la salle",
+    "en": "Setpoint of the room"
+  },
+  "8142874177184348276": {
+    "fr": "Identifiant",
+    "en": "Identifier"
+  },
+  "4454062642740536540": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Minimum",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Minimum"
+  },
+  "5471529299189080139": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Maximum",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Maximum"
+  },
+  "708110806364546718": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Moyenne",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Average"
+  },
+  "5401348194682390663": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Écart avec la salle",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Gap with the room"
+  },
+  "1814166594178156187": {
+    "fr": "Courbe",
+    "en": "Curve"
+  },
+  "6443146503726107702": {
+    "fr": "Température du boîtier, moyenne de sa salle et consigne",
+    "en": "Temperature of the box, average of its room and setpoint"
+  },
+  "5716937607019834264": {
+    "fr": "Aucune mesure sur la période.",
+    "en": "No measurement over the period."
+  },
+  "4029048439613612177": {
+    "fr": "Renommer le boîtier",
+    "en": "Rename the box"
+  },
+  "7953105106224297082": {
+    "fr": "Aucune (détaché)",
+    "en": "None (detached)"
+  },
+  "8260683089122244655": {
+    "fr": "Ses mesures compteront dans la salle choisie et il recevra sa consigne.",
+    "en": "Its measurements will count in the room chosen and it will receive its setpoint."
+  },
+  "2887229103754366767": {
+    "fr": "Moyenne de la salle",
+    "en": "Average of the room"
+  },
+  "3779872157385342432": {
+    "fr": "Boîtier renommé « {$PH} »",
+    "en": "Box renamed “{$PH}”"
+  },
+  "8142742327427688715": {
+    "fr": "Boîtier détaché",
+    "en": "Box detached"
+  },
+  "2915081217387266392": {
+    "fr": "Boîtier rattaché",
+    "en": "Box attached"
+  },
+  "2715794548678487768": {
+    "fr": "Supprimer « {$PH} » avec tout son historique ? S'il envoie encore des mesures, il réapparaîtra non rattaché.",
+    "en": "Delete “{$PH}” with all its history? If it still sends measurements, it will come back unattached."
+  },
+  "1134658022019311752": {
+    "fr": "Boîtier supprimé",
+    "en": "Box deleted"
+  },
+  "8315676423230513910": {
+    "fr": "Renommer",
+    "en": "Rename"
+  },
+  "4174597065456030263": {
+    "fr": "Qui voit cet élément",
+    "en": "Who sees it"
+  },
+  "5609329393899267541": {
+    "fr": "Aucun (à la racine)",
+    "en": "None (at the root)"
+  },
+  "8274667195923554370": {
+    "fr": "Ce qu'il contient le suit, avec les accès donnés sur lui ; il prend la consigne de son nouvel emplacement s'il n'a pas la sienne.",
+    "en": "What it contains follows it, with the accesses given on it; it takes the setpoint of its new place if it has none of its own."
+  },
+  "2170323976534393704": {
+    "fr": "Lecture des accès…",
+    "en": "Reading accesses…"
+  },
+  "5465288136122314140": {
+    "fr": "Voient tout",
+    "en": "See everything"
+  },
+  "7452461185395519113": {
+    "fr": "Les administrateurs et les comptes sans restriction.",
+    "en": "Administrators and accounts without restriction."
+  },
+  "3290904240251757606": {
+    "fr": "Par un groupe",
+    "en": "Through a group"
+  },
+  "1590597620405044765": {
+    "fr": "Aucun groupe.",
+    "en": "No group."
+  },
+  "1631866664774560737": {
+    "fr": "Accès donné à l'utilisateur",
+    "en": "Access given to the user"
+  },
+  "1924973459412548193": {
+    "fr": "Aucun utilisateur.",
+    "en": "No user."
+  },
+  "1576936787497216040": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Gérer les accès",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Manage access"
+  },
+  "9059155436017318544": {
+    "fr": "Fermer",
+    "en": "Close"
+  },
+  "3247991937925625747": {
+    "fr": "Renommé « {$PH} »",
+    "en": "Renamed “{$PH}”"
+  },
+  "6335001191232079281": {
+    "fr": "Déplacé dans « {$PH} »",
+    "en": "Moved into “{$PH}”"
+  },
+  "7955985740406047609": {
+    "fr": "Déplacé à la racine",
+    "en": "Moved to the root"
+  },
   "4276265612180962288": {
     "fr": "Cet élément n'existe pas ou a été supprimé.",
     "en": "This item does not exist or has been deleted."
@@ -2194,10 +2398,6 @@
   "5662467722633842764": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retour aux bâtiments et salles",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back to buildings and rooms"
-  },
-  "7292948510706319360": {
-    "fr": "Emplacement",
-    "en": "Location"
   },
   "5859383440284818980": {
     "fr": "Contient",
@@ -2315,9 +2515,21 @@
     "fr": "Consignes de la période",
     "en": "Setpoints of the period"
   },
+  "3973931101896534797": {
+    "fr": "Date",
+    "en": "Date"
+  },
   "2077457120564698304": {
     "fr": "Aucune consigne sur la période",
     "en": "No setpoint over the period"
+  },
+  "7552263467224867927": {
+    "fr": "Page précédente",
+    "en": "Previous page"
+  },
+  "1473859770372031045": {
+    "fr": "Page suivante",
+    "en": "Next page"
   },
   "5281137299642331151": {
     "fr": "Boîtiers",
@@ -2351,10 +2563,6 @@
     "fr": "Moyenne du bâtiment",
     "en": "Average of the building"
   },
-  "2887229103754366767": {
-    "fr": "Moyenne de la salle",
-    "en": "Average of the room"
-  },
   "8142135470871835095": {
     "fr": "Consigne de {$PH} {$PH_1} enregistrée",
     "en": "Setpoint of {$PH} {$PH_1} saved"
@@ -2386,6 +2594,10 @@
   "9087963924191376133": {
     "fr": "Retirer",
     "en": "Remove"
+  },
+  "8650499415827640724": {
+    "fr": "Type",
+    "en": "Type"
   },
   "7637809747809824801": {
     "fr": "Le nom est obligatoire",
@@ -2991,6 +3203,10 @@
     "fr": "Canaux",
     "en": "Channels"
   },
+  "1090741562860667739": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ajouter",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Add"
+  },
   "1959296520657522910": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Secrets illisibles : modifie le canal pour les saisir à nouveau.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Unreadable secrets: edit the channel to enter them again."
@@ -2998,6 +3214,10 @@
   "580020481274276238": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Tester ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Test "
+  },
+  "1785052497460968940": {
+    "fr": "Modifier",
+    "en": "Edit"
   },
   "1946517034434417806": {
     "fr": "Un e-mail (serveur SMTP) ou un webhook (Discord, Slack, Teams, n8n…) : où envoyer les alertes.",
@@ -3267,9 +3487,17 @@
     "fr": "Toutes les modifications",
     "en": "All changes"
   },
+  "3069404814865522603": {
+    "fr": "Consignes",
+    "en": "Setpoints"
+  },
   "1702229450823028729": {
     "fr": "Bâtiments, étages et salles",
     "en": "Buildings, floors and rooms"
+  },
+  "4219144114605760638": {
+    "fr": "Mesures",
+    "en": "Measurements"
   },
   "6245262151918764849": {
     "fr": "Comptes",
@@ -3535,13 +3763,13 @@
     "fr": "a renommé le serveur « {$name} »",
     "en": "renamed the server “{$name}”"
   },
-  "9165038815754036422": {
-    "fr": "a choisi le style « Panneau de configuration »",
-    "en": "chose the “Control panel” style"
+  "2716550514417130314": {
+    "fr": "a activé le mode Pro",
+    "en": "turned Pro mode on"
   },
-  "3666425784718811606": {
-    "fr": "a choisi le style « Maison »",
-    "en": "chose the “Home” style"
+  "2321741960277447697": {
+    "fr": "a désactivé le mode Pro",
+    "en": "turned Pro mode off"
   },
   "3645546083386210366": {
     "fr": "a installé la version",
@@ -3639,6 +3867,10 @@
     "fr": "Celui de ThermoBox.",
     "en": "The ThermoBox one."
   },
+  "4719456209194625968": {
+    "fr": "Mesure",
+    "en": "Measurement"
+  },
   "2259603622103774000": {
     "fr": "Réglages du serveur enregistrés",
     "en": "Server settings saved"
@@ -3674,6 +3906,10 @@
   "3516245558682414066": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ressources ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Resources "
+  },
+  "5972994611968781474": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Assistant de configuration",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Setup assistant"
   },
   "4725793968405907174": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Processeur",
@@ -3779,25 +4015,109 @@
     "fr": "Pauses",
     "en": "Pauses"
   },
-  "8736004799623884837": {
-    "fr": "Style panneau de configuration",
-    "en": "Control panel style"
+  "385707204717613716": {
+    "fr": "Étapes de la configuration",
+    "en": "Setup steps"
   },
-  "7533279381360755804": {
-    "fr": " Pour tous les utilisateurs : surfaces unies, sans effet de verre, de flou ni de fond coloré, coins plus droits. Le thème clair ou sombre et l'accent de couleur de chacun sont conservés. ",
-    "en": " For every user: plain surfaces, without glass, blur or coloured background, squarer corners. Everyone keeps their light or dark theme and their accent colour. "
+  "423771950994828211": {
+    "fr": "En quelques étapes, règle ce que tout le monde verra sur ce serveur : son nom et son logo, les températures qu'il accepte, le mode Pro et les alertes.",
+    "en": "In a few steps, set what everyone will see on this server: its name and logo, the temperatures it accepts, Pro mode and alerts."
+  },
+  "3675948486323918263": {
+    "fr": "Tout se retrouve ensuite dans Serveur › Réglages : tu peux passer cette configuration et y revenir plus tard.",
+    "en": "Everything is then in Server › Settings: you can skip this setup and come back to it later."
+  },
+  "2593357223482043821": {
+    "fr": "Le nom remplace l'adresse du serveur partout (comptes, connexion, notifications). Les températures hors bornes sont refusées pour une consigne, ignorées pour une mesure.",
+    "en": "The name replaces the address of the server everywhere (accounts, login, notifications). Temperatures out of bounds are refused for a setpoint, ignored for a measurement."
+  },
+  "6887864396124887412": {
+    "fr": "L'apparence de ThermoBox pour tous les utilisateurs. Le mode Pro montre les salles en tableau compact, sans effets : pratique pour suivre beaucoup de salles.",
+    "en": "The look of ThermoBox for every user. Pro mode shows the rooms in a compact table, without effects: handy to follow many rooms."
+  },
+  "7588575143990771002": {
+    "fr": "Le serveur surveille les salles lui-même et prévient quand l'une reste trop chaude : par e-mail ou par webhook (Discord, Slack, Teams…).",
+    "en": "The server watches the rooms itself and warns when one stays too warm: by email or webhook (Discord, Slack, Teams…)."
+  },
+  "2695379436908003506": {
+    "fr": "Le serveur est prêt. Prochaine étape : créer les bâtiments, les étages et les salles dans Gérer, puis inviter ou importer les autres utilisateurs.",
+    "en": "The server is ready. Next: create the buildings, floors and rooms in Manage, then invite or import the other users."
+  },
+  "9078548185858722825": {
+    "fr": "Ces réglages restent dans Serveur › Réglages, avec l'assistant pour les revoir.",
+    "en": "These settings stay in Server › Settings, with the assistant to go through them again."
+  },
+  "4109601293538653436": {
+    "fr": "Plus tard",
+    "en": "Later"
+  },
+  "1369350890745732082": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Précédent",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back"
+  },
+  "6990368279006654484": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Gérer les salles",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Manage rooms"
+  },
+  "4047667094297182567": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Terminer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Finish"
+  },
+  "1729406214519639874": {
+    "fr": "Bienvenue",
+    "en": "Welcome"
+  },
+  "1374672605394265303": {
+    "fr": "Nom et températures",
+    "en": "Name and temperatures"
+  },
+  "4894249235741255844": {
+    "fr": "Mode Pro",
+    "en": "Pro mode"
+  },
+  "8991308190521486230": {
+    "fr": "Alertes",
+    "en": "Alerts"
+  },
+  "656733660325275889": {
+    "fr": "Terminé",
+    "en": "Done"
+  },
+  "1499285620860620334": {
+    "fr": "Configurer le serveur",
+    "en": "Set up the server"
+  },
+  "3108863127289848255": {
+    "fr": "Surveillance désactivée sur ce serveur (THERMOBOX_ALERTS=false).",
+    "en": "Monitoring turned off on this server (THERMOBOX_ALERTS=false)."
+  },
+  "8327841964815856424": {
+    "fr": "Où envoyer les alertes : une adresse e-mail ou un webhook. Aucun pour l'instant.",
+    "en": "Where to send the alerts: an email address or a webhook. None yet."
+  },
+  "8889401957510342438": {
+    "fr": "Quand prévenir (au-dessus de la consigne, depuis combien de temps) et sur quel canal. Aucune pour l'instant.",
+    "en": "When to warn (above the setpoint, for how long) and on which channel. None yet."
+  },
+  "5011608441440301693": {
+    "fr": "Ajoute d'abord un canal.",
+    "en": "Add a channel first."
+  },
+  "1638514235527259696": {
+    "fr": " Pour les sites de nombreuses salles : l'aperçu en tableau de bord dense (cases de couleur, filtre par écart), surfaces unies sans verre ni fond coloré. S'applique à tous les utilisateurs ; leur thème, accent et couleurs des états sont conservés. ",
+    "en": " For sites with many rooms: the overview as a dense dashboard (coloured squares, filter by gap), solid surfaces without glass or coloured background. Applies to every user; their theme, accent and state colours are kept. "
   },
   "773964757732366213": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Réglage administrateur : s'applique à tout le monde, sur tous les appareils.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Administrator setting: applies to everyone, on every device."
   },
-  "5903245906810632704": {
-    "fr": "Style panneau de configuration pour tout le monde",
-    "en": "Control panel style for everyone"
+  "6681071219427726962": {
+    "fr": "Mode Pro pour tout le monde",
+    "en": "Pro mode for everyone"
   },
-  "4713705096146238204": {
-    "fr": "Style d'origine pour tout le monde",
-    "en": "Original style for everyone"
+  "1866958692908905887": {
+    "fr": "Mode Pro désactivé pour tout le monde",
+    "en": "Pro mode off for everyone"
   },
   "570045909749318667": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Rechercher maintenant ",
@@ -4047,10 +4367,6 @@
     "fr": "Étage",
     "en": "Floor"
   },
-  "6909885285127467295": {
-    "fr": "Boîtier",
-    "en": "Box"
-  },
   "4584891950177848495": {
     "fr": "un bâtiment",
     "en": "a building"
@@ -4127,10 +4443,6 @@
     "fr": "Installation, Thermobox va redémarrer…",
     "en": "Installing, Thermobox will restart…"
   },
-  "4109601293538653436": {
-    "fr": "Plus tard",
-    "en": "Later"
-  },
   "7870061657882297765": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installer et redémarrer",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Install and restart"
@@ -4199,10 +4511,6 @@
     "fr": "Monter la consigne",
     "en": "Raise the setpoint"
   },
-  "9059155436017318544": {
-    "fr": "Fermer",
-    "en": "Close"
-  },
   "6369304702175101398": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} de plus) ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} more) "
@@ -4210,10 +4518,6 @@
   "7170003222905485444": {
     "fr": "Afficher la suite",
     "en": "Show more"
-  },
-  "4574589003110423438": {
-    "fr": "Aucun",
-    "en": "None"
   },
   "1511129190715440835": {
     "fr": "Fermer le guide",
@@ -4226,10 +4530,6 @@
   "266487151776477570": {
     "fr": "Passer le guide",
     "en": "Skip the guide"
-  },
-  "1369350890745732082": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Précédent",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back"
   },
   "3199132445957600150": {
     "fr": "Bienvenue, {$PH}",
@@ -4783,13 +5083,17 @@
     "fr": "Se déconnecter",
     "en": "Log out"
   },
-  "3630949311146465142": {
-    "fr": "Fenêtre",
-    "en": "Window"
-  },
   "3231026612119350004": {
     "fr": "Style de la fenêtre",
     "en": "Window style"
+  },
+  "1929791259285158917": {
+    "fr": "Balayer pour revenir",
+    "en": "Swipe to go back"
+  },
+  "3630949311146465142": {
+    "fr": "Fenêtre",
+    "en": "Window"
   },
   "4644201376387066451": {
     "fr": "« GNOME » : dessinée par l'application, comme une application GNOME récente. « GTK 3 » : la fenêtre du système, avec sa barre de titre, ses boutons et son menu natifs.",
@@ -4803,13 +5107,77 @@
     "fr": "GTK 3",
     "en": "GTK 3"
   },
+  "4130363522774997977": {
+    "fr": "Deux doigts vers la droite sur le pavé tactile reviennent à la page précédente, qui suit les doigts.",
+    "en": "Two fingers to the right on the touchpad go back to the previous page, which follows the fingers."
+  },
+  "4969599449551837865": {
+    "fr": "Coins arrondis",
+    "en": "Rounded corners"
+  },
+  "8886423920459892556": {
+    "fr": "Accélération graphique",
+    "en": "Graphics acceleration"
+  },
+  "375294745502206125": {
+    "fr": "Complètes",
+    "en": "Full"
+  },
+  "1666290156467807347": {
+    "fr": "Réduites",
+    "en": "Reduced"
+  },
+  "3127649553169231348": {
+    "fr": "Les coins de la fenêtre arrondis, comme ceux des applications GNOME. Sous Wayland, ils restent carrés.",
+    "en": "The corners of the window rounded, as those of GNOME apps. On Wayland, they stay square."
+  },
+  "6471299831552549050": {
+    "fr": "Écran",
+    "en": "Screen"
+  },
+  "2709889076680757048": {
+    "fr": "Animations",
+    "en": "Animations"
+  },
+  "721178500544039717": {
+    "fr": "Redémarrage nécessaire",
+    "en": "Restart needed"
+  },
+  "5186919200471056120": {
+    "fr": "Images par seconde",
+    "en": "Frames per second"
+  },
   "8535914497284040501": {
     "fr": "Rendu",
     "en": "Rendering"
   },
+  "8165539969050384228": {
+    "fr": "La fenêtre, ses coins et l'accélération graphique changent au démarrage de l'application.",
+    "en": "The window, its corners and graphics acceleration change when the app starts."
+  },
+  "5582839652749885674": {
+    "fr": "Réglages avancés : à changer si l'application est lente ou saccadée sur cette machine.",
+    "en": "Advanced settings: change them if the app is slow or jerky on this machine."
+  },
+  "6272145995861403650": {
+    "fr": "Redémarrer",
+    "en": "Restart"
+  },
   "2697683451040762378": {
     "fr": "Sans carte graphique (machine virtuelle, WSL), le processeur dessine bien plus vite que la carte graphique qu'il imite. « Automatique » le choisit dans ce cas.",
     "en": "Without a graphics card (virtual machine, WSL), the processor draws much faster than the graphics card it imitates. “Automatic” picks it in that case."
+  },
+  "4295064920260423282": {
+    "fr": "Carte graphique",
+    "en": "Graphics card"
+  },
+  "666858254976664841": {
+    "fr": "« Système » suit le réglage « Animations » de GNOME. « Réduites » : les pages et les cartes ne glissent plus, les fondus courts restent. « Aucune » : tout change d'un coup.",
+    "en": "“System” follows the “Animations” setting of GNOME. “Reduced”: pages and cards no longer slide, short fades stay. “None”: everything changes at once."
+  },
+  "9132967584096457913": {
+    "fr": "Le nombre d'images par seconde des animations. 30 soulage le processeur ou une petite carte graphique, au prix d'animations moins fluides. « Écran » : à la fréquence de l'écran.",
+    "en": "How many frames per second the animations are drawn at. 30 eases the processor or a modest graphics card, at the cost of less smooth animations. “Screen”: at the refresh rate of the screen."
   },
   "7100322059445754426": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} En ce moment : dessinée par le processeur.",
@@ -4819,37 +5187,13 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} En ce moment : dessinée par la carte graphique.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Right now: drawn by the graphics card."
   },
-  "4295064920260423282": {
-    "fr": "Carte graphique",
-    "en": "Graphics card"
+  "8277726543076335173": {
+    "fr": "Général",
+    "en": "General"
   },
-  "4969599449551837865": {
-    "fr": "Coins arrondis",
-    "en": "Rounded corners"
-  },
-  "3127649553169231348": {
-    "fr": "Les coins de la fenêtre arrondis, comme ceux des applications GNOME. Sous Wayland, ils restent carrés.",
-    "en": "The corners of the window rounded, as those of GNOME apps. On Wayland, they stay square."
-  },
-  "721178500544039717": {
-    "fr": "Redémarrage nécessaire",
-    "en": "Restart needed"
-  },
-  "1943662574703376400": {
-    "fr": "La fenêtre, ses coins et le rendu changent au démarrage de l'application.",
-    "en": "The window, its corners and the rendering change when the app starts."
-  },
-  "6272145995861403650": {
-    "fr": "Redémarrer",
-    "en": "Restart"
-  },
-  "1929791259285158917": {
-    "fr": "Balayer pour revenir",
-    "en": "Swipe to go back"
-  },
-  "4130363522774997977": {
-    "fr": "Deux doigts vers la droite sur le pavé tactile reviennent à la page précédente, qui suit les doigts.",
-    "en": "Two fingers to the right on the touchpad go back to the previous page, which follows the fingers."
+  "3005704436571994766": {
+    "fr": "Avancé",
+    "en": "Advanced"
   },
   "4400564979333262351": {
     "fr": "Nouvelle version du client",
@@ -4926,6 +5270,14 @@
   "6538858181838664735": {
     "fr": " (flèches haut et bas)",
     "en": " (up and down arrows)"
+  },
+  "7268078310093528641": {
+    "fr": "Monter ",
+    "en": "Move up "
+  },
+  "2982119953112328050": {
+    "fr": "Descendre ",
+    "en": "Move down "
   },
   "1105180399584593747": {
     "fr": "Ouvrir ",
@@ -5022,10 +5374,6 @@
   "5864667518208243228": {
     "fr": "Touche les éléments",
     "en": "Touch the items"
-  },
-  "7995613001278383127": {
-    "fr": "Tout",
-    "en": "All"
   },
   "7595911884418843153": {
     "fr": "Sélectionner",
@@ -5147,6 +5495,62 @@
     "fr": "aucun changement",
     "en": "no change"
   },
+  "8868803404274120738": {
+    "fr": "Changer de salle",
+    "en": "Change room"
+  },
+  "8871327039299256208": {
+    "fr": "Rattacher",
+    "en": "Attach"
+  },
+  "8854396703216426514": {
+    "fr": "Silencieux depuis ",
+    "en": "Silent for "
+  },
+  "7917952680535711969": {
+    "fr": "Plus d'un degré d'écart en moyenne : le capteur dérive peut-être, ou il est mal placé.",
+    "en": "More than one degree apart on average: the sensor may be drifting, or badly placed."
+  },
+  "3155630976695878416": {
+    "fr": "En moyenne sur la période.",
+    "en": "On average over the period."
+  },
+  "3310144939158449925": {
+    "fr": "Seul boîtier de la salle.",
+    "en": "Only box of the room."
+  },
+  "8532774601575712800": {
+    "fr": "Pas de salle.",
+    "en": "No room."
+  },
+  "4226205294408031897": {
+    "fr": "Rattacher à une salle",
+    "en": "Attach to a room"
+  },
+  "1719064330765817492": {
+    "fr": "Déplacer",
+    "en": "Move"
+  },
+  "1115862013814218334": {
+    "fr": "Qui voit ",
+    "en": "Who sees "
+  },
+  "7329902257908500970": {
+    "fr": "par ",
+    "en": "via "
+  },
+  "1306141671588594269": {
+    "fr": "directement",
+    "en": "directly"
+  },
+  "136640546016310802": {
+    "fr": "membres",
+    "en": "members"
+  },
+  "6126280473283853453": {
+    "fr": "membre",
+    "en": "member"
+  },
   "4431218269864510098": {
     "fr": "au-dessus",
     "en": "above"
@@ -5178,14 +5582,6 @@
   "7641599530594591506": {
     "fr": "Pas encore de mesure",
     "en": "No measurement yet"
-  },
-  "2034198357242213770": {
-    "fr": "Consigne héritée de « {name} »",
-    "en": "Setpoint inherited from “{name}”"
-  },
-  "533364270770659266": {
-    "fr": "Consigne de la salle",
-    "en": "Setpoint of the room"
   },
   "5583621315025727357": {
     "fr": "Historique de ",
@@ -5314,6 +5710,10 @@
   "1635229134440801362": {
     "fr": "version antérieure",
     "en": "older version"
+  },
+  "8277717320641073642": {
+    "fr": "Configurer",
+    "en": "Set up"
   },
   "7477035611287114161": {
     "fr": "Développement",

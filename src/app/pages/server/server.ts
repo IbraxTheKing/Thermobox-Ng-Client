@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { UnitService } from '../../core/unit';
 import { UpdateNoticeService } from '../../core/update-notice';
 import { ServerFeaturesService } from '../../services/server-features.service';
+import { SetupService } from '../../core/setup';
 import { MetricsSample, ServerMetricsStore } from '../../services/server-metrics.store';
 import { ChartSeries, TbChart } from '../../ui/chart';
 import { TbServerLogo } from '../../ui/server-logo';
@@ -33,6 +34,8 @@ type Tab = 'resources' | 'updates' | 'settings' | 'log';
 })
 export class ServerPage implements OnDestroy {
   protected readonly features = inject(ServerFeaturesService);
+  /** Serveur › Réglages: the assistant of a new server, again. */
+  protected readonly setup = inject(SetupService);
   protected readonly metrics = inject(ServerMetricsStore);
   protected readonly notice = inject(UpdateNoticeService);
   protected readonly unit = inject(UnitService);

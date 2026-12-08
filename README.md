@@ -26,7 +26,7 @@ apps, and the Windows, macOS and Linux apps.
   On the web, the look of a phone follows its system; `?platform=ios|android|web` in the address
   forces one (`?platform=auto` to go back to detection).
 - Two styles of interface, chosen for a server by its administrator: « Maison » for homes (calm,
-  the page in the colour of the room) and « Panneau de configuration » for professional sites.
+  the page in the colour of the room) and « Pro » (formerly « Panneau de configuration ») for professional sites.
 - In English and in French, the language of the system by default ([docs/i18n.md](docs/i18n.md)).
   The texts are written in French in the code; the code, comments and docs are in English.
 
@@ -257,7 +257,7 @@ services:
 
 ## iOS / Android apps (Capacitor)
 
-`android/` (and later `ios/`) is committed with the rest, on the same branches: they are source
+`android/` and `ios/` are committed with the rest, on the same branches: they are source
 projects. What is regenerated (copied client, `build/`, `local.properties`…) is ignored by their
 `.gitignore`.
 
@@ -275,8 +275,8 @@ Snackbar, MaterialAlertDialog) laid over the page, in the colours of the ThermoB
 dark, tint of the state). The action menus (Rooms, Management) open as a native Material sheet.
 Android back closes what is open, then goes back, then puts the app in the background; with the
 gesture from the edge (predictive back, Android 14+), the page shrinks under the finger before going
-back, and a room closes back into its card of the overview. Elsewhere (web, PWA, iOS), the page draws
-everything itself.
+back, and a room closes back into its card of the overview. Elsewhere (web, PWA), the page draws
+everything itself; the iOS app has its own native parts (below).
 
 If `android/capacitor.settings.gradle` does not mention `thermobox-native`, the plugin is not in the
 app (`npm install` forgotten before `npx cap sync`): it then keeps the navigation of the page.
@@ -319,10 +319,49 @@ and the debug APK at each push on `main` and `dev` (APK kept a week in the artif
 
 ### iOS
 
+The iOS app follows iOS: its **tab bar is a real `UITabBar`** laid over the page (the iOS side of the
+plugin `plugins/thermobox-native`, in Swift). Built with Xcode 26, iOS 26 draws it in **Liquid
+Glass**: the floating capsule, the lens that follows the finger, the glass that takes the colours of
+what scrolls under it (before iOS 26: the translucent bar of iOS). Its icons are SF Symbols, the
+accent colour that of the app, its badges the page's. On iPad and on a phone held sideways, the page
+keeps its glass sidebar, as iPadOS apps do.
+
+Also native: the confirmations (`UIAlertController`), the action menus and the lists of the page
+(action sheets, a popover on iPad), the short notices (a capsule of glass at the top, read by
+VoiceOver), the haptics of the tab bar. The type is the system's (SF Pro, rounded for the
+temperatures); a long press on a card or a button shows no callout menu. The back swipe stays the
+page's (the room closes back into its card).
+
+The project allows the ThermoBox servers of the local network, in http too (`NSAllowsLocalNetworking`,
+`NSAllowsArbitraryLoadsInWebContent`), and says why it asks for the local network and the camera
+(photos of rooms and boxes).
+
 ```bash
-npm run build:ios && npx cap add ios     # once, on a Mac
-npm run cap:ios && npx cap open ios      # then at each change: Xcode
+npm install                              # also installs the local plugin ("file:" dependency)
+npm run cap:ios && npx cap open ios      # on a Mac with Xcode 26: build, copy, open in Xcode
 ```
+
+`ios/App/CapApp-SPM/Package.swift` lists the plugins (Swift Package Manager): if it does not mention
+`ThermoboxNative`, `npm install` was forgotten before `npx cap sync ios`, and the page keeps its own
+bar (the one drawn in CSS).
+
+App version: `MARKETING_VERSION` = the version of the client without its prerelease (`26.12.1`,
+`27.1.0`), `CURRENT_PROJECT_VERSION` = the `versionCode` of the Android app (always growing):
+`node scripts/ios.mjs version`.
+
+The **iOS app** workflow (`.github/workflows/ios.yml`, Xcode 26 on a macOS 26 runner) adds the app to
+each published version, beta, RC and nightly, as for the desktop apps:
+
+- with the `IOS_*` secrets, a signed `thermobox-<version>.ipa`: `IOS_CERTIFICATE_P12_BASE64` (the
+  Apple Distribution certificate and its key, `.p12` in base64: `base64 -i cert.p12`),
+  `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64` (the profile of `ax.ibr.thermobox`,
+  in base64), `IOS_TEAM_ID`. The variable `IOS_EXPORT_METHOD` chooses the export: `release-testing`
+  (ad hoc, the devices of the profile; default) or `app-store-connect` (to send with Transporter
+  to TestFlight / the App Store);
+- without them, `thermobox-<version>-unsigned.ipa`, to install with a tool that signs it with one's
+  own Apple account (AltStore, Sideloadly).
+
+A push or pull request that touches the iOS app builds it only (`.ipa` kept a week in the run).
 
 In the native app, the address of the server is asked on the login screen. The version of the
 installed app is shown separately in **About**.

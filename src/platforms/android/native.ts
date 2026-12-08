@@ -560,6 +560,7 @@ function easeOut(p: number): number {
 @Injectable()
 export class AndroidNativeUi extends NativeUi {
   override readonly active = ANDROID_NATIVE;
+  override readonly systemBack = ANDROID_NATIVE;
   override readonly menu = nativeMenu;
   override readonly messages = nativeMessages;
   override icon(classes: string, fallback = 'add'): string {

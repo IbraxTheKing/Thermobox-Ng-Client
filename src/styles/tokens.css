@@ -335,7 +335,7 @@
 /* State of a room: every component inside reads --tone-* */
 .tb-tone-stable   { --tone: var(--tb-stable);    --tone-container: var(--tb-stable-container);    --tone-on-container: var(--tb-on-stable-container); }
 .tb-tone-heating  { --tone: var(--tb-heating);   --tone-container: var(--tb-heating-container);   --tone-on-container: var(--tb-on-heating-container); }
-.tb-tone-hot    { --tone: var(--md-error);     --tone-container: var(--md-error-container);     --tone-on-container: var(--md-on-error-container); }
+.tb-tone-hot    { --tone: var(--tb-hot, var(--md-error));     --tone-container: var(--tb-hot-container, var(--md-error-container));     --tone-on-container: var(--tb-on-hot-container, var(--md-on-error-container)); }
 .tb-tone-unknown  { --tone: var(--md-outline);   --tone-container: var(--md-surface-container-high); --tone-on-container: var(--md-on-surface-variant); }
 
 /* Release channels: stable green, beta / rc orange, nightly violet */

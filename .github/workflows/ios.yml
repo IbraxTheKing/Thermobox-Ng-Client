@@ -1,0 +1,211 @@
+name: iOS app
+
+# The iOS app (Capacitor, ios/): the client built for iOS (npm run build:ios, src/platforms/ios),
+# its native tab bar in Liquid Glass (plugins/thermobox-native/ios), built with Xcode 26 on a
+# macOS 26 runner.
+#
+#   Signed     when the IOS_* secrets give an Apple Distribution certificate and its profile:
+#              thermobox-<version>.ipa, to install (ad hoc: the devices of the profile) or to send
+#              to App Store Connect / TestFlight (Transporter), depending on IOS_EXPORT_METHOD.
+#   Unsigned   otherwise: thermobox-<version>-unsigned.ipa, to install with a tool that signs it
+#              with one's own Apple account (AltStore, Sideloadly), and the Xcode archive.
+#
+# Secrets (Settings › Secrets and variables › Actions), all needed for a signed app:
+#   IOS_CERTIFICATE_P12_BASE64     the Apple Distribution certificate and its key (.p12), base64
+#   IOS_CERTIFICATE_PASSWORD       its password
+#   IOS_PROVISIONING_PROFILE_BASE64  the provisioning profile of ax.ibr.thermobox (.mobileprovision), base64
+#   IOS_TEAM_ID                    the Team ID of the Apple developer account (10 characters)
+# Variable (optional): IOS_EXPORT_METHOD = release-testing (ad hoc, default) | app-store-connect
+#
+# When: as desktop.yml (a version published by hand, called by nightly.yml and prerelease.yml,
+# by hand), and a push or pull request touching the iOS app: built only, kept a week in the run.
+
+on:
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        description: Version published (e.g. 26.12.1-nightly.4)
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the version to complete (empty = build only)
+        required: false
+  push:
+    branches: [main, dev]
+    paths: ['ios/**', 'plugins/thermobox-native/ios/**', 'plugins/thermobox-native/Package.swift', 'src/platforms/ios/**', '.github/workflows/ios.yml', 'scripts/ios.mjs']
+  pull_request:
+    branches: [main, dev]
+    paths: ['ios/**', 'plugins/thermobox-native/ios/**', 'plugins/thermobox-native/Package.swift', 'src/platforms/ios/**', '.github/workflows/ios.yml', 'scripts/ios.mjs']
+
+permissions:
+  contents: write          # add the files to the release
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ inputs.tag || github.event.release.tag_name || 'build' }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+
+jobs:
+  ios:
+    name: iOS
+    runs-on: macos-26
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG || github.ref }}
+
+      - name: iOS project
+        id: project
+        run: |
+          if [ -d ios/App ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No ios/ folder in the repository: no iOS app (npx cap add ios, then commit)."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.project.outputs.present == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+
+      # The build of the iOS app (src/platforms/ios: its native tab bar, alerts and sheets)
+      - name: Build the client for iOS
+        if: steps.project.outputs.present == 'true'
+        run: |
+          npm ci
+          if [ -n "$TAG" ]; then export THERMOBOX_VERSION="$TAG"; fi
+          npm run build:ios
+          npx cap sync ios
+          xcodebuild -version
+
+      - name: Version
+        if: steps.project.outputs.present == 'true'
+        id: version
+        run: |
+          if [ -n "$TAG" ]; then export THERMOBOX_VERSION="$TAG"; fi
+          eval "$(node scripts/ios.mjs version)"
+          name="${TAG:-dev-${GITHUB_RUN_NUMBER}}"
+          {
+            echo "marketing=$marketing"
+            echo "build=$build"
+            echo "name=${name#v}"
+          } >> "$GITHUB_OUTPUT"
+          echo "iOS: $marketing ($build)"
+
+      # Certificate in a keychain of the run, profile installed, App target signed with them
+      - name: Signing
+        if: steps.project.outputs.present == 'true'
+        id: signing
+        env:
+          P12: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          if [ -z "$P12" ] || [ -z "$PROFILE" ] || [ -z "$IOS_TEAM_ID" ]; then
+            echo "::notice::No IOS_* secrets: unsigned app (.ipa to sign with AltStore or Sideloadly)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/thermobox.keychain-db"
+          pass=$(openssl rand -hex 16)
+          security create-keychain -p "$pass" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$pass" "$keychain"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$pass" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/cert.p12"
+          echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/profile.plist")
+          profile_name=$(/usr/libexec/PlistBuddy -c 'Print Name' "$RUNNER_TEMP/profile.plist")
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$uuid.mobileprovision"
+          IOS_PROFILE_NAME="$profile_name" node scripts/ios.mjs sign
+          {
+            echo "signed=true"
+            echo "profile=$profile_name"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Archive
+        if: steps.project.outputs.present == 'true'
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          args=(
+            -project ios/App/App.xcodeproj -scheme App -configuration Release
+            -destination 'generic/platform=iOS'
+            -archivePath "$RUNNER_TEMP/Thermobox.xcarchive"
+            MARKETING_VERSION="${{ steps.version.outputs.marketing }}"
+            CURRENT_PROJECT_VERSION="${{ steps.version.outputs.build }}"
+          )
+          if [ "$SIGNED" != true ]; then
+            args+=(CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="")
+          fi
+          set -o pipefail
+          xcodebuild "${args[@]}" archive | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E '^(\*\*|error:|warning: .*Liquid|.*error:)' || true
+          test -d "$RUNNER_TEMP/Thermobox.xcarchive/Products/Applications/App.app" || { tail -n 80 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
+
+      - name: Files of the app
+        if: steps.project.outputs.present == 'true'
+        env:
+          SIGNED: ${{ steps.signing.outputs.signed }}
+          METHOD: ${{ vars.IOS_EXPORT_METHOD || 'release-testing' }}
+          TEAM: ${{ secrets.IOS_TEAM_ID }}
+          PROFILE_NAME: ${{ steps.signing.outputs.profile }}
+        run: |
+          v="${{ steps.version.outputs.name }}"
+          mkdir -p deliverables
+          if [ "$SIGNED" = true ]; then
+            cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>$METHOD</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict><key>ax.ibr.thermobox</key><string>$PROFILE_NAME</string></dict>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Thermobox.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export"
+            cp "$RUNNER_TEMP"/export/*.ipa "deliverables/thermobox-$v.ipa"
+          else
+            # An .ipa is the .app in a Payload folder, zipped
+            mkdir -p "$RUNNER_TEMP/ipa/Payload"
+            cp -R "$RUNNER_TEMP/Thermobox.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/ipa/Payload/"
+            (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/deliverables/thermobox-$v-unsigned.ipa" Payload)
+          fi
+          ls -l deliverables
+
+      - name: Add to the release
+        if: steps.project.outputs.present == 'true' && env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" deliverables/* --clobber
+
+      - uses: actions/upload-artifact@v4
+        if: steps.project.outputs.present == 'true' && env.TAG == ''
+        with:
+          name: thermobox-ios
+          path: deliverables/
+          retention-days: 7
+
+      - name: Clean the keychain
+        if: always() && steps.signing.outputs.signed == 'true'
+        run: |
+          security delete-keychain "$RUNNER_TEMP/thermobox.keychain-db" || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision

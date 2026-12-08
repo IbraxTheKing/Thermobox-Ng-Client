@@ -961,3 +961,132 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
     .tb-audit-facts { grid-template-columns: minmax(0, 1fr); }
     .tb-audit-facts dd { margin-bottom: 4px; }
 }
+
+/* ---------------------------------------------------------------- the assistant of a new server (setup-assistant.ts) */
+
+.tb-setup { display: grid; gap: 16px; }
+.tb-setup-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.tb-setup-steps li { display: inline-flex; align-items: center; gap: 6px; color: var(--md-on-surface-variant); font-size: .85rem; font-weight: 600; }
+.tb-setup-step-n {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--md-surface-container-high, var(--tb-field));
+    font-size: .75rem;
+}
+.tb-setup-step-n .pi { font-size: .65rem; }
+.tb-setup-steps .tb-setup-step-on { color: var(--md-on-surface); }
+.tb-setup-steps .tb-setup-step-on .tb-setup-step-n { background: var(--md-primary); color: var(--md-on-primary); }
+.tb-setup-steps .tb-setup-step-done .tb-setup-step-n { background: color-mix(in srgb, var(--md-primary) 22%, transparent); color: var(--md-primary); }
+.tb-setup-intro { display: grid; justify-items: center; gap: 10px; padding: 8px 4px; text-align: center; }
+.tb-setup-intro p { margin: 0; max-width: 46ch; line-height: 1.5; }
+.tb-setup-art {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--tb-shape-lg);
+    background: color-mix(in srgb, var(--md-primary) 16%, transparent);
+    color: var(--md-primary);
+}
+.tb-setup-art .pi { font-size: 1.7rem; }
+.tb-setup-lead { margin: 0; font-size: .9rem; line-height: 1.45; }
+/* The settings of Serveur › Réglages, inside the assistant: no card around a card */
+.tb-setup :is(.tb-server-settings, .tb-pref-admin, .tb-setup-alerts) { margin: 0; }
+.tb-setup .tb-pref-scope { display: none; }
+.tb-setup-actions { flex-wrap: wrap; }
+.tb-setup-later { margin-right: auto; }
+.tb-setup-again { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+/* In the assistant (a narrow dialog): each control under its text, as on a phone */
+.tb-setup .tb-server-settings .tb-setting { grid-template-columns: 40px minmax(0, 1fr); }
+.tb-setup .tb-server-settings .tb-setting-control { grid-column: 2; justify-content: flex-start; }
+:root body .tb-setup .tb-server-settings .tb-setting-control > .tb-input { width: 100%; }
+.tb-setup .tb-server-settings .tb-setting-bar { display: none; }
+/* A sentence under the heading of a group (Préférences › Rendu) */
+.tb-pref-group .tb-pref-intro { margin: -4px 0 10px; font-size: .88rem; }
+/* ---------------------------------------------------------------- who sees an element (element-admin.ts) */
+
+.tb-who { display: grid; gap: 18px; }
+.tb-who h3 { margin: 0 0 6px; font-size: .95rem; }
+.tb-who p { margin: 0 0 8px; }
+.tb-who-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-who-list .tb-chip { height: 30px; padding: 0 10px; gap: 6px; cursor: default; }
+.tb-who-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tb-who-rows li {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--tb-glass-line);
+    border-radius: var(--tb-shape-sm);
+}
+.tb-who-rows .tb-muted { font-size: .85rem; }
+.tb-who-members { font-size: .85rem; overflow-wrap: anywhere; }
+.tb-access-wait { padding: 24px 0; text-align: center; }
+/* ---------------------------------------------------------------- Gérer, compact (Web, Linux app)
+   Every row the same height, one line per cell: the tags beside the name, the place below it cut
+   with « … », the accesses and groups on one line. Tables only (wider than 840 px). */
+
+@media (min-width: 841px) {
+    :root:is([data-desktop="linux"], [data-platform="web"]:not([data-desktop])) body .tb-mgmt-table {
+        & td { height: 54px; padding-top: 6px; padding-bottom: 6px; }
+        & th { padding-top: 10px; padding-bottom: 10px; }
+        & .tb-mgmt-name { gap: 10px; }
+        & .tb-mgmt-name .tb-section-icon,
+        & .tb-mgmt-name .tb-avatar { flex: none; width: 30px; height: 30px; font-size: .85rem; }
+        /* The name and its tag on the first line (the tag cut if needed), the place on the second */
+        & .tb-mgmt-name-text { display: grid; flex: 1 1 auto; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 8px; }
+        & .tb-mgmt-name-text > :is(strong, a) { grid-row: 1; grid-column: 1; line-height: 1.3; white-space: nowrap; }
+        & .tb-mgmt-name-text > .tb-tag {
+            grid-row: 1;
+            grid-column: 2;
+            display: inline-block;
+            justify-self: start;
+            max-width: 100%;
+            height: 20px;
+            margin: 0;
+            padding: 0 8px;
+            overflow: hidden;
+            font-size: .72rem;
+            line-height: 18px;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        & .tb-col-check .tb-check { margin: 0; vertical-align: middle; }
+        & .tb-mgmt-name-text > .tb-muted {
+            grid-row: 2;
+            grid-column: 1 / -1;
+            max-width: 100%;
+            overflow: hidden;
+            font-size: .8rem;
+            line-height: 1.3;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow-wrap: normal;
+        }
+        &.tb-access-table td.tb-col-room { min-width: 300px; }
+        & .tb-select.tb-mgmt-role { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+        & td.tb-col-access { white-space: nowrap; }
+        & button.tb-groups-link { flex-wrap: nowrap; max-width: 260px; overflow: hidden; }
+        & .tb-chip-group { margin-block: 0; }
+        & .tb-col-actions .tb-btn.tb-icon { width: 34px; height: 34px; }
+        & .tb-col-setpoint .tb-entry { margin-top: 0; }
+    }
+}
+/* ---------------------------------------------------------------- Préférences: one section at a time */
+
+.tb-segmented.tb-pref-sections {
+    display: flex;
+    max-width: 100%;
+    margin: 0 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.tb-pref-sections::-webkit-scrollbar { display: none; }
+.tb-pref-sections > button { flex: none; gap: 8px; white-space: nowrap; }
+.tb-pref-group.tb-pref-away { display: none; }
+/* The search of the Linux dialog looks in every group */
+.tb-adw-searching .tb-pref-sections { display: none; }
+.tb-adw-searching .tb-pref-group.tb-pref-away:not([hidden]) { display: block; }

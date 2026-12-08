@@ -23,12 +23,15 @@ export interface NativeMenuOption {
 /**
  * The native components of a mobile app that the page uses in the place of its own: in the
  * Android app, Material 3 (platforms/android/: its menus as bottom sheets, its snackbars and
- * dialogs). Nothing here: the web, iOS and the desktop apps draw their own.
+ * dialogs); in the iOS app, UIKit (platforms/ios/native.ts: action sheets, alerts). Nothing here:
+ * the web and the desktop apps draw their own.
  */
 @Injectable({ providedIn: 'root' })
 export class NativeUi {
   /** The native components are there. */
   readonly active: boolean = false;
+  /** The system goes back by itself (Android's back gesture): the page's swipe is not needed. */
+  readonly systemBack: boolean = false;
   /** The drawable of the app for an icon of the page (its classes: « pi pi-users »). */
   icon(classes: string, fallback = 'add'): string {
     void classes;

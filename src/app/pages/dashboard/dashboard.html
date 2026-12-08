@@ -231,7 +231,7 @@
           @for (e of g.floors; track e.key) {
             <div class="tb-floor" [attr.data-flip]="g.key + e.key">
               @if (e.name) {
-                <span class="tb-floor-name">{{ e.name }}</span>
+                <span class="tb-floor-name">{{ e.name }}<ng-container [ngTemplateOutlet]="floorArrows" [ngTemplateOutletContext]="{ g, e }" /></span>
               }
               <div class="tb-cells" [attr.data-vgrid]="g.key + '|' + e.key">
                 @for (b of blocksOf(g.key + '|' + e.key); track b.key) {
@@ -248,17 +248,27 @@
           }
         </div>
       } @else {
-        <div class="tb-room-tiles" [attr.data-vgrid]="g.key">
-          @for (b of blocksOf(g.key); track b.key) {
-            @if (isDrawn(b)) {
-              @for (r of b.rooms; track r.room.id) {
-                <tb-room-card [r]="r" [tbContextMenu]="cardMenu(r)" [fresh]="newCurves()" [attr.data-b]="b.key" (favorite)="toggleFavorite($event)" (overview)="openOverview($event)" />
-              }
-            } @else {
-              <div class="tb-vph" [attr.data-b]="b.key" [style.height.px]="heightOf(b)" aria-hidden="true"></div>
-            }
+        <!-- Maison: the rooms floor by floor, a small title for each (none for a building without floors) -->
+        @for (e of g.floors; track e.key) {
+          @if (e.name) {
+            <h3 class="tb-floor-title" [attr.data-flip]="g.key + 'title' + e.key">
+              {{ e.name }}
+              <span class="tb-section-meta">{{ e.rooms.length }}</span>
+              <ng-container [ngTemplateOutlet]="floorArrows" [ngTemplateOutletContext]="{ g, e }" />
+            </h3>
           }
-        </div>
+          <div class="tb-room-tiles" [attr.data-vgrid]="g.key + '|' + e.key">
+            @for (b of blocksOf(g.key + '|' + e.key); track b.key) {
+              @if (isDrawn(b)) {
+                @for (r of b.rooms; track r.room.id) {
+                  <tb-room-card [r]="r" [tbContextMenu]="cardMenu(r)" [fresh]="newCurves()" [attr.data-b]="b.key" (favorite)="toggleFavorite($event)" (overview)="openOverview($event)" />
+                }
+              } @else {
+                <div class="tb-vph" [attr.data-b]="b.key" [style.height.px]="heightOf(b)" aria-hidden="true"></div>
+              }
+            }
+          </div>
+        }
       }
     </div>
   </section>
@@ -266,3 +276,15 @@
 
 <!-- A card held down: its whole day and its details -->
 <tb-overview-room [r]="overview()" (close)="overviewId.set(null)" (favorite)="toggleFavorite($event)" />
+
+<!-- Up and down: the order of the floors, kept on this device (Préférences) -->
+<ng-template #floorArrows let-g="g" let-e="e">
+  @let keys = floorsOf(g);
+  @if (keys.length > 1) {
+    @let i = keys.indexOf(e.key);
+    <span class="tb-floor-arrows">
+      <button type="button" class="tb-floor-arrow" [disabled]="i === 0" [title]="('Monter ' | tr) + e.name" [attr.aria-label]="('Monter ' | tr) + e.name" (click)="moveFloor(g, e.key, -1, $event)"><i class="pi pi-arrow-up"></i></button>
+      <button type="button" class="tb-floor-arrow" [disabled]="i === keys.length - 1" [title]="('Descendre ' | tr) + e.name" [attr.aria-label]="('Descendre ' | tr) + e.name" (click)="moveFloor(g, e.key, 1, $event)"><i class="pi pi-arrow-down"></i></button>
+    </span>
+  }
+</ng-template>

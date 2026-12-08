@@ -14,6 +14,7 @@ import { ServerFeaturesService } from './services/server-features.service';
 import { TbConfirm, TbToasts } from './ui/hosts';
 import { DesktopService } from './core/desktop';
 import { AppUpdateService } from './core/app-update';
+import { StateColorService } from './core/state-colors';
 import { TbSheet } from './ui/sheet';
 import { NgComponentOutlet } from '@angular/common';
 import { TARGET } from '../platforms/current';
@@ -75,6 +76,8 @@ export class App {
     // « Maison » on a holiday: its colour and what crosses the page
     inject(SeasonService).start();
     inject(AccentService).start();
+    // The colours of the states chosen, or of a colour-blind mode (Préférences)
+    inject(StateColorService).start();
     inject(WindowColorService).start();
     // Desktop app (Tauri): menu bar of macOS, links in the browser (platforms/desktop/)
     inject(DesktopService).start();

@@ -6,22 +6,19 @@ import { firstValueFrom } from 'rxjs';
 import { errorMessage } from '../../core/api.config';
 import { AuthService } from '../../core/auth';
 import { Curve, curve, inTarget, instants, step } from '../../core/curves';
-import { full, clockTime, ddmmHHmm, parseDate, time, toField, toLocal } from '../../core/dates';
+import { full, clockTime, ddmmHHmm, time } from '../../core/dates';
 import { RoomState, stateOf, offSetpoint } from '../../core/state';
 import { downloadFile } from '../../core/file';
-import { ConfirmService, ToastService } from '../../core/messages';
+import { ToastService } from '../../core/messages';
 import { PreferencesService } from '../../core/preferences';
 import { normalize, byName } from '../../core/text';
-import { UnitService, parseNumber } from '../../core/unit';
-import { Node, TemperatureType } from '../../models/models';
+import { UnitService } from '../../core/unit';
+import { Node } from '../../models/models';
 import { TreeStore } from '../../services/tree.store';
 import { CurveCache, freshness } from '../../core/curve-cache';
 import { ClimateService } from '../../services/climate.service';
-import { TemperatureService, TemperatureTyped } from '../../services/temperature.service';
 import { ChartSeries, TbChart } from '../../ui/chart';
-import { TbSheet } from '../../ui/sheet';
 import { ShownCount } from '../../ui/more';
-import { RawFeed } from './raw-feed';
 import { TrPipe } from '../../ui/tr.pipe';
 import { MenuList, TbContextMenu } from '../../core/context-menu';
 
@@ -71,9 +68,6 @@ interface Curves {
   fresh: Set<number>;
 }
 
-/** Lines of a page of the raw history. */
-const RAW_PAGE = 20;
-
 /** Rooms per request of curves, and requests at a time. */
 const BATCH = 6;
 const PARALLEL = 4;
@@ -96,11 +90,11 @@ const NO_BUILDING = -1;
 
 /**
  * Mesures (temperatures.xhtml): every room (or every building) on one chart over 24 h, 7 or 30
- * days, a table that compares them, and the raw history of every measure and setpoint.
+ * days, and a table that compares them.
  */
 @Component({
   selector: 'tb-measurements',
-  imports: [TbContextMenu, TrPipe, RouterLink, DecimalPipe, TbChart, TbSheet],
+  imports: [TbContextMenu, TrPipe, RouterLink, DecimalPipe, TbChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './measurements.html',
 })
@@ -113,10 +107,8 @@ export class MeasurementsPage implements OnInit {
   private readonly prefs = inject(PreferencesService);
   private readonly store = inject(TreeStore);
   private readonly climate = inject(ClimateService);
-  private readonly temperatures = inject(TemperatureService);
   private readonly toasts = inject(ToastService);
   private readonly host = inject(ElementRef).nativeElement as HTMLElement;
-  private readonly confirm = inject(ConfirmService);
 
   protected readonly periodHours = signal(24);
   protected readonly byBuilding = signal(false);
@@ -429,126 +421,5 @@ export class MeasurementsPage implements OnInit {
       );
     });
     await downloadFile('thermobox-temperatures.csv', '﻿' + rows.join('\r\n'), 'text/csv;charset=utf-8');
-  }
-
-  // ============================================================== raw history
-
-  protected readonly rawOpen = signal(false);
-  protected readonly rawLoaded = signal(false);
-  protected readonly typeFilter = signal<TemperatureType | 'all'>('all');
-  /** The lines of the page shown. */
-  protected readonly rawPage = signal<TemperatureTyped[]>([]);
-  protected readonly rawPageIndex = signal(0);
-  /** Pages in all, when the server tells how many lines there are (null: unknown). */
-  protected readonly rawPages = signal<number | null>(null);
-  protected readonly rawHasNext = signal(false);
-  private feed?: RawFeed;
-
-  /** Read only once its section is opened, a page at a time (there can be millions). */
-  protected onRaw(e: Event): void {
-    const open = (e.target as HTMLDetailsElement).open;
-    this.rawOpen.set(open);
-    if (open && !this.rawLoaded()) void this.loadRaw();
-  }
-
-  protected filter(f: TemperatureType | 'all'): void {
-    this.typeFilter.set(f);
-    void this.loadRaw();
-  }
-
-  /** From the first page again (another type, a line added, changed or deleted). */
-  private async loadRaw(): Promise<void> {
-    const f = this.typeFilter();
-    this.feed = new RawFeed(this.temperatures, f === 'all' ? ['measurement', 'setpoint'] : [f]);
-    await this.showRawPage(0);
-    this.rawLoaded.set(true);
-  }
-
-  protected async showRawPage(i: number): Promise<void> {
-    const feed = this.feed;
-    if (!feed) return;
-    try {
-      const r = await feed.slice(i * RAW_PAGE, RAW_PAGE);
-      if (feed !== this.feed) return;
-      this.rawPage.set(r.items);
-      this.rawPageIndex.set(i);
-      this.rawHasNext.set(r.more);
-      const total = feed.total;
-      this.rawPages.set(total != null ? Math.max(1, Math.ceil(total / RAW_PAGE)) : null);
-    } catch (e) {
-      this.toasts.error("Impossible de charger l'historique", errorMessage(e));
-    }
-  }
-
-  protected full = full;
-
-  // Dialog (ADMIN)
-  protected readonly editing = signal<TemperatureTyped | null>(null);
-  protected readonly dialog = signal(false);
-  protected readonly formType = signal<TemperatureType>('measurement');
-  protected readonly formValue = signal('');
-  protected readonly formDate = signal('');
-  protected readonly formSubmitted = signal(false);
-
-  protected create(): void {
-    this.editing.set(null);
-    this.formType.set('measurement');
-    this.formValue.set('');
-    this.formDate.set(toField(new Date()));
-    this.formSubmitted.set(false);
-    this.dialog.set(true);
-  }
-
-  protected edit(t: TemperatureTyped): void {
-    this.editing.set(t);
-    this.formType.set(t.type);
-    this.formValue.set(t.value != null ? String(Math.round(this.unit.fromCelsius(t.value) * 10) / 10).replace('.', ',') : '');
-    const d = parseDate(t.date);
-    this.formDate.set(d ? toField(d) : '');
-    this.formSubmitted.set(false);
-    this.dialog.set(true);
-  }
-
-  protected readonly formError = computed(() => {
-    const v = parseNumber(this.formValue());
-    if (v == null) return $localize`Valeur obligatoire`;
-    if (v < this.unit.minValue() || v > this.unit.maxValue()) return $localize`Entre ${this.unit.minValue()} et ${this.unit.maxValue()} ${this.unit.symbol()}`;
-    if (!this.formDate()) return $localize`Date obligatoire`;
-    return null;
-  });
-
-  protected async save(e: Event): Promise<void> {
-    e.preventDefault();
-    this.formSubmitted.set(true);
-    if (this.formError()) return;
-    // Entered in the unit of the Preferences page, stored in Celsius
-    const value = this.unit.inputToCelsius(parseNumber(this.formValue())!);
-    const date = toLocal(new Date(this.formDate()));
-    const t = this.editing();
-    try {
-      if (t?.id != null) {
-        await firstValueFrom(this.temperatures.update(t.id, { value, date }));
-        this.toasts.info('Température modifiée');
-      } else {
-        await firstValueFrom(this.temperatures.addTyped(this.formType(), value, date));
-        this.toasts.info('Température ajoutée');
-      }
-      this.dialog.set(false);
-      await this.loadRaw();
-    } catch (err) {
-      this.toasts.error('Enregistrement impossible', errorMessage(err));
-    }
-  }
-
-  protected async remove(t: TemperatureTyped): Promise<void> {
-    if (t.id == null) return;
-    if (!(await this.confirm.ask($localize`Supprimer`, $localize`Supprimer cette température ?`, { confirm: $localize`Supprimer` }))) return;
-    try {
-      await firstValueFrom(this.temperatures.remove(t.id));
-      this.toasts.info('Température supprimée');
-    } catch (e) {
-      this.toasts.error('Suppression impossible', errorMessage(e));
-    }
-    await this.loadRaw();
   }
 }

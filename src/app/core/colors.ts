@@ -1,3 +1,5 @@
+import { signal } from '@angular/core';
+
 /**
  * Colours that follow the temperatures, for the two looks (tokens.css):
  *
@@ -62,7 +64,8 @@ export interface CellColor {
 
 /** Colour of a room for its gap to the setpoint (Celsius); null: not known. */
 export function deltaColor(rawDelta: number | null, dark: boolean, tolerance = 1): CellColor {
-  const scale = dark ? DELTA_DARK : DELTA_LIGHT;
+  const own = stateScale();
+  const scale = own ? (dark ? own.dark : own.light) : dark ? DELTA_DARK : DELTA_LIGHT;
   const delta = rawDelta == null ? null : rawDelta / tolerance;
   if (delta == null || isNaN(delta)) {
     return dark
@@ -101,7 +104,7 @@ const TEMPERATURE: Stops = [
 /** Colour of a temperature itself (Celsius), mixed in OKLCH between its stops; null: grey. */
 export function temperatureColor(t: number | null): string {
   if (t == null || isNaN(t)) return palette.unknown;
-  return mix(palette.temperature, t);
+  return mix(stateScale()?.temperature ?? palette.temperature, t);
 }
 
 const DELTA_HOME: Stops = [
@@ -116,7 +119,7 @@ const DELTA_HOME: Stops = [
 
 /** Home: colour of a gap to the setpoint (Celsius, stretched by the tolerance). */
 export function homeDeltaColor(delta: number, tolerance = 1): string {
-  return mix(palette.deltaHome, delta / tolerance);
+  return mix(stateScale()?.deltaHome ?? palette.deltaHome, delta / tolerance);
 }
 
 export type HomeColors = 'delta' | 'temperature';
@@ -182,4 +185,81 @@ let palette: RoomPalette = THERMOBOX;
 /** The colours of a platform, in the place of ThermoBox's (before Angular starts). */
 export function usePalette(p: RoomPalette): void {
   palette = p;
+}
+
+// ============================================================== the colours of the states, chosen
+
+/**
+ * The three colours of the states chosen in Préférences (or those of a colour-blind mode): below
+ * the setpoint (en chauffe), at it (stable), above it (trop chaud). Every scale of the rooms is
+ * then made of them: the cards of « Maison », the squares of the panel, the colours by
+ * temperature. null: the colours of ThermoBox (or of the platform).
+ */
+export interface StateColors {
+  below: string;
+  stable: string;
+  above: string;
+}
+
+interface StateScale {
+  light: [number, Rgb][];
+  dark: [number, Rgb][];
+  deltaHome: Stops;
+  temperature: Stops;
+}
+
+/** A signal: what is coloured by the scales follows a change at once. */
+const stateScale = signal<StateScale | null>(null);
+
+function rgbOf(hex: string): Rgb {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? [...h].map((c) => c + c).join('') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** [a] into [b], [t] of [a] (0 to 1). */
+function blend(a: Rgb, b: Rgb, t: number): Rgb {
+  return a.map((v, i) => Math.round(v * t + b[i] * (1 - t))) as Rgb;
+}
+
+const PAGE_LIGHT: Rgb = [236, 238, 233];
+const PAGE_DARK: Rgb = [33, 39, 36];
+
+/** Uses [c] for every scale of the rooms; null: back to the colours of ThermoBox. */
+export function useStateColors(c: StateColors | null): void {
+  if (!c) {
+    stateScale.set(null);
+    return;
+  }
+  const [below, stable, above] = [rgbOf(c.below), rgbOf(c.stable), rgbOf(c.above)];
+  const panel = (page: Rgb, soft: number): [number, Rgb][] => [
+    [-2.5, below],
+    [-1.2, blend(below, page, 0.5)],
+    [-0.5, blend(stable, page, soft)],
+    [0, blend(stable, page, soft + 0.06)],
+    [0.5, blend(stable, page, soft)],
+    [1.2, blend(above, page, 0.5)],
+    [2.5, above],
+  ];
+  const mid = (a: string, b: string) => `color-mix(in oklch, ${a} 50%, ${b})`;
+  stateScale.set({
+    light: panel(PAGE_LIGHT, 0.3),
+    dark: panel(PAGE_DARK, 0.35),
+    deltaHome: [
+      [-2.5, c.below],
+      [-1.2, mid(c.below, c.stable)],
+      [-0.5, c.stable],
+      [0.5, c.stable],
+      [0.95, mid(c.stable, c.above)],
+      [2.5, c.above],
+    ],
+    temperature: [
+      [16, c.below],
+      [18.5, mid(c.below, c.stable)],
+      [20.5, c.stable],
+      [22, c.stable],
+      [24, mid(c.stable, c.above)],
+      [26, c.above],
+    ],
+  });
 }

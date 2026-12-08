@@ -105,6 +105,13 @@
 </main>
 
 
+<!-- A new server: the assistant of its first ADMIN (setup.ts), before the guide -->
+@if (setup.open()) {
+  @defer (on immediate) {
+    <tb-setup-assistant />
+  }
+}
+
 <!-- First visit of an account: the guide of its role (skippable, replayed from Préférences) -->
 <tb-onboarding-guide />
 

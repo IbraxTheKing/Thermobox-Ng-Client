@@ -604,6 +604,7 @@ html.tb-pull-page { overscroll-behavior-y: auto; }
 
 :root[data-desktop="linux"] .tb-adw-dialog {
     --adw-row: var(--lx-card);
+    position: relative;
     display: flex;
     flex-direction: column;
     width: min(640px, 100%);
@@ -845,3 +846,101 @@ html.tb-pull-page { overscroll-behavior-y: auto; }
 
 /* Préférences › Fenêtre: the app starts again for the choice to apply */
 :root[data-desktop="linux"] .tb-pref-restart .tb-btn { flex: none; }
+
+/* Préférences in pages (AdwPreferencesDialog): their switcher in the middle of the header bar
+   (AdwViewSwitcher, wide: an icon beside each name), the page's own row of sections hidden */
+:root[data-desktop="linux"] .tb-adw-switcher { justify-self: center; display: flex; gap: 3px; min-width: 0; }
+:root[data-desktop="linux"] .tb-adw-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--lx-fg);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: default;
+}
+:root[data-desktop="linux"] .tb-adw-switcher-btn .pi { font-size: 15px; }
+:root[data-desktop="linux"] .tb-adw-switcher-btn:hover { background: var(--lx-flat-hover); }
+:root[data-desktop="linux"] .tb-adw-switcher-btn.tb-adw-on { background: var(--lx-flat-active); }
+:root[data-desktop="linux"] .tb-adw-switcher-btn:focus-visible { outline: 2px solid var(--lx-focus); outline-offset: -2px; }
+:root[data-desktop="linux"][data-buttons="start"] .tb-adw-head > .tb-adw-switcher { grid-column: 2; grid-row: 1; }
+@media (max-width: 560px) {
+    :root[data-desktop="linux"] .tb-adw-switcher-btn { flex-direction: column; gap: 1px; height: 42px; padding: 0 8px; font-size: 11px; }
+}
+
+/* A choice of three or more: AdwComboRow (adw-combo.ts), the value at the end with its arrow */
+:root[data-desktop="linux"] .tb-adw-combo-source { display: none !important; }
+:root[data-desktop="linux"] .tb-adw-combo-row { cursor: default; }
+:root[data-desktop="linux"] .tb-adw-combo-row:hover { background: var(--lx-flat-hover); }
+:root[data-desktop="linux"] .tb-adw-combo {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 50%;
+    min-height: 34px;
+    padding: 0 4px 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--lx-fg);
+    font: inherit;
+    font-size: 15px;
+    cursor: default;
+}
+:root[data-desktop="linux"] .tb-adw-combo:disabled { opacity: .5; }
+:root[data-desktop="linux"] .tb-adw-combo:focus-visible { outline: 2px solid var(--lx-focus); outline-offset: -2px; }
+:root[data-desktop="linux"] .tb-adw-combo-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-desktop="linux"] .tb-adw-combo svg { flex: none; width: 16px; height: 16px; }
+/* Its popover (GtkPopover of an AdwComboRow): the choices, a check on the one in use */
+:root[data-desktop="linux"] .tb-adw-popover {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    min-width: 180px;
+    max-width: 320px;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--lx-popover);
+    box-shadow: 0 0 0 1px rgb(0 0 6 / .1), 0 2px 8px 2px rgb(0 0 6 / .12);
+}
+:root[data-desktop="linux"] .tb-adw-popover-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--lx-fg);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: default;
+}
+:root[data-desktop="linux"] .tb-adw-popover-item:hover, :root[data-desktop="linux"] .tb-adw-popover-item:focus-visible { background: var(--lx-flat-hover); outline: none; }
+:root[data-desktop="linux"] .tb-adw-popover-item:disabled { opacity: .5; }
+:root[data-desktop="linux"] .tb-adw-popover-item svg { flex: none; width: 16px; height: 16px; }
+/*
+ * What WebKitGTK paints again at every frame of an animation (measured in the app: twice as many
+ * frames when a card moves, a page slides, or the snow falls, drawing with the processor):
+ * - no blur behind surfaces anywhere: libadwaita has none, and each frame recomputed it;
+ * - the decorations of the holidays: fewer, falling straight (no sway, no outline), as they
+ *   cross everything behind the cards;
+ * - the page of login: its background no longer drifts (the whole window painted again).
+ */
+:root[data-desktop="linux"] *,
+:root[data-desktop="linux"] *::before,
+:root[data-desktop="linux"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-desktop="linux"] .tb-season-p:nth-child(n + 9) { display: none; }
+:root[data-desktop="linux"] .tb-season-p > svg { animation: none !important; filter: none !important; }
+:root[data-desktop="linux"] .tb-public { animation: none; }

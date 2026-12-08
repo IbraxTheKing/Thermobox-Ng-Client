@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, OnDestroy, OnInit, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -75,7 +76,7 @@ interface Block {
  */
 @Component({
   selector: 'tb-dashboard',
-  imports: [TbContextMenu, TrPipe, RouterLink, TbRoomCard, TbRoomOverview, TbAppUpdateBanner],
+  imports: [TbContextMenu, TrPipe, RouterLink, NgTemplateOutlet, TbRoomCard, TbRoomOverview, TbAppUpdateBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.html',
   // Computers: the size of the cards (the slider of the header)
@@ -679,7 +680,33 @@ export class DashboardPage implements OnInit, OnDestroy {
       g.rooms.push(r);
       m.set(k, g);
     }
-    return [...m.values()].sort((a, b) => Number(a.name != null) - Number(b.name != null) || normalize(a.name ?? '').localeCompare(normalize(b.name ?? ''), 'fr', { numeric: true }));
+    // The order arranged by hand (the arrows of the floor titles), then the rooms without floor
+    // first and the floors by name
+    const order = this.prefs.floorOrder();
+    return [...m.values()].sort((a, b) => {
+      const ia = order.indexOf(a.key);
+      const ib = order.indexOf(b.key);
+      if (a.name != null && b.name != null && (ia >= 0 || ib >= 0)) return (ia < 0 ? Infinity : ia) - (ib < 0 ? Infinity : ib);
+      return Number(a.name != null) - Number(b.name != null) || normalize(a.name ?? '').localeCompare(normalize(b.name ?? ''), 'fr', { numeric: true });
+    });
+  }
+
+  /** A floor of [g] one place up or down (its arrows): the order of this device. */
+  protected moveFloor(g: BuildingGroup, key: string, direction: -1 | 1, e: Event): void {
+    e.preventDefault();
+    const keys = g.floors.filter((f) => f.name != null).map((f) => f.key);
+    const i = keys.indexOf(key);
+    const j = i + direction;
+    if (i < 0 || j < 0 || j >= keys.length) return;
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+    const others = this.prefs.floorOrder().filter((k) => !keys.includes(k));
+    this.flip.animate(() => this.prefs.floorOrder.set([...keys, ...others]));
+    this.platform.vibrate();
+  }
+
+  /** The floors of [g] that can be arranged (named), at least two. */
+  protected floorsOf(g: BuildingGroup): string[] {
+    return g.floors.filter((f) => f.name != null).map((f) => f.key);
   }
 
   /** Panel: the state counters at the top, every state even at zero (a desk shows its lamps). */

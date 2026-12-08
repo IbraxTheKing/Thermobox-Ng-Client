@@ -21,13 +21,13 @@ import { TbSwitch } from '../../ui/controls';
         <div class="tb-pref">
           <span class="tb-section-icon"><i class="pi pi-th-large"></i></span>
           <div class="tb-pref-text">
-            <strong i18n>Style panneau de configuration</strong>
+            <strong i18n>Mode Pro</strong>
             <span i18n class="tb-muted">
-              Pour tous les utilisateurs : surfaces unies, sans effet de verre, de flou ni de fond coloré, coins plus droits. Le thème clair
-              ou sombre et l'accent de couleur de chacun sont conservés.
+              Pour les sites de nombreuses salles : l'aperçu en tableau de bord dense (cases de couleur, filtre par écart), surfaces
+              unies sans verre ni fond coloré. S'applique à tous les utilisateurs ; leur thème, accent et couleurs des états sont conservés.
             </span>
           </div>
-          <tb-switch [checked]="panel()" [disabled]="saving()" (checkedChange)="change($event)" i18n-label label="Style panneau de configuration" />
+          <tb-switch [checked]="panel()" [disabled]="saving()" (checkedChange)="change($event)" i18n-label label="Mode Pro" />
         </div>
       </div>
       <p i18n class="tb-muted tb-pref-scope"><i class="pi pi-shield"></i> Réglage administrateur : s'applique à tout le monde, sur tous les appareils.</p>
@@ -47,7 +47,7 @@ export class TbStyleSetting {
     this.saving.set(true);
     try {
       await firstValueFrom(this.settings.changeStyle(panel ? 'panel' : 'glass'));
-      this.toasts.info(panel ? $localize`Style panneau de configuration pour tout le monde` : $localize`Style d'origine pour tout le monde`);
+      this.toasts.info(panel ? $localize`Mode Pro pour tout le monde` : $localize`Mode Pro désactivé pour tout le monde`);
     } catch (e) {
       this.toasts.error('Réglage non enregistré', errorMessage(e));
     } finally {

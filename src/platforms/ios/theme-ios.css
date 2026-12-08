@@ -162,3 +162,17 @@
 
 /* Without « Couleurs selon l'état », the page keeps its own colour: so does the glass */
 :root:is([data-platform="ios"], [data-look="ios"])[data-tint="off"] { --tb-ios-page: var(--tb-background); }
+
+/* ============================== As an iOS app ==============================
+   The type of the system (SF Pro, its rounded cut for the temperatures), no callout menu or
+   selection on a long press of a card, a button or a link (as in native apps: the text of the
+   fields and of the pages stays selectable). */
+:root[data-platform="ios"] {
+    --tb-font: -apple-system, system-ui, "SF Pro Text", sans-serif;
+    --tb-font-figures: ui-rounded, -apple-system, system-ui, sans-serif;
+}
+:root[data-platform="ios"] :is(a, button, .tb-btn, .tb-box, .tb-card, tb-room-card, .tb-dest, .tb-tab, .tb-segmented, .tb-list-row, img) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
