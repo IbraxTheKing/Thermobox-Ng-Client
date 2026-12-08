@@ -265,23 +265,12 @@
       }
       @for (f of roomFloors(); track f.key) {
       @if (f.name) {
-        <h3 class="tb-floor-title"><i class="pi pi-bars" aria-hidden="true"></i>{{ f.name }}<span class="tb-section-meta">{{ f.total }}</span></h3>
+        <h3 class="tb-floor-title">{{ f.name }}<span class="tb-section-meta">{{ f.total }}</span></h3>
       }
-      <div class="tb-boxes">
-        @for (s of f.rooms; track s.id) {
-          <a [routerLink]="['/app/room', s.id]" class="tb-box tb-room-mini tb-tone-{{ toneOf(s) }}">
-            <span class="tb-box-name"><i class="pi pi-home"></i>{{ s.name }}</span>
-            <span class="tb-temp-l" [tbWatch]="s.temperature">{{ unit.t(s.temperature) }}<span class="tb-deg">°</span></span>
-            <span class="tb-box-meta">
-              <span class="tb-state">{{ stateLabel(s) }}</span>
-              <span [title]="s.setpoint?.inherited ? ('Consigne héritée de « {name} »' | tr: { name: s.setpoint?.sourceName }) : ('Consigne de la salle' | tr)">
-                <i class="pi" [class.pi-sitemap]="s.setpoint?.inherited" [class.pi-sliders-h]="!s.setpoint?.inherited"></i>
-                {{ unit.t(s.setpoint?.value) }} {{ unit.symbol() }}
-              </span>
-            </span>
-            <!-- Its last 24 h -->
-            <tb-spark [data]="roomTrends().get(s.id) ?? null" [pending]="!roomTrends().has(s.id)" />
-          </a>
+      <!-- The cards of the overview (Maison tiles, Pro squares), their last 24 h -->
+      <div [class]="panel() ? 'tb-cells' : 'tb-room-tiles'" class="tb-room-cards">
+        @for (c of f.cards; track c.room.id) {
+          <tb-room-card [r]="c" (favorite)="toggleRoomFavorite($event)" />
         }
       </div>
       }

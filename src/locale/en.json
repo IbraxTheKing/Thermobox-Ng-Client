@@ -1903,6 +1903,14 @@
     "fr": "Mon expérience",
     "en": "My experience"
   },
+  "5548709065918599010": {
+    "fr": "Sections des préférences",
+    "en": "Preference sections"
+  },
+  "7995613001278383127": {
+    "fr": "Tout",
+    "en": "All"
+  },
   "5552180613117457843": {
     "fr": "Apparence",
     "en": "Appearance"
@@ -1947,9 +1955,9 @@
     "fr": "Selon l'état : verte pour une salle stable, orange en chauffe, rouge trop chaude. Neutre : la même partout. Accent : une teinte légère de l'accent de couleur.",
     "en": "By state: green for a stable room, orange while heating, red when too hot. Neutral: the same everywhere. Accent: a light tint of the accent colour."
   },
-  "826698338795263308": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet avec le style panneau de configuration choisi par l'administrateur.",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect with the control panel style chosen by the administrator."
+  "6192690159290894727": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sans effet en mode Pro, choisi par l'administrateur.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} No effect in Pro mode, chosen by the administrator."
   },
   "888840722819083390": {
     "fr": "Couleurs des états",
@@ -2239,13 +2247,9 @@
     "fr": "Supprimer le boîtier",
     "en": "Delete the box"
   },
-  "4042881005456276773": {
-    "fr": "Aucune mesure reçue",
-    "en": "No measurement received"
-  },
-  "7686066432652036052": {
-    "fr": "En ligne",
-    "en": "Online"
+  "5673069880019155663": {
+    "fr": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}Aucune mesure reçue",
+    "en": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}No measurement received"
   },
   "2352444693679294353": {
     "fr": "Dernière mesure",
@@ -3695,13 +3699,13 @@
     "fr": "a renommé le serveur « {$name} »",
     "en": "renamed the server “{$name}”"
   },
-  "9165038815754036422": {
-    "fr": "a choisi le style « Panneau de configuration »",
-    "en": "chose the “Control panel” style"
+  "2716550514417130314": {
+    "fr": "a activé le mode Pro",
+    "en": "turned Pro mode on"
   },
-  "3666425784718811606": {
-    "fr": "a choisi le style « Maison »",
-    "en": "chose the “Home” style"
+  "2321741960277447697": {
+    "fr": "a désactivé le mode Pro",
+    "en": "turned Pro mode off"
   },
   "3645546083386210366": {
     "fr": "a installé la version",
@@ -3943,25 +3947,25 @@
     "fr": "Pauses",
     "en": "Pauses"
   },
-  "8736004799623884837": {
-    "fr": "Style panneau de configuration",
-    "en": "Control panel style"
+  "4894249235741255844": {
+    "fr": "Mode Pro",
+    "en": "Pro mode"
   },
-  "7533279381360755804": {
-    "fr": " Pour tous les utilisateurs : surfaces unies, sans effet de verre, de flou ni de fond coloré, coins plus droits. Le thème clair ou sombre et l'accent de couleur de chacun sont conservés. ",
-    "en": " For every user: plain surfaces, without glass, blur or coloured background, squarer corners. Everyone keeps their light or dark theme and their accent colour. "
+  "1638514235527259696": {
+    "fr": " Pour les sites de nombreuses salles : l'aperçu en tableau de bord dense (cases de couleur, filtre par écart), surfaces unies sans verre ni fond coloré. S'applique à tous les utilisateurs ; leur thème, accent et couleurs des états sont conservés. ",
+    "en": " For sites with many rooms: the overview as a dense dashboard (coloured squares, filter by gap), solid surfaces without glass or coloured background. Applies to every user; their theme, accent and state colours are kept. "
   },
   "773964757732366213": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Réglage administrateur : s'applique à tout le monde, sur tous les appareils.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Administrator setting: applies to everyone, on every device."
   },
-  "5903245906810632704": {
-    "fr": "Style panneau de configuration pour tout le monde",
-    "en": "Control panel style for everyone"
+  "6681071219427726962": {
+    "fr": "Mode Pro pour tout le monde",
+    "en": "Pro mode for everyone"
   },
-  "4713705096146238204": {
-    "fr": "Style d'origine pour tout le monde",
-    "en": "Original style for everyone"
+  "1866958692908905887": {
+    "fr": "Mode Pro désactivé pour tout le monde",
+    "en": "Pro mode off for everyone"
   },
   "570045909749318667": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Rechercher maintenant ",
@@ -4527,14 +4531,6 @@
     "fr": "À ta première connexion, ThermoBox te demandera de choisir ton propre mot de passe.",
     "en": "At your first login, ThermoBox will ask you to choose your own password."
   },
-  "8098967882530337118": {
-    "fr": "Courbe des dernières 24 h en cours de chargement",
-    "en": "Curve of the last 24 h loading"
-  },
-  "97706483327735558": {
-    "fr": "Pas encore assez de mesures pour une courbe",
-    "en": "Not enough measurements for a curve yet"
-  },
   "345382201476557852": {
     "fr": " Ce que {$START_TAG_STRONG}{$INTERPOLATION}{$CLOSE_TAG_STRONG} ({$INTERPOLATION_1}) peut consulter{$INTERPOLATION_2}. ",
     "en": " What {$START_TAG_STRONG}{$INTERPOLATION}{$CLOSE_TAG_STRONG} ({$INTERPOLATION_1}) can see{$INTERPOLATION_2}. "
@@ -5091,6 +5087,14 @@
     "fr": " (flèches haut et bas)",
     "en": " (up and down arrows)"
   },
+  "7268078310093528641": {
+    "fr": "Monter ",
+    "en": "Move up "
+  },
+  "2982119953112328050": {
+    "fr": "Descendre ",
+    "en": "Move down "
+  },
   "1105180399584593747": {
     "fr": "Ouvrir ",
     "en": "Open "
@@ -5186,10 +5190,6 @@
   "5864667518208243228": {
     "fr": "Touche les éléments",
     "en": "Touch the items"
-  },
-  "7995613001278383127": {
-    "fr": "Tout",
-    "en": "All"
   },
   "7595911884418843153": {
     "fr": "Sélectionner",
@@ -5374,10 +5374,6 @@
   "7641599530594591506": {
     "fr": "Pas encore de mesure",
     "en": "No measurement yet"
-  },
-  "2034198357242213770": {
-    "fr": "Consigne héritée de « {name} »",
-    "en": "Setpoint inherited from “{name}”"
   },
   "5583621315025727357": {
     "fr": "Historique de ",
