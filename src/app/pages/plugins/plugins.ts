@@ -5,12 +5,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { errorMessage } from '../../core/api.config';
 import { ToastService } from '../../core/messages';
 import {
-  CATEGORIES, InstalledPlugin, PluginCategory, PluginManifest, PluginPermission, RepositoryPlugin, categoriesOf, categoryLabel, compareSemver, permissionLabel,
+  CATEGORIES, InstalledPlugin, OFFICIAL_AUTHOR, PluginCategory, PluginManifest, PluginPermission, RepositoryPlugin, categoriesOf, categoryLabel, compareSemver, permissionLabel,
   platformsText,
 } from '../../plugins/plugin-model';
 import { PluginPackage, dataUrl } from '../../plugins/plugin-package';
 import { PluginHostService } from '../../plugins/plugin-host';
-import { PluginRepositoriesService } from '../../plugins/plugin-repos';
+import { OFFICIAL_REPOSITORY, PluginRepositoriesService } from '../../plugins/plugin-repos';
 import { TbPluginView } from '../../plugins/plugin-view';
 import { TbSwitch } from '../../ui/controls';
 import { TbSheet } from '../../ui/sheet';
@@ -134,8 +134,37 @@ export class PluginsPage implements OnInit {
     void this.router.navigate([], { relativeTo: this.route, queryParams: { tab: t === 'installed' ? null : t }, replaceUrl: true });
   }
 
+  /** Pictures of the archives, read once per plugin installed (not at every redraw). */
+  private readonly pictures = new WeakMap<InstalledPlugin, { icon: string | null; banner: string | null }>();
+
+  private picturesOf(p: InstalledPlugin): { icon: string | null; banner: string | null } {
+    let x = this.pictures.get(p);
+    if (!x) {
+      x = { icon: dataUrl(p, p.manifest.icon), banner: dataUrl(p, p.manifest.banner) };
+      this.pictures.set(p, x);
+    }
+    return x;
+  }
+
   protected iconOf(p: InstalledPlugin): string | null {
-    return dataUrl(p, p.manifest.icon);
+    return this.picturesOf(p).icon;
+  }
+
+  protected bannerOf(p: InstalledPlugin): string | null {
+    return this.picturesOf(p).banner;
+  }
+
+  protected readonly officialAuthor = OFFICIAL_AUTHOR;
+  protected readonly officialRepository = OFFICIAL_REPOSITORY;
+  /** The banner of the plugin about to be installed. */
+  protected readonly pendingBanner = computed(() => {
+    const p = this.pending();
+    return p ? dataUrl(p.pkg, p.pkg.manifest.banner) : null;
+  });
+
+  /** Made by ThermoBox and installed from the official repository. */
+  protected verifiedInstalled(p: InstalledPlugin): boolean {
+    return p.source === OFFICIAL_REPOSITORY && p.manifest.author === OFFICIAL_AUTHOR;
   }
 
   protected installedVersion(id: string): string | null {

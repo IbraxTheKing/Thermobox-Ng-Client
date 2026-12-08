@@ -114,6 +114,8 @@ export interface PluginManifest {
   theme?: string;
   /** Its icon, a PNG or SVG of the archive. */
   icon?: string;
+  /** What it looks like: a picture of the archive (PNG, JPEG, WebP; 3:1, 960 × 320), above its card. */
+  banner?: string;
   permissions?: PluginPermission[];
   /** The systems it runs on (its look made for one of them…); absent: Windows, macOS and Linux. */
   platforms?: PluginPlatform[];
@@ -144,6 +146,8 @@ export interface RepositoryPlugin {
   homepage?: string;
   /** URL of its icon (shown by the app, not by the plugin). */
   icon?: string;
+  /** URL of its banner: what it looks like, above its card. */
+  banner?: string;
   /** URL of its .tbplugin archive. */
   download: string;
   /** SHA-256 of the archive (hex): checked after the download. */
@@ -198,7 +202,7 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(categories) || categories.some((c) => !CATEGORIES.includes(c))) {
     throw new Error($localize`Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)`);
   }
-  for (const f of [m.main, m.theme, m.icon]) {
+  for (const f of [m.main, m.theme, m.icon, m.banner]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
   return {
@@ -212,11 +216,15 @@ export function checkManifest(raw: unknown): PluginManifest {
     main: m.main ?? 'main.js',
     theme: m.theme,
     icon: m.icon,
+    banner: m.banner,
     permissions: [...new Set(permissions)],
     platforms: platforms.length ? [...new Set(platforms)] : undefined,
     categories: categories.length ? [...new Set(categories)] : undefined,
   };
 }
+
+/** The author whose plugins are verified when they come from the official repository. */
+export const OFFICIAL_AUTHOR = 'ThermoBox';
 
 /** A path inside an archive: no way out of it. */
 export function safePath(p: string): boolean {
