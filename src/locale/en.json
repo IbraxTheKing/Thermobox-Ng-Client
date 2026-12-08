@@ -1971,6 +1971,10 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installé",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installed"
   },
+  "3719652928283421279": {
+    "fr": "Pas pour ce système",
+    "en": "Not for this system"
+  },
   "3942269186674557801": {
     "fr": "Ajouter un dépôt",
     "en": "Add a repository"
@@ -2014,6 +2018,10 @@
   "1954593904018740152": {
     "fr": "Archive refusée",
     "en": "Archive refused"
+  },
+  "7913218148691574631": {
+    "fr": "{$PH} n'est pas fait pour ce système ({$PH_1})",
+    "en": "{$PH} is not made for this system ({$PH_1})"
   },
   "3665708014954608098": {
     "fr": "{$PH} demande le client {$PH_1} ou plus récent",
@@ -4527,6 +4535,14 @@
     "fr": "Afficher des notifications",
     "en": "Show notifications"
   },
+  "6336302696682944088": {
+    "fr": "{$PH} uniquement",
+    "en": "{$PH} only"
+  },
+  "7289490530923438616": {
+    "fr": "{$PH} et {$PH_1}",
+    "en": "{$PH} and {$PH_1}"
+  },
   "3755881607230547096": {
     "fr": "plugin.json illisible",
     "en": "plugin.json unreadable"
@@ -4546,6 +4562,10 @@
   "1750244972998886378": {
     "fr": "Permission inconnue dans plugin.json",
     "en": "Unknown permission in plugin.json"
+  },
+  "6475130733347138080": {
+    "fr": "Système inconnu dans plugin.json (windows, macos, linux)",
+    "en": "Unknown system in plugin.json (windows, macos, linux)"
   },
   "8497608436101263264": {
     "fr": "Chemin de fichier invalide dans plugin.json",
@@ -5774,6 +5794,10 @@
   "3980097344069143041": {
     "fr": "Ajouter un compte, sur ce serveur ou un autre",
     "en": "Add an account, on this server or another one"
+  },
+  "6787869322154147650": {
+    "fr": "pas sur ce système",
+    "en": "not on this system"
   },
   "7405880855511163400": {
     "fr": "Désactiver",

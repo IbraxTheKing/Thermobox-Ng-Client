@@ -64,6 +64,11 @@
                 <span class="tb-muted">
                   @if (p.manifest.author) { {{ p.manifest.author }} · }{{ sourceLabel(p.source) }}
                 </span>
+                @if (platforms(p.manifest.platforms); as only) {
+                  <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(p.manifest)"><i class="pi pi-desktop"></i>{{ only }}
+                    @if (!host.runsHere(p.manifest)) { · {{ 'pas sur ce système' | tr }} }
+                  </span>
+                }
               </div>
               <tb-switch [checked]="p.enabled" (checkedChange)="toggle(p, $event)" [label]="p.enabled ? ('Désactiver' | tr) : ('Activer' | tr)" />
             </div>
@@ -132,6 +137,9 @@
                   <div class="tb-plugin-card-text">
                     <strong>{{ e.name }} <span class="tb-muted">{{ e.version }}</span></strong>
                     @if (e.author) { <span class="tb-muted">{{ e.author }}</span> }
+                    @if (platforms(e.platforms); as only) {
+                      <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(e)"><i class="pi pi-desktop"></i>{{ only }}</span>
+                    }
                   </div>
                   @if (installedVersion(e.id); as v) {
                     @if (newer(e)) {
@@ -139,8 +147,10 @@
                     } @else {
                       <span i18n class="tb-tag tb-tag-success"><i class="pi pi-check"></i>Installé</span>
                     }
-                  } @else {
+                  } @else if (host.runsHere(e)) {
                     <button type="button" class="tb-btn" [disabled]="busy() === e.id" (click)="fromRepository(e, r.url)"><i class="pi pi-download"></i>{{ 'Installer…' | tr }}</button>
+                  } @else {
+                    <span i18n class="tb-tag">Pas pour ce système</span>
                   }
                 </div>
                 @if (e.description) { <p class="tb-plugin-desc">{{ e.description }}</p> }
@@ -190,6 +200,7 @@
     <div class="tb-plugin-confirm">
       <strong class="tb-plugin-confirm-name">{{ p.pkg.manifest.name }} <span class="tb-muted">{{ p.before ? p.before.version + ' → ' : '' }}{{ p.pkg.manifest.version }}</span></strong>
       @if (p.pkg.manifest.author) { <span class="tb-muted">{{ p.pkg.manifest.author }}</span> }
+      @if (platforms(p.pkg.manifest.platforms); as only) { <span class="tb-plugin-platform"><i class="pi pi-desktop"></i>{{ only }}</span> }
       @if (p.pkg.manifest.description) { <p>{{ p.pkg.manifest.description }}</p> }
       <p class="tb-muted">{{ 'Provenance' | tr }} : {{ sourceLabel(p.source) }} · SHA-256 {{ p.pkg.sha256.slice(0, 16) }}…</p>
 

@@ -46,6 +46,21 @@ export function permissionLabel(p: PluginPermission): { label: string; icon: str
   }
 }
 
+/** The desktop systems a plugin runs on (plugin.json « platforms »; absent: all of them). */
+export type PluginPlatform = 'windows' | 'macos' | 'linux';
+export const PLATFORMS: readonly PluginPlatform[] = ['windows', 'macos', 'linux'];
+
+export function platformLabel(p: PluginPlatform): string {
+  return p === 'windows' ? 'Windows' : p === 'macos' ? 'macOS' : 'Linux';
+}
+
+/** « Windows uniquement », « macOS et Linux »…; null when it runs on all of them. */
+export function platformsText(list: readonly PluginPlatform[] | undefined): string | null {
+  if (!list?.length || PLATFORMS.every((p) => list.includes(p))) return null;
+  const names = PLATFORMS.filter((p) => list.includes(p)).map(platformLabel);
+  return names.length === 1 ? $localize`${names[0]} uniquement` : $localize`${names[0]} et ${names[1]}`;
+}
+
 /** Where a panel of a plugin goes. */
 export type PanelSlot = 'dashboard' | 'room' | 'settings';
 
@@ -67,6 +82,8 @@ export interface PluginManifest {
   /** Its icon, a PNG or SVG of the archive. */
   icon?: string;
   permissions?: PluginPermission[];
+  /** The systems it runs on (its look made for one of them…); absent: Windows, macOS and Linux. */
+  platforms?: PluginPlatform[];
 }
 
 /** A plugin on this device. */
@@ -98,6 +115,7 @@ export interface RepositoryPlugin {
   sha256: string;
   minClient?: string;
   permissions?: PluginPermission[];
+  platforms?: PluginPlatform[];
 }
 
 export interface RepositoryIndex {
@@ -136,6 +154,10 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(permissions) || permissions.some((p) => !PERMISSIONS.includes(p))) {
     throw new Error($localize`Permission inconnue dans plugin.json`);
   }
+  const platforms = m.platforms ?? [];
+  if (!Array.isArray(platforms) || platforms.some((p) => !PLATFORMS.includes(p))) {
+    throw new Error($localize`Système inconnu dans plugin.json (windows, macos, linux)`);
+  }
   for (const f of [m.main, m.theme, m.icon]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
@@ -151,6 +173,7 @@ export function checkManifest(raw: unknown): PluginManifest {
     theme: m.theme,
     icon: m.icon,
     permissions: [...new Set(permissions)],
+    platforms: platforms.length ? [...new Set(platforms)] : undefined,
   };
 }
 

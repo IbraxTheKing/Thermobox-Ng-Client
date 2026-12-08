@@ -3,6 +3,7 @@
 //
 //   npm run plugin:pack -- docs/plugins/examples/summary [dist/plugins]
 //   → dist/plugins/ax.ibr.example.summary-1.0.0.tbplugin, its SHA-256, its index.json entry
+//     (with a download base URL: its icon too, beside the archive)
 //
 // docs/plugins.md: the format of a plugin and of a repository.
 import { createHash } from 'node:crypto';
@@ -37,14 +38,29 @@ const file = `${manifest.id}-${manifest.version}.tbplugin`;
 writeFileSync(join(out, file), zip);
 const sha256 = createHash('sha256').update(zip).digest('hex');
 
+// Its icon beside the archive, for the repositories (Plugins › Parcourir shows it before installing).
+// Not an SVG: GitHub (raw.githubusercontent.com) serves them as text, no image shows
+let icon;
+const iconPath = manifest.icon && files[manifest.icon] ? manifest.icon : null;
+if (iconPath && base) {
+  const ext = iconPath.slice(iconPath.lastIndexOf('.') + 1).toLowerCase();
+  if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
+    const iconFile = `${manifest.id}-${manifest.version}.${ext}`;
+    writeFileSync(join(out, iconFile), files[iconPath]);
+    icon = `${base}${iconFile}`;
+  }
+}
+
 const entry = {
   id: manifest.id,
   name: manifest.name,
   version: manifest.version,
   description: manifest.description,
   author: manifest.author,
+  icon,
   minClient: manifest.minClient,
   permissions: manifest.permissions ?? [],
+  platforms: manifest.platforms,
   download: `${base || 'https://…/'}${file}`,
   sha256,
 };

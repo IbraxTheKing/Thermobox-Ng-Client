@@ -43,10 +43,14 @@ At most 10 MB unpacked, 500 files.
   "main": "main.js",
   "theme": "theme.css",
   "icon": "icon.svg",
-  "permissions": ["server.read", "ui.pages", "ui.panels"]
+  "permissions": ["server.read", "ui.pages", "ui.panels"],
+  "platforms": ["windows", "macos", "linux"]
 }
 ```
 
+- `platforms`: the systems it runs on, `windows`, `macos`, `linux`; absent: all three. A look made
+  for one system (its window, its controls) names it: elsewhere it is shown « Windows uniquement »,
+  cannot be installed, and is not started.
 - `id`: lower case letters, digits, dots and dashes, 3 to 64 characters. An archive with the id of
   a plugin installed updates it (the user sees the permissions it adds).
 - `version`: `major.minor.patch`. `minClient`: the oldest client it works with.
@@ -132,7 +136,7 @@ Escape what comes from the server before putting it in HTML (`docs/plugins/examp
 
 ## Repositories
 
-Préférences › Plugins › Dépôts: the official repository and those the user adds, each the
+Plugins (in the navigation of the desktop apps, and Préférences › Plugins) › Dépôts: the official repository and those the user adds, each the
 `https://` URL of an `index.json`:
 
 ```json
@@ -149,12 +153,17 @@ Préférences › Plugins › Dépôts: the official repository and those the us
       "icon": "https://…/summary.png",
       "minClient": "26.12.0",
       "permissions": ["server.read", "ui.pages", "ui.panels"],
+      "platforms": ["linux"],
       "download": "https://…/ax.ibr.example.summary-1.0.0.tbplugin",
       "sha256": "ca14daf5…"
     }
   ]
 }
 ```
+
+`icon`: an `https://` URL, shown in Plugins › Parcourir before installing. `plugin:pack` (and
+`plugin:repo`) put the icon of the plugin beside its archive when it is a PNG, JPEG, GIF or WebP
+(not an SVG: GitHub serves those as text, no image shows), and give its URL.
 
 The client downloads the archive (never the plugin) and refuses it unless its SHA-256 is the one
 of the index and it holds the id and version announced. A newer version in the repository a plugin

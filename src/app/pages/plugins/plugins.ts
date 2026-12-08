@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { errorMessage } from '../../core/api.config';
 import { ToastService } from '../../core/messages';
-import { InstalledPlugin, PluginManifest, PluginPermission, RepositoryPlugin, compareSemver, permissionLabel } from '../../plugins/plugin-model';
+import { InstalledPlugin, PluginManifest, PluginPermission, RepositoryPlugin, compareSemver, permissionLabel, platformsText } from '../../plugins/plugin-model';
 import { PluginPackage, dataUrl } from '../../plugins/plugin-package';
 import { PluginHostService } from '../../plugins/plugin-host';
 import { PluginRepositoriesService } from '../../plugins/plugin-repos';
@@ -54,6 +54,8 @@ export class PluginsPage implements OnInit {
     return this.repos.updates();
   });
   protected readonly label = permissionLabel;
+  /** « Windows uniquement »…, null for every system. */
+  protected readonly platforms = platformsText;
 
   ngOnInit(): void {
     if (this.host.supported) void this.repos.readAll();
@@ -102,6 +104,10 @@ export class PluginsPage implements OnInit {
   }
 
   protected async fromRepository(entry: RepositoryPlugin, repo: string): Promise<void> {
+    if (!this.host.runsHere(entry)) {
+      this.toasts.error($localize`${entry.name} n'est pas fait pour ce système (${platformsText(entry.platforms)})`);
+      return;
+    }
     const old = this.repos.needsClient(entry.minClient);
     if (old) {
       this.toasts.error($localize`${entry.name} demande le client ${old} ou plus récent`);
@@ -118,6 +124,10 @@ export class PluginsPage implements OnInit {
   }
 
   private ask(pkg: PluginPackage, source: string): void {
+    if (!this.host.runsHere(pkg.manifest)) {
+      this.toasts.error($localize`${pkg.manifest.name} n'est pas fait pour ce système (${platformsText(pkg.manifest.platforms)})`);
+      return;
+    }
     const old = this.repos.needsClient(pkg.manifest.minClient);
     if (old) {
       this.toasts.error($localize`${pkg.manifest.name} demande le client ${old} ou plus récent`);
