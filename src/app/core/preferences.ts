@@ -24,6 +24,8 @@ interface Stored {
   tolerance?: number;
   cardSize?: number;
   buildingOrder?: string[];
+  /** Overview: the floors arranged by hand (keys e<id>), on this device. */
+  floorOrder?: string[];
   /** « Maison »: the look of the holidays of the year (SeasonService). */
   seasons?: boolean;
   /** Apps (mobile, desktop): notify when a room leaves or reaches its setpoint. */
@@ -94,6 +96,7 @@ export class PreferencesService {
   readonly cardSize = signal(this.stored.cardSize ?? 1);
   /** Order of the buildings on the dashboard, as arranged by hand (keys of its sections). */
   readonly buildingOrder = signal<string[]>(this.stored.buildingOrder ?? []);
+  readonly floorOrder = signal<string[]>(this.stored.floorOrder ?? []);
   readonly style = signal<StyleSite>('glass');
   /** Accent colour: the ThermoBox green, the system's, or a palette (AccentService applies it). */
   /** The desktop apps follow the accent colour of the system by default, the others ThermoBox's green. */
@@ -145,6 +148,7 @@ export class PreferencesService {
         tolerance: this.tolerance(),
         cardSize: this.cardSize(),
         buildingOrder: this.buildingOrder(),
+        floorOrder: this.floorOrder(),
         seasons: this.seasons(),
         notifications: this.notifications(),
         notifyRooms: this.notifyRooms(),
@@ -197,6 +201,7 @@ export class PreferencesService {
     if (p.tolerance != null) this.tolerance.set(p.tolerance);
     if (p.cardSize != null) this.cardSize.set(p.cardSize);
     if (p.buildingOrder) this.buildingOrder.set(p.buildingOrder);
+    if (p.floorOrder) this.floorOrder.set(p.floorOrder);
     if (p.seasons != null) this.seasons.set(p.seasons);
     if (p.notifications != null) this.notifications.set(p.notifications);
     if (p.notifyRooms) this.notifyRooms.set(p.notifyRooms);

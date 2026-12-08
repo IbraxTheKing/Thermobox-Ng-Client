@@ -444,3 +444,14 @@ tb-dial { display: flex; flex-direction: column; align-items: center; }
 @media (max-width: 640px) { .tb-cell-curve-wait { display: none; } }
 @media (prefers-reduced-motion: reduce) { .tb-curve-wait::after { animation: none; display: none; } }
 :root[data-motion="off"] .tb-curve-wait::after { display: none; }
+
+/* Overview: the arrows of a floor title (the order of the floors, Préférences); seen on hover, on
+   focus, and always on touch screens */
+.tb-floor-arrows { display: inline-flex; gap: 2px; margin-left: 6px; opacity: 0; transition: opacity .15s ease; }
+:is(.tb-floor-title, .tb-floor-name):is(:hover, :focus-within) .tb-floor-arrows { opacity: 1; }
+@media (hover: none) { .tb-floor-arrows { opacity: .8; } }
+.tb-floor-arrow { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--md-on-surface-variant); cursor: pointer; }
+.tb-floor-arrow .pi { font-size: .7rem; }
+.tb-floor-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); color: var(--md-on-surface); }
+.tb-floor-arrow:disabled { opacity: .3; cursor: default; }
+.tb-floor-arrow:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
