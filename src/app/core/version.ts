@@ -17,6 +17,8 @@ const RANKS: Record<string, number> = { nightly: 0, alpha: 1, beta: 2, rc: 3 };
  *   update from one to another is a patch (corrective), a new series a feature update.
  * - The client is a rolling release: PATCH counts every update of the month, fixes and features
  *   alike (26.12.0, 26.12.1… then 27.01.0); its updates have no type.
+ * - `-lts`: a long-term support version of the server (26.10.8-lts), stable, not a prerelease: a
+ *   server on an LTS only goes to a newer LTS.
  */
 export class Version {
   private constructor(
@@ -35,11 +37,17 @@ export class Version {
     return new Version(tag!.trim(), +m[1], +m[2], +m[3], m[4]?.toLowerCase() ?? null, m[5] ? +m[5] : 0);
   }
 
-  get isPrerelease(): boolean {
-    return this.prerelease != null;
+  /** Long-term support (`-lts`). */
+  get isLts(): boolean {
+    return this.prerelease === 'lts';
   }
 
-  /** stable, nightly, beta, rc… */
+  /** A test version (nightly, beta, rc…); an LTS is not one. */
+  get isPrerelease(): boolean {
+    return this.prerelease != null && !this.isLts;
+  }
+
+  /** stable, lts, nightly, beta, rc… */
   get channel(): string {
     return this.prerelease ?? 'stable';
   }
@@ -56,11 +64,13 @@ export class Version {
   compare(o: Version): number {
     const d = this.year - o.year || this.month - o.month || this.patch - o.patch;
     if (d) return d;
-    // A stable comes after all its prereleases
-    if (this.prerelease == null || o.prerelease == null) return Number(this.prerelease == null) - Number(o.prerelease == null);
+    // A stable (an LTS too) comes after all its prereleases; the same number: the LTS after
+    if (!this.isPrerelease || !o.isPrerelease) return Number(!this.isPrerelease) - Number(!o.isPrerelease) || Number(this.isLts) - Number(o.isLts);
+    const mine = this.prerelease!;
+    const theirs = o.prerelease!;
     return (
-      (RANKS[this.prerelease] ?? 9) - (RANKS[o.prerelease] ?? 9) ||
-      this.prerelease.localeCompare(o.prerelease) ||
+      (RANKS[mine] ?? 9) - (RANKS[theirs] ?? 9) ||
+      mine.localeCompare(theirs) ||
       this.prereleaseNumber - o.prereleaseNumber
     );
   }

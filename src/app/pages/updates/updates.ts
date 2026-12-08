@@ -78,9 +78,42 @@ export class UpdatesPage implements OnInit, OnDestroy {
     return s === 'RUNNING' || s === 'RESTARTING';
   });
 
-  protected readonly channelChips = computed<ChannelChip[]>(() => {
+  // ---------------------------------------------------------------- long-term support
+
+  /**
+   * The version installed is an LTS: it only goes to a newer LTS. Said by the server (27.01), else
+   * read from its number (-lts).
+   */
+  protected readonly installedLts = computed(() => {
     const e = this.state();
-    const all = e ? [...e.available, ...e.olderVersions] : [];
+    return e?.installedLts ?? Version.read(e?.installedVersion)?.isLts ?? false;
+  });
+
+  /**
+   * The versions offered, the LTS apart. On an LTS: the newer LTS only (an older server lists
+   * everything: the others are left out here). Otherwise: the others (the LTS in [lts]).
+   */
+  private readonly offered = computed(() => {
+    const e = this.state();
+    if (!e) return { available: [] as AvailableVersion[], older: [] as AvailableVersion[] };
+    const lts = this.installedLts();
+    return {
+      available: e.available.filter((v) => isLts(v) === lts),
+      older: lts ? [] : (e.olderVersions ?? []).filter((v) => !isLts(v)),
+    };
+  });
+
+  /** Not on an LTS: the long-term support versions, newest first; each can be installed. */
+  protected readonly lts = computed<AvailableVersion[]>(() => {
+    const e = this.state();
+    if (!e || this.installedLts()) return [];
+    const list = e.ltsVersions ?? [...e.available, ...(e.olderVersions ?? [])].filter(isLts);
+    return [...list].sort((a, b) => compareTags(b.version, a.version));
+  });
+
+  protected readonly channelChips = computed<ChannelChip[]>(() => {
+    const o = this.offered();
+    const all = [...o.available, ...o.older];
     const byKey = new Map<string, number>();
     for (const v of all) byKey.set(key(v), (byKey.get(key(v)) ?? 0) + 1);
     const order = ['alpha', 'beta', 'rc', 'nightly', 'stable'];
@@ -89,8 +122,10 @@ export class UpdatesPage implements OnInit, OnDestroy {
       .map((k) => ({ key: k, label: label(k), count: byKey.get(k)!, color: color(k) }));
   });
 
-  protected readonly available = computed(() => this.filtered(this.state()?.available ?? []));
-  protected readonly earlier = computed(() => this.filtered(this.state()?.olderVersions ?? []));
+  protected readonly available = computed(() => this.filtered(this.offered().available));
+  protected readonly earlier = computed(() => this.filtered(this.offered().older));
+  /** How many newer versions this server can go to. */
+  protected readonly availableCount = computed(() => this.offered().available.length);
 
   // ---------------------------------------------------------------- by series
 
@@ -236,6 +271,11 @@ export class UpdatesPage implements OnInit, OnDestroy {
   }
 
   protected async prepare(v: AvailableVersion): Promise<void> {
+    // An older server would let it through: an LTS only goes to another LTS
+    if (this.installedLts() && !isLts(v)) {
+      this.toasts.error($localize`Ce serveur est une version LTS : il ne peut passer qu'à une LTS plus récente.`);
+      return;
+    }
     try {
       const p = await firstValueFrom(this.api.prepare(v.version));
       this.preparation.set(p);
@@ -318,7 +358,13 @@ function compareTags(a: string, b: string): number {
 }
 
 function key(v: AvailableVersion): string {
+  if (isLts(v)) return 'lts';
   return v.prerelease ? v.channel || 'test' : 'stable';
+}
+
+/** A long-term support version: said by the server (27.01), else its number (-lts). */
+function isLts(v: AvailableVersion): boolean {
+  return v.lts ?? Version.read(v.version)?.isLts ?? false;
 }
 
 /**
@@ -326,9 +372,9 @@ function key(v: AvailableVersion): string {
  * (orange), rc (a strong orange: nearly stable), stable (green).
  */
 function color(c: string): string {
-  return c === 'stable' ? 'stable' : c === 'nightly' ? 'nightly' : c === 'alpha' ? 'alpha' : c === 'rc' ? 'rc' : 'test';
+  return c === 'stable' ? 'stable' : c === 'lts' ? 'lts' : c === 'nightly' ? 'nightly' : c === 'alpha' ? 'alpha' : c === 'rc' ? 'rc' : 'test';
 }
 
 function label(c: string): string {
-  return c === 'rc' ? 'RC' : c === 'nightly' ? $localize`Nightly` : c.charAt(0).toUpperCase() + c.slice(1);
+  return c === 'rc' ? 'RC' : c === 'lts' ? 'LTS' : c === 'nightly' ? $localize`Nightly` : c.charAt(0).toUpperCase() + c.slice(1);
 }

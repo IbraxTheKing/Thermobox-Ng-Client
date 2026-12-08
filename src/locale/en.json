@@ -4127,6 +4127,14 @@
     "fr": "{$INTERPOLATION} · version installée",
     "en": "{$INTERPOLATION} · installed version"
   },
+  "8167607351270129541": {
+    "fr": "Version à support long : corrections de bugs et de sécurité seulement, plus longtemps. Ce serveur ne passe qu'à une LTS plus récente.",
+    "en": "Long-term support version: bug and security fixes only, for longer. This server only moves to a newer LTS."
+  },
+  "2329587080536223057": {
+    "fr": "LTS",
+    "en": "LTS"
+  },
   "2481878638373414098": {
     "fr": "Ses notes l'annoncent : revenir à une version plus ancienne n'est plus possible sans restaurer une sauvegarde.",
     "en": "Its notes say so: going back to an older version is no longer possible without restoring a backup."
@@ -4183,9 +4191,9 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Sauvegarde de la base : {$START_TAG_CODE}{$INTERPOLATION}{$CLOSE_TAG_CODE}",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Database backup: {$START_TAG_CODE}{$INTERPOLATION}{$CLOSE_TAG_CODE}"
   },
-  "8592791334884525383": {
-    "fr": "{$START_TAG_SPAN}{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$CLOSE_TAG_SPAN} Versions disponibles {$START_TAG_SPAN_1}{$INTERPOLATION}{$CLOSE_TAG_SPAN}",
-    "en": "{$START_TAG_SPAN}{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$CLOSE_TAG_SPAN} Available versions {$START_TAG_SPAN_1}{$INTERPOLATION}{$CLOSE_TAG_SPAN}"
+  "875655199414514149": {
+    "fr": " Ce serveur est une version à support long (LTS) : il ne peut passer qu'à une LTS plus récente, de sa série ou d'une suivante. Les autres versions ne sont pas proposées. ",
+    "en": " This server is a long-term support (LTS) version: it can only move to a newer LTS, of its series or a later one. The other versions are not offered. "
   },
   "9214253567680514380": {
     "fr": "Affichage des versions",
@@ -4226,6 +4234,14 @@
   "6001140631759161183": {
     "fr": " Plus anciennes que la version installée. Revenir dessus est un retour arrière : la base de données a pu être modifiée depuis, une sauvegarde est faite avant. ",
     "en": " Older than the installed version. Going back to one is a rollback: the database may have changed since, a backup is made first. "
+  },
+  "2990951572759879055": {
+    "fr": "{$START_TAG_SPAN}{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$CLOSE_TAG_SPAN} Versions LTS (support long) {$START_TAG_SPAN_1}{$INTERPOLATION}{$CLOSE_TAG_SPAN}",
+    "en": "{$START_TAG_SPAN}{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$CLOSE_TAG_SPAN} LTS versions (long-term support) {$START_TAG_SPAN_1}{$INTERPOLATION}{$CLOSE_TAG_SPAN}"
+  },
+  "1382899341399705167": {
+    "fr": " Corrections de bugs et de sécurité seulement, sur une plus longue durée. Une fois sur une LTS, ce serveur ne passe plus qu'à une LTS plus récente. Une LTS plus ancienne que la version installée est un retour arrière : une sauvegarde est faite avant. ",
+    "en": " Bug and security fixes only, for a longer time. Once on an LTS, this server only moves to a newer LTS. An LTS older than the installed version is a rollback: a backup is made first. "
   },
   "957901817248567955": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Recommandée",
@@ -4290,6 +4306,10 @@
   "4559650648768075636": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installer {$INTERPOLATION} ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Install {$INTERPOLATION} "
+  },
+  "26151965004507335": {
+    "fr": "Ce serveur est une version LTS : il ne peut passer qu'à une LTS plus récente.",
+    "en": "This server is an LTS version: it can only move to a newer LTS."
   },
   "379393710404623418": {
     "fr": "Installation de {$PH} lancée",
@@ -5754,6 +5774,14 @@
   "1927384129139928624": {
     "fr": ", depuis la version ",
     "en": ", from version "
+  },
+  "8037699324426221839": {
+    "fr": "Versions LTS disponibles",
+    "en": "Available LTS versions"
+  },
+  "8369835023230862538": {
+    "fr": "Versions disponibles",
+    "en": "Available versions"
   },
   "5251935927062044286": {
     "fr": "ThermoBox est à jour",

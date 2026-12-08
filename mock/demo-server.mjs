@@ -1257,6 +1257,20 @@ const patchVersion = {
   incompatible: false,
   blockedBy: null,
 };
+// 27.01: the long-term support versions, apart (installable from a plain server)
+const ltsVersion = (version, type, days, older) => ({
+  ...patchVersion,
+  version,
+  type,
+  typeLabel: type === 'PATCH' ? 'Patch' : 'Feature',
+  recommended: false,
+  lts: true,
+  channel: 'lts',
+  older,
+  title: `${version.replace('-lts', '')} LTS`,
+  publishedAt: new Date(now - days * DAY).toISOString(),
+  notes: '## Corrections (LTS)\n- Sécurité : dépendances mises à jour\n\nRétrocompatibilité : oui',
+});
 const updateState = {
   component: 'REST',
   installedVersion: '26.10.2',
@@ -1269,6 +1283,8 @@ const updateState = {
   latestFeature: null,
   available: [patchVersion],
   olderVersions: [],
+  installedLts: false,
+  ltsVersions: [ltsVersion('26.10.8-lts', 'PATCH', 1, false), ltsVersion('26.10.7-lts', 'PATCH', 9, false)],
   automaticInstall: false,
   installMode: 'Demo server: nothing is installed.',
   installation: null,

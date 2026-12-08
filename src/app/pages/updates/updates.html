@@ -18,6 +18,9 @@
       <span i18n class="tb-eyebrow">{{ componentLabel(e.component) }} · version installée</span>
       <span class="tb-update-installed-line">
         <strong class="tb-update-version">{{ e.installedVersion ?? ('Développement' | tr) }}</strong>
+        @if (installedLts()) {
+          <span i18n class="tb-channel tb-channel-lts" i18n-title title="Version à support long : corrections de bugs et de sécurité seulement, plus longtemps. Ce serveur ne passe qu'à une LTS plus récente.">LTS</span>
+        }
         @switch (installedRollback()) {
           @case ('no') {
             <span i18n class="tb-tag tb-tag-danger" i18n-title title="Ses notes l'annoncent : revenir à une version plus ancienne n'est plus possible sans restaurer une sauvegarde."><i class="pi pi-lock"></i>Sans retour arrière</span>
@@ -111,11 +114,17 @@
 
   <!-- Available versions -->
   <section class="tb-section">
-    <h2 i18n class="tb-section-title">
+    <h2 class="tb-section-title">
       <span class="tb-section-icon"><i class="pi pi-box"></i></span>
-      Versions disponibles
-      <span class="tb-section-meta">{{ e.available.length }}</span>
+      {{ installedLts() ? ('Versions LTS disponibles' | tr) : ('Versions disponibles' | tr) }}
+      <span class="tb-section-meta">{{ availableCount() }}</span>
     </h2>
+    @if (installedLts()) {
+      <p i18n class="tb-muted tb-update-earlier-text">
+        Ce serveur est une version à support long (LTS) : il ne peut passer qu'à une LTS plus récente, de sa série ou d'une suivante.
+        Les autres versions ne sont pas proposées.
+      </p>
+    }
 
     <!-- Filter by channel: RC, Beta, Nightly, Stable (a second tap shows them all) -->
     <div class="tb-update-tools">
@@ -136,7 +145,7 @@
     }
     </div>
 
-    @if (!e.available.length) {
+    @if (!availableCount()) {
       <div class="tb-empty">
         <span class="tb-empty-icon"><i class="pi pi-check"></i></span>
         <strong>{{ e.lastCheck ? ('ThermoBox est à jour' | tr) : ('Pas encore vérifié' | tr) }}</strong>
@@ -192,6 +201,24 @@
       }
     }
   </section>
+
+  <!-- Long-term support versions, apart: any can be installed (an older one is a rollback); then only a newer LTS -->
+  @if (lts().length) {
+    <section class="tb-section tb-update-lts">
+      <h2 i18n class="tb-section-title">
+        <span class="tb-section-icon"><i class="pi pi-shield"></i></span>
+        Versions LTS (support long)
+        <span class="tb-section-meta">{{ lts().length }}</span>
+      </h2>
+      <p i18n class="tb-muted tb-update-earlier-text">
+        Corrections de bugs et de sécurité seulement, sur une plus longue durée. Une fois sur une LTS, ce serveur ne passe plus qu'à une LTS plus récente.
+        Une LTS plus ancienne que la version installée est un retour arrière : une sauvegarde est faite avant.
+      </p>
+      @for (v of lts(); track v.version) {
+        <ng-container *ngTemplateOutlet="card; context: { $implicit: v }" />
+      }
+    </section>
+  }
 } @else {
   <div class="tb-card tb-update-installed"><span i18n class="tb-muted">Chargement…</span></div>
 }
