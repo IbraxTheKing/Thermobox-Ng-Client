@@ -1004,6 +1004,8 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-setup .tb-server-settings .tb-setting-control { grid-column: 2; justify-content: flex-start; }
 :root body .tb-setup .tb-server-settings .tb-setting-control > .tb-input { width: 100%; }
 .tb-setup .tb-server-settings .tb-setting-bar { display: none; }
+/* A sentence under the heading of a group (Préférences › Rendu) */
+.tb-pref-group .tb-pref-intro { margin: -4px 0 10px; font-size: .88rem; }
 /* ---------------------------------------------------------------- who sees an element (element-admin.ts) */
 
 .tb-who { display: grid; gap: 18px; }

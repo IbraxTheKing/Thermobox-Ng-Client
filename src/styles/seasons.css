@@ -54,8 +54,8 @@
     .tb-season .tb-season-p { top: var(--y); bottom: auto; left: var(--x); }
     .tb-season-p, .tb-season-p > svg { animation: none !important; }
 }
-:root[data-motion="off"] .tb-season .tb-season-p { top: var(--y); bottom: auto; left: var(--x); }
-:root[data-motion="off"] :is(.tb-season-p, .tb-season-p > svg) { animation: none !important; }
+:root:is([data-motion="off"], [data-motion="reduced"]) .tb-season .tb-season-p { top: var(--y); bottom: auto; left: var(--x); }
+:root:is([data-motion="off"], [data-motion="reduced"]) :is(.tb-season-p, .tb-season-p > svg) { animation: none !important; }
 
 /* Phones: fewer, and not under the bar at the bottom */
 @media (max-width: 840px) {

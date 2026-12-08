@@ -57,6 +57,11 @@ export interface PlatformTraits {
   readonly chartFont: { family: string; size: number } | null;
   /** The onboarding guide as a TeachingTip of WinUI 3 (beside what it shows). */
   readonly guideTip: boolean;
+  /**
+   * How long the cards take to move to their new place (flip.ts), 1 = as designed: shorter where
+   * each frame costs more (WebKitGTK).
+   */
+  readonly flipPace: number;
 }
 
 /** The traits of the web, that the platforms change where they differ. */
@@ -67,4 +72,5 @@ export const WEB_TRAITS: PlatformTraits = {
   chartsAnimate: true,
   chartFont: null,
   guideTip: false,
+  flipPace: 1,
 };
