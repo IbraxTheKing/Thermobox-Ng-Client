@@ -43,12 +43,19 @@ At most 10 MB unpacked, 500 files.
   "main": "main.js",
   "theme": "theme.css",
   "icon": "icon.svg",
+  "banner": "banner.png",
   "permissions": ["server.read", "ui.pages", "ui.panels"],
   "platforms": ["windows", "macos", "linux"],
   "categories": ["feature"]
 }
 ```
 
+- `banner`: what it looks like, a picture of the archive (PNG, JPEG, GIF, WebP; 16:5, 1200 × 375)
+  above its card in Installés, Parcourir and before installing it. `plugin:pack` puts it beside the
+  archive for the repositories (`banner` of the index, an `https://` URL).
+- Verified (a check after its name): its `author` is `ThermoBox` and it comes from the official
+  repository, so its archive was checked against the SHA-256 of that index. The same author from
+  another repository or from an archive is not marked.
 - `categories`: what it is, to filter the lists of Plugins (Installés, Parcourir): `theme`
   (Thèmes), `feature` (Fonctionnalités), `customization` (Personnalisation), `accessibility`
   (Accessibilité), one or more. Absent: a theme when it has a `theme` file or asks `ui.theme` only,

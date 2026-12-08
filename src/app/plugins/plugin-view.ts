@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { PanelSlot } from './plugin-model';
+import { TitleService } from '../core/title';
 import { PluginHostService } from './plugin-host';
 import { TrPipe } from '../ui/tr.pipe';
 
@@ -162,5 +163,14 @@ export class PluginPage {
   });
   protected nameOf(id: string): string {
     return this.host.installed()?.find((x) => x.manifest.id === id)?.manifest.name ?? id;
+  }
+
+  constructor() {
+    // Its title in the window, the tab, the title bar (not « Plugin »)
+    const titles = inject(TitleService);
+    effect(() => {
+      const page = this.page();
+      if (page) titles.set(page.title);
+    });
   }
 }

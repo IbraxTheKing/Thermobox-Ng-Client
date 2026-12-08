@@ -51,6 +51,18 @@ if (iconPath && base) {
   }
 }
 
+// Its banner (what it looks like) beside it too, same formats
+let banner;
+const bannerPath = manifest.banner && files[manifest.banner] ? manifest.banner : null;
+if (bannerPath && base) {
+  const ext = bannerPath.slice(bannerPath.lastIndexOf('.') + 1).toLowerCase();
+  if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
+    const bannerFile = `${manifest.id}-${manifest.version}-banner.${ext}`;
+    writeFileSync(join(out, bannerFile), files[bannerPath]);
+    banner = `${base}${bannerFile}`;
+  }
+}
+
 const entry = {
   id: manifest.id,
   name: manifest.name,
@@ -58,6 +70,7 @@ const entry = {
   description: manifest.description,
   author: manifest.author,
   icon,
+  banner,
   minClient: manifest.minClient,
   permissions: manifest.permissions ?? [],
   platforms: manifest.platforms,

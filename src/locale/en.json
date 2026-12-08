@@ -5927,6 +5927,14 @@
     "fr": "Installer",
     "en": "Install"
   },
+  "8708284770841605607": {
+    "fr": "Vérifié",
+    "en": "Verified"
+  },
+  "334212600632127530": {
+    "fr": "Vérifié : fait par ThermoBox, distribué par le dépôt officiel",
+    "en": "Verified: made by ThermoBox, distributed by the official repository"
+  },
   "4636779706042015840": {
     "fr": "Dernière vérification à ",
     "en": "Last check at "

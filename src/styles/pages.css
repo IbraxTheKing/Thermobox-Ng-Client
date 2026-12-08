@@ -1118,6 +1118,18 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-plugin-card.tb-plugin-off { opacity: .7; }
 .tb-plugin-card-head { display: flex; align-items: center; gap: 12px; }
 .tb-plugin-card-text { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.tb-plugin-banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 5;
+    max-height: 180px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: max(6px, calc(var(--tb-shape-xl, 16px) - 8px));
+    background: var(--md-surface-container-high, var(--tb-field));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+.tb-plugin-verified { margin: 0 2px; color: var(--md-primary); font-size: .95em; vertical-align: -.05em; }
 .tb-plugin-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
 .tb-plugin-icon-none { display: grid; place-items: center; background: var(--md-surface-container-high, var(--tb-field)); color: var(--md-on-surface-variant); }
 .tb-plugin-desc { margin: 0; }
