@@ -689,6 +689,10 @@ button.tb-update-installation-head[aria-expanded="true"] .tb-update-installation
 /* Release channels: rc a strong orange (nearly stable), beta the orange of a test */
 .tb-channel-rc { --canal: #e8590c; --canal-container: #ffd8bf; --canal-on: #8f3204; }
 :root[data-theme="dark"] .tb-channel-rc { --canal: #ff8a3d; --canal-container: #5c2a0c; --canal-on: #ffd2b3; }
+/* Long-term support: a steady blue, apart from the stable green */
+.tb-channel-lts { --canal: #1c6fb8; --canal-container: #d3e6f8; --canal-on: #0b3d6b; }
+:root[data-theme="dark"] .tb-channel-lts { --canal: #7cb8ee; --canal-container: #12385a; --canal-on: #cfe5fa; }
+.tb-update-lts { margin-top: 32px; }
 
 /* Updates: the finished installation, one line with its own padding */
 button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }

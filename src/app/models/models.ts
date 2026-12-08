@@ -287,7 +287,9 @@ export interface AvailableVersion {
   typeLabel: string;
   recommended: boolean;
   prerelease: boolean;
-  /** stable, nightly, beta, rc… */
+  /** Long-term support version (server 27.01: the field; older ones: the -lts suffix). */
+  lts?: boolean;
+  /** stable, lts, nightly, beta, rc… */
   channel: string;
   older: boolean;
   title: string;
@@ -339,6 +341,10 @@ export interface UpdatesState {
   latestFeature: AvailableVersion | null;
   available: AvailableVersion[];
   olderVersions: AvailableVersion[];
+  /** Server 27.01: the version installed is an LTS (only newer LTS are offered, in [available]). */
+  installedLts?: boolean;
+  /** Server 27.01, not on an LTS: the long-term support versions, apart; each can be installed. */
+  ltsVersions?: AvailableVersion[];
   automaticInstall: boolean | null;
   installMode: string | null;
   installation: Installation | null;
