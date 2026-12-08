@@ -21,10 +21,14 @@ export type PluginPermission =
   | 'ui.panels'
   /** Restyle the whole app (CSS applied to every page). */
   | 'ui.theme'
+  /** Show the app in Pro or Maison on this device, whatever the server's look. */
+  | 'ui.mode'
+  /** Pages in tabs, as in a browser. */
+  | 'ui.tabs'
   /** Notifications of the system. */
   | 'notifications';
 
-export const PERMISSIONS: readonly PluginPermission[] = ['server.read', 'server.write', 'account', 'ui.pages', 'ui.panels', 'ui.theme', 'notifications'];
+export const PERMISSIONS: readonly PluginPermission[] = ['server.read', 'server.write', 'account', 'ui.pages', 'ui.panels', 'ui.theme', 'ui.mode', 'ui.tabs', 'notifications'];
 
 /** What the user is told before accepting. */
 export function permissionLabel(p: PluginPermission): { label: string; icon: string; risky: boolean } {
@@ -41,6 +45,10 @@ export function permissionLabel(p: PluginPermission): { label: string; icon: str
       return { label: $localize`Ajouter des panneaux dans l'Aperçu et les salles`, icon: 'pi-th-large', risky: false };
     case 'ui.theme':
       return { label: $localize`Modifier l'apparence de toute l'application`, icon: 'pi-palette', risky: true };
+    case 'ui.mode':
+      return { label: $localize`Afficher le mode Pro ou Maison sur cet appareil, quel que soit le choix du serveur`, icon: 'pi-home', risky: false };
+    case 'ui.tabs':
+      return { label: $localize`Ouvrir les pages dans des onglets`, icon: 'pi-clone', risky: false };
     case 'notifications':
       return { label: $localize`Afficher des notifications`, icon: 'pi-bell', risky: false };
   }
@@ -106,6 +114,8 @@ export interface PluginManifest {
   theme?: string;
   /** Its icon, a PNG or SVG of the archive. */
   icon?: string;
+  /** What it looks like: a picture of the archive (PNG, JPEG, WebP; 3:1, 960 × 320), above its card. */
+  banner?: string;
   permissions?: PluginPermission[];
   /** The systems it runs on (its look made for one of them…); absent: Windows, macOS and Linux. */
   platforms?: PluginPlatform[];
@@ -136,6 +146,8 @@ export interface RepositoryPlugin {
   homepage?: string;
   /** URL of its icon (shown by the app, not by the plugin). */
   icon?: string;
+  /** URL of its banner: what it looks like, above its card. */
+  banner?: string;
   /** URL of its .tbplugin archive. */
   download: string;
   /** SHA-256 of the archive (hex): checked after the download. */
@@ -190,7 +202,7 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(categories) || categories.some((c) => !CATEGORIES.includes(c))) {
     throw new Error($localize`Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)`);
   }
-  for (const f of [m.main, m.theme, m.icon]) {
+  for (const f of [m.main, m.theme, m.icon, m.banner]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
   return {
@@ -204,11 +216,15 @@ export function checkManifest(raw: unknown): PluginManifest {
     main: m.main ?? 'main.js',
     theme: m.theme,
     icon: m.icon,
+    banner: m.banner,
     permissions: [...new Set(permissions)],
     platforms: platforms.length ? [...new Set(platforms)] : undefined,
     categories: categories.length ? [...new Set(categories)] : undefined,
   };
 }
+
+/** The author whose plugins are verified when they come from the official repository. */
+export const OFFICIAL_AUTHOR = 'ThermoBox';
 
 /** A path inside an archive: no way out of it. */
 export function safePath(p: string): boolean {

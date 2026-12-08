@@ -84,6 +84,9 @@
         }
         @for (p of shownInstalled(); track p.manifest.id) {
           <article class="tb-card tb-plugin-card" [class.tb-plugin-off]="!p.enabled">
+            @if (bannerOf(p); as src) {
+              <img class="tb-plugin-banner" [src]="src" alt="" loading="lazy" />
+            }
             <div class="tb-plugin-card-head">
               @if (iconOf(p); as src) {
                 <img class="tb-plugin-icon" [src]="src" alt="" />
@@ -91,7 +94,9 @@
                 <span class="tb-plugin-icon tb-plugin-icon-none"><i class="pi pi-box"></i></span>
               }
               <div class="tb-plugin-card-text">
-                <strong>{{ p.manifest.name }} <span class="tb-muted">{{ p.manifest.version }}</span></strong>
+                <strong>{{ p.manifest.name }}
+                  @if (verifiedInstalled(p)) { <ng-container *ngTemplateOutlet="verified" /> }
+                  <span class="tb-muted">{{ p.manifest.version }}</span></strong>
                 <span class="tb-muted">
                   @if (p.manifest.author) { {{ p.manifest.author }} · }{{ sourceLabel(p.source) }}
                 </span>
@@ -167,6 +172,9 @@
             }
             @for (e of shown.plugins; track e.id) {
               <article class="tb-card tb-plugin-card">
+                @if (e.banner) {
+                  <img class="tb-plugin-banner" [src]="e.banner" alt="" loading="lazy" />
+                }
                 <div class="tb-plugin-card-head">
                   @if (e.icon) {
                     <img class="tb-plugin-icon" [src]="e.icon" alt="" />
@@ -174,7 +182,9 @@
                     <span class="tb-plugin-icon tb-plugin-icon-none"><i class="pi pi-box"></i></span>
                   }
                   <div class="tb-plugin-card-text">
-                    <strong>{{ e.name }} <span class="tb-muted">{{ e.version }}</span></strong>
+                    <strong>{{ e.name }}
+                      @if (r.official && e.author === officialAuthor) { <ng-container *ngTemplateOutlet="verified" /> }
+                      <span class="tb-muted">{{ e.version }}</span></strong>
                     @if (e.author) { <span class="tb-muted">{{ e.author }}</span> }
                     <span class="tb-plugin-meta">
                       <ng-container *ngTemplateOutlet="kinds; context: { $implicit: e }" />
@@ -240,7 +250,12 @@
 <tb-sheet [(open)]="confirming" [title]="pending()?.before ? ('Mettre à jour le plugin' | tr) : ('Installer le plugin' | tr)" [width]="520">
   @if (pending(); as p) {
     <div class="tb-plugin-confirm">
-      <strong class="tb-plugin-confirm-name">{{ p.pkg.manifest.name }} <span class="tb-muted">{{ p.before ? p.before.version + ' → ' : '' }}{{ p.pkg.manifest.version }}</span></strong>
+      @if (pendingBanner(); as src) {
+        <img class="tb-plugin-banner" [src]="src" alt="" />
+      }
+      <strong class="tb-plugin-confirm-name">{{ p.pkg.manifest.name }}
+        @if (p.source === officialRepository && p.pkg.manifest.author === officialAuthor) { <ng-container *ngTemplateOutlet="verified" /> }
+        <span class="tb-muted">{{ p.before ? p.before.version + ' → ' : '' }}{{ p.pkg.manifest.version }}</span></strong>
       @if (p.pkg.manifest.author) { <span class="tb-muted">{{ p.pkg.manifest.author }}</span> }
       @if (platforms(p.pkg.manifest.platforms); as only) { <span class="tb-plugin-platform"><i class="pi pi-desktop"></i>{{ only }}</span> }
       @if (p.pkg.manifest.description) { <p>{{ p.pkg.manifest.description }}</p> }
@@ -296,4 +311,10 @@
     <strong i18n>Aucun plugin ne correspond</strong>
     <button i18n type="button" class="tb-btn tb-flat" (click)="clearFilters()"><i class="pi pi-times"></i>Effacer les filtres</button>
   </div>
+</ng-template>
+
+<!-- Made by ThermoBox, from the official repository (its archive checked against its SHA-256) -->
+<ng-template #verified>
+  <i class="pi pi-verified tb-plugin-verified" role="img" [attr.aria-label]="'Vérifié' | tr"
+     [title]="'Vérifié : fait par ThermoBox, distribué par le dépôt officiel' | tr"></i>
 </ng-template>

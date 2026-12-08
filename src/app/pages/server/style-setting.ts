@@ -31,6 +31,12 @@ import { TbSwitch } from '../../ui/controls';
         </div>
       </div>
       <p i18n class="tb-muted tb-pref-scope"><i class="pi pi-shield"></i> Réglage administrateur : s'applique à tout le monde, sur tous les appareils.</p>
+      @if (overridden(); as mine) {
+        <p class="tb-muted tb-pref-scope"><i class="pi pi-box"></i>
+          @if (mine === 'panel') {<ng-container i18n>Cet appareil affiche le mode Pro, choisi par un plugin.</ng-container>}
+          @else {<ng-container i18n>Cet appareil affiche le mode Maison, choisi par un plugin.</ng-container>}
+        </p>
+      }
     </section>
   `,
 })
@@ -39,7 +45,9 @@ export class TbStyleSetting {
   private readonly settings = inject(SettingsService);
   private readonly toasts = inject(ToastService);
 
-  protected readonly panel = computed(() => this.prefs.style() === 'panel');
+  /** The server's look (a plugin may show another one on this device). */
+  protected readonly panel = computed(() => this.prefs.serverStyle() === 'panel');
+  protected readonly overridden = computed(() => this.prefs.styleOverride());
   protected readonly saving = signal(false);
 
   /** Saves the control-panel look for every user. */

@@ -4299,6 +4299,14 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Réglage administrateur : s'applique à tout le monde, sur tous les appareils.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Administrator setting: applies to everyone, on every device."
   },
+  "3727963820226926755": {
+    "fr": "Cet appareil affiche le mode Pro, choisi par un plugin.",
+    "en": "This device shows Pro mode, chosen by a plugin."
+  },
+  "5463985623256676527": {
+    "fr": "Cet appareil affiche le mode Maison, choisi par un plugin.",
+    "en": "This device shows Home mode, chosen by a plugin."
+  },
   "6681071219427726962": {
     "fr": "Mode Pro pour tout le monde",
     "en": "Pro mode for everyone"
@@ -4563,6 +4571,14 @@
     "fr": "Modifier l'apparence de toute l'application",
     "en": "Change the look of the whole app"
   },
+  "7593717079020148227": {
+    "fr": "Afficher le mode Pro ou Maison sur cet appareil, quel que soit le choix du serveur",
+    "en": "Show Pro or Home mode on this device, whatever the server's choice"
+  },
+  "3658596280303002541": {
+    "fr": "Ouvrir les pages dans des onglets",
+    "en": "Open pages in tabs"
+  },
   "2326581830061289510": {
     "fr": "Afficher des notifications",
     "en": "Show notifications"
@@ -4690,6 +4706,26 @@
   "8217045774850995170": {
     "fr": "Dépôt",
     "en": "Repository"
+  },
+  "2801186764761898345": {
+    "fr": "Nouvel onglet",
+    "en": "New tab"
+  },
+  "7975513715596622328": {
+    "fr": "Dupliquer l'onglet",
+    "en": "Duplicate tab"
+  },
+  "4535804346822750648": {
+    "fr": "Fermer l'onglet",
+    "en": "Close tab"
+  },
+  "6917455274962338604": {
+    "fr": "Fermer les autres onglets",
+    "en": "Close other tabs"
+  },
+  "7194962269273685345": {
+    "fr": "Onglets",
+    "en": "Tabs"
   },
   "8100419939780124251": {
     "fr": "Tout (administrateur)",
@@ -5890,6 +5926,14 @@
   "5309977433967237512": {
     "fr": "Installer",
     "en": "Install"
+  },
+  "8708284770841605607": {
+    "fr": "Vérifié",
+    "en": "Verified"
+  },
+  "334212600632127530": {
+    "fr": "Vérifié : fait par ThermoBox, distribué par le dépôt officiel",
+    "en": "Verified: made by ThermoBox, distributed by the official repository"
   },
   "4636779706042015840": {
     "fr": "Dernière vérification à ",

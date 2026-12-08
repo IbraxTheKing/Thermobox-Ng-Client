@@ -106,7 +106,12 @@ export class PreferencesService {
   /** Order of the buildings on the dashboard, as arranged by hand (keys of its sections). */
   readonly buildingOrder = signal<string[]>(this.stored.buildingOrder ?? []);
   readonly floorOrder = signal<string[]>(this.stored.floorOrder ?? []);
-  readonly style = signal<StyleSite>('glass');
+  /** The look chosen by an ADMIN for everyone (SettingsService): Maison (glass) or Pro (panel). */
+  readonly serverStyle = signal<StyleSite>('glass');
+  /** This device only, over the server's: set by a plugin (« ui.mode »), null when none does. */
+  readonly styleOverride = signal<StyleSite | null>(null);
+  /** The look shown: the device's if a plugin chose one, else the server's. */
+  readonly style = computed<StyleSite>(() => this.styleOverride() ?? this.serverStyle());
   /** Accent colour: the ThermoBox green, the system's, or a palette (AccentService applies it). */
   /** The desktop apps follow the accent colour of the system by default, the others ThermoBox's green. */
   readonly accent = signal<string>(this.stored.accent ?? (TARGET.desktopOs ? 'system' : 'default'));

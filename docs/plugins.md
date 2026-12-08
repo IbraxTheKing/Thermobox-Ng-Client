@@ -43,12 +43,19 @@ At most 10 MB unpacked, 500 files.
   "main": "main.js",
   "theme": "theme.css",
   "icon": "icon.svg",
+  "banner": "banner.png",
   "permissions": ["server.read", "ui.pages", "ui.panels"],
   "platforms": ["windows", "macos", "linux"],
   "categories": ["feature"]
 }
 ```
 
+- `banner`: what it looks like, a picture of the archive (PNG, JPEG, GIF, WebP; 16:5, 1200 × 375)
+  above its card in Installés, Parcourir and before installing it. `plugin:pack` puts it beside the
+  archive for the repositories (`banner` of the index, an `https://` URL).
+- Verified (a check after its name): its `author` is `ThermoBox` and it comes from the official
+  repository, so its archive was checked against the SHA-256 of that index. The same author from
+  another repository or from an archive is not marked.
 - `categories`: what it is, to filter the lists of Plugins (Installés, Parcourir): `theme`
   (Thèmes), `feature` (Fonctionnalités), `customization` (Personnalisation), `accessibility`
   (Accessibilité), one or more. Absent: a theme when it has a `theme` file or asks `ui.theme` only,
@@ -74,6 +81,8 @@ same bytes for the same files) and prints its SHA-256 and its entry for an `inde
 | `ui.pages` | `thermobox.ui.page`: pages in the navigation |
 | `ui.panels` | `thermobox.ui.panel`: panels in the Overview, the rooms, its settings |
 | `ui.theme` | its `theme` file and `thermobox.ui.css`: CSS for the whole app |
+| `ui.mode` | `thermobox.ui.mode`: Pro or Maison on this device, whatever the server's look |
+| `ui.tabs` | `thermobox.ui.tabs`: the pages in tabs, as in a browser |
 | `notifications` | `thermobox.notify`: notifications of the system |
 
 A call without its permission is refused (and shown in Préférences › Plugins). Rendering in its own
@@ -111,6 +120,18 @@ thermobox.ui.css(':root { --md-primary: #1c6fb8; }');   // ui.theme: replaces it
 thermobox.ui.toast('Enregistré', 'info');               // 'info' | 'warn' | 'error'
 thermobox.ui.navigate('/app/room/12');                  // pages of the app only
 await thermobox.ui.context();                           // { route, theme, language, platform }
+
+// ui.mode: the look of this device ('pro' | 'home'), null: the server's again
+await thermobox.ui.mode.get();                          // { server: 'home', shown: 'pro', chosen: 'pro' }
+await thermobox.ui.mode.set('pro');
+
+// ui.tabs: a bar of tabs above the page (one plugin at a time). Ctrl/⌘+click or middle click on a
+// link of the app opens it in a new tab (Shift: shown); Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+1…9;
+// tabs dragged to reorder, a menu on each. Kept per server on the device when restore is true.
+await thermobox.ui.tabs.enable({ restore: true, always: false, home: '/app/overview' });
+await thermobox.ui.tabs.open('/app/room/12', true);     // true: in the background
+await thermobox.ui.tabs.disable();
+// A plugin stopped (turned off, removed, the account logged out): its mode and its tabs go with it.
 
 await thermobox.storage.get('key');                     // its data on this device (JSON, 1 MB)
 await thermobox.storage.set('key', value);

@@ -101,6 +101,10 @@
 </nav>
 
 <main class="tb-main">
+  <!-- A plugin may show the pages in tabs (ui.tabs) -->
+  @if (pageTabs.shown()) {
+    <tb-tab-bar />
+  }
   <router-outlet />
 </main>
 

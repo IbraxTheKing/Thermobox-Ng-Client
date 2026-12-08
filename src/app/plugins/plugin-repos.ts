@@ -141,7 +141,7 @@ function checkIndex(raw: unknown): RepositoryIndex {
     try {
       const e = p as RepositoryPlugin;
       // Its icon is a URL here, not a file of an archive (checked below)
-      const m = checkManifest({ ...e, icon: undefined, main: undefined, theme: undefined });
+      const m = checkManifest({ ...e, icon: undefined, banner: undefined, main: undefined, theme: undefined });
       if (typeof e.download !== 'string' || typeof e.sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(e.sha256)) continue;
       plugins.push({
         ...m,
@@ -150,6 +150,7 @@ function checkIndex(raw: unknown): RepositoryIndex {
         download: e.download,
         sha256: e.sha256.toLowerCase(),
         icon: typeof e.icon === 'string' && /^https:\/\//.test(e.icon) ? e.icon : undefined,
+        banner: typeof e.banner === 'string' && /^https:\/\//.test(e.banner) ? e.banner : undefined,
       } as RepositoryPlugin);
     } catch {
       /* an entry that is not right: left out */
