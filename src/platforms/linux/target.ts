@@ -13,7 +13,8 @@ import { LinuxDesktopService, closeAtStart, parseLayout, readLinuxOptions } from
 import { GNOME_PALETTE } from './gnome-colors';
 import { TbLinuxHeaderbar } from './headerbar';
 import { LinuxMotion } from './motion';
-import { TbLinuxPreferences } from './preferences';
+import { TbLinuxPreferences, TbLinuxRenderPreferences } from './preferences';
+import { startFrameCap } from './settings';
 
 /**
  * The Linux app (Tauri): GNOME, GTK 4 / libadwaita (linux.css, headerbar.css). Its header bar is
@@ -41,6 +42,8 @@ export const TARGET: PlatformTarget = {
     // the header bar (the window of the system keeps the scroll bar of GTK 3, under its own)
     if (options?.window !== 'gtk3') void import('./gtk-scrollbar').then((m) => m.gtkScrollbar(document));
     usePalette(GNOME_PALETTE);
+    // Préférences › Rendu › Images par seconde, from the first animation
+    startFrameCap();
     installMenus(document, tauriMenus);
     await prepareTauri('linux');
   },
@@ -63,6 +66,8 @@ export const TARGET: PlatformTarget = {
   rootComponents: [TbLinuxHeaderbar],
   rootOverlays: [TbAdwDialog],
   appearanceRows: [],
-  preferenceGroups: [TbLinuxPreferences],
-  traits: { ...WEB_TRAITS, overlayPane: true, chartsAnimate: false },
+  preferenceGroups: [TbLinuxPreferences, TbLinuxRenderPreferences],
+  // The cards move in about half the time: WebKitGTK paints each frame of a move (a room put in the
+  // favourites crossed the page slowly)
+  traits: { ...WEB_TRAITS, overlayPane: true, chartsAnimate: false, flipPace: 0.55 },
 };
