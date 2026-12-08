@@ -34,6 +34,9 @@
     <tb-audit-log />
   }
   @case ('settings') {
+    <div class="tb-setup-again">
+      <button i18n type="button" class="tb-btn tb-tonal" (click)="setup.start()"><i class="pi pi-compass"></i>Assistant de configuration</button>
+    </div>
     <tb-style-setting />
     @if (features.v2()) {
       <tb-server-settings />

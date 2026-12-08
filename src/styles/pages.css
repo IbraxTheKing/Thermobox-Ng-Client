@@ -962,6 +962,48 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
     .tb-audit-facts dd { margin-bottom: 4px; }
 }
 
+/* ---------------------------------------------------------------- the assistant of a new server (setup-assistant.ts) */
+
+.tb-setup { display: grid; gap: 16px; }
+.tb-setup-steps { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.tb-setup-steps li { display: inline-flex; align-items: center; gap: 6px; color: var(--md-on-surface-variant); font-size: .85rem; font-weight: 600; }
+.tb-setup-step-n {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--md-surface-container-high, var(--tb-field));
+    font-size: .75rem;
+}
+.tb-setup-step-n .pi { font-size: .65rem; }
+.tb-setup-steps .tb-setup-step-on { color: var(--md-on-surface); }
+.tb-setup-steps .tb-setup-step-on .tb-setup-step-n { background: var(--md-primary); color: var(--md-on-primary); }
+.tb-setup-steps .tb-setup-step-done .tb-setup-step-n { background: color-mix(in srgb, var(--md-primary) 22%, transparent); color: var(--md-primary); }
+.tb-setup-intro { display: grid; justify-items: center; gap: 10px; padding: 8px 4px; text-align: center; }
+.tb-setup-intro p { margin: 0; max-width: 46ch; line-height: 1.5; }
+.tb-setup-art {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--tb-shape-lg);
+    background: color-mix(in srgb, var(--md-primary) 16%, transparent);
+    color: var(--md-primary);
+}
+.tb-setup-art .pi { font-size: 1.7rem; }
+.tb-setup-lead { margin: 0; font-size: .9rem; line-height: 1.45; }
+/* The settings of Serveur › Réglages, inside the assistant: no card around a card */
+.tb-setup :is(.tb-server-settings, .tb-pref-admin, .tb-setup-alerts) { margin: 0; }
+.tb-setup .tb-pref-scope { display: none; }
+.tb-setup-actions { flex-wrap: wrap; }
+.tb-setup-later { margin-right: auto; }
+.tb-setup-again { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+/* In the assistant (a narrow dialog): each control under its text, as on a phone */
+.tb-setup .tb-server-settings .tb-setting { grid-template-columns: 40px minmax(0, 1fr); }
+.tb-setup .tb-server-settings .tb-setting-control { grid-column: 2; justify-content: flex-start; }
+:root body .tb-setup .tb-server-settings .tb-setting-control > .tb-input { width: 100%; }
+.tb-setup .tb-server-settings .tb-setting-bar { display: none; }
 /* A sentence under the heading of a group (Préférences › Rendu) */
 .tb-pref-group .tb-pref-intro { margin: -4px 0 10px; font-size: .88rem; }
 /* ---------------------------------------------------------------- who sees an element (element-admin.ts) */

@@ -37,6 +37,8 @@ import { TbAccounts } from '../ui/accounts';
 import { TbServerLogo } from '../ui/server-logo';
 import { Destination, lastTab, destinationsOf, barSlots } from './destinations';
 import { TbOnboardingGuide } from '../ui/onboarding-guide';
+import { SetupService } from '../core/setup';
+import { TbSetupAssistant } from '../pages/server/setup-assistant';
 import { TrPipe } from '../ui/tr.pipe';
 
 /** The lens follows the finger once held this long (ms), or as soon as the finger slides. */
@@ -57,7 +59,7 @@ const SLIDE = 8;
  */
 @Component({
   selector: 'tb-shell',
-  imports: [TrPipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TbAccounts, TbServerLogo, TbSeasonDecor, TbOnboardingGuide],
+  imports: [TrPipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TbAccounts, TbServerLogo, TbSeasonDecor, TbOnboardingGuide, TbSetupAssistant],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',
   host: {
@@ -71,6 +73,8 @@ export class Shell implements OnInit, OnDestroy {
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
   protected readonly auth = inject(AuthService);
+  /** The assistant of a new server (loaded only when shown). */
+  protected readonly setup = inject(SetupService);
   protected readonly server = inject(ServerService);
   private readonly tree = inject(TreeStore);
   protected readonly prefs = inject(PreferencesService);
