@@ -83,6 +83,8 @@ export class StateColorService {
         c ? tone('stable', c.stable, dark) : '',
         c ? tone('heating', c.below, dark) : '',
         c ? tone('hot', c.above, dark) : '',
+        // The scale of the gaps (Aperçu, the filter of the panel): the three colours, softened in the middle
+        c ? `--tb-scale: linear-gradient(90deg, ${c.below}, color-mix(in oklab, ${c.below} 40%, var(--md-surface)) 26%, color-mix(in oklab, ${c.stable} ${dark ? 45 : 35}%, var(--md-surface)) 40% 60%, color-mix(in oklab, ${c.above} 40%, var(--md-surface)) 74%, ${c.above}) !important;` : '',
         c ? `--tb-cold: ${dark ? `color-mix(in oklab, ${c.below} 82%, #fff)` : c.below} !important;` : '',
         ...(series ?? []).map((s, i) => `--tb-series-${i + 1}: ${dark ? `color-mix(in oklab, ${s} 85%, #fff)` : s} !important;`),
       ].join(' ');

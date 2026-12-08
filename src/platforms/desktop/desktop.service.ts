@@ -29,6 +29,16 @@ export class TauriDesktopService extends DesktopService {
     void import('@tauri-apps/api/core').then(({ invoke }) => invoke('app_language', { lang: language() }).catch(() => undefined));
     // External links: the browser of the system, not a window of the app
     this.doc.addEventListener('click', (e) => this.externalLink(e), true);
+    // F1 to F12 (and beyond): none of the actions of the web view (F5 reload, F7 caret
+    // browsing of WebKitGTK, F11 full screen, F12 inspector…). The app's own uses of a key
+    // (F4 opens a list, menus.ts) still see it: only what the web view would do is stopped.
+    this.doc.defaultView?.addEventListener(
+      'keydown',
+      (e) => {
+        if (/^F\d{1,2}$/.test(e.key)) e.preventDefault();
+      },
+      true,
+    );
     this.syncPreferences();
     void this.listen();
     askCertificatesWith((q) => this.askCertificate(q));

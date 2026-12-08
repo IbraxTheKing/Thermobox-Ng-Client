@@ -371,7 +371,7 @@ export class TbAuditLog {
       case 'style':
         icon = 'pi-palette';
         target = null;
-        verb = c['style'] === 'panel' ? $localize`a choisi le style « Panneau de configuration »` : $localize`a choisi le style « Maison »`;
+        verb = c['style'] === 'panel' ? $localize`a activé le mode Pro` : $localize`a désactivé le mode Pro`;
         break;
       case 'update':
         icon = 'pi-cloud-download';
