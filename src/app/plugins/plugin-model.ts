@@ -21,10 +21,14 @@ export type PluginPermission =
   | 'ui.panels'
   /** Restyle the whole app (CSS applied to every page). */
   | 'ui.theme'
+  /** Show the app in Pro or Maison on this device, whatever the server's look. */
+  | 'ui.mode'
+  /** Pages in tabs, as in a browser. */
+  | 'ui.tabs'
   /** Notifications of the system. */
   | 'notifications';
 
-export const PERMISSIONS: readonly PluginPermission[] = ['server.read', 'server.write', 'account', 'ui.pages', 'ui.panels', 'ui.theme', 'notifications'];
+export const PERMISSIONS: readonly PluginPermission[] = ['server.read', 'server.write', 'account', 'ui.pages', 'ui.panels', 'ui.theme', 'ui.mode', 'ui.tabs', 'notifications'];
 
 /** What the user is told before accepting. */
 export function permissionLabel(p: PluginPermission): { label: string; icon: string; risky: boolean } {
@@ -41,6 +45,10 @@ export function permissionLabel(p: PluginPermission): { label: string; icon: str
       return { label: $localize`Ajouter des panneaux dans l'Aperçu et les salles`, icon: 'pi-th-large', risky: false };
     case 'ui.theme':
       return { label: $localize`Modifier l'apparence de toute l'application`, icon: 'pi-palette', risky: true };
+    case 'ui.mode':
+      return { label: $localize`Afficher le mode Pro ou Maison sur cet appareil, quel que soit le choix du serveur`, icon: 'pi-home', risky: false };
+    case 'ui.tabs':
+      return { label: $localize`Ouvrir les pages dans des onglets`, icon: 'pi-clone', risky: false };
     case 'notifications':
       return { label: $localize`Afficher des notifications`, icon: 'pi-bell', risky: false };
   }

@@ -140,6 +140,15 @@ const RUNTIME = String.raw`(() => {
       toast: (text, kind) => call('ui.toast', String(text), kind || 'info'),
       navigate: (path) => call('ui.navigate', String(path)),
       context: () => call('ui.context'),
+      mode: Object.freeze({
+        get: () => call('ui.mode.get'),
+        set: (mode) => call('ui.mode.set', mode ?? null),
+      }),
+      tabs: Object.freeze({
+        enable: (options) => call('ui.tabs.enable', options && typeof options === 'object' ? { restore: options.restore, always: options.always, home: options.home } : {}),
+        disable: () => call('ui.tabs.disable'),
+        open: (path, background) => call('ui.tabs.open', String(path), background === true),
+      }),
     }),
     storage: Object.freeze({
       get: (key) => call('storage.get', String(key)),

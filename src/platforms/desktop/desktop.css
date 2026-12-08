@@ -56,3 +56,70 @@
 :root[data-desktop] .tb-public .tb-main { min-height: calc(100dvh - var(--tb-chrome-top)); }
 /* A sheet or window of the page never covers the bar */
 :root[data-desktop] :is(.tb-sheet, .tb-dialog) { max-height: calc(100dvh - var(--tb-chrome-top) - 24px); }
+
+/* ---------------------------------------------------------------- Tabs of pages (a plugin, ui.tabs)
+   A bar above the page, kept under the title bar while the page scrolls. The tab shown lifted,
+   the others flat; their × on hover (as GNOME, Windows and macOS tabs do). */
+.tb-tabbar {
+    position: sticky;
+    top: calc(var(--tb-chrome-top, 0px) + 8px);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: -12px 0 20px;
+    padding: 4px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--md-surface-container-high) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-on-surface) 7%, transparent);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tb-tab {
+    flex: 1 1 0;
+    min-width: 96px;
+    max-width: 240px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px 0 12px;
+    border-radius: 8px;
+    color: var(--md-on-surface-variant);
+    font-size: .85rem;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+.tb-tab:hover { background: color-mix(in srgb, var(--md-on-surface) 6%, transparent); }
+.tb-tab:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+.tb-tab.tb-tab-on {
+    background: var(--tb-glass-solid, var(--md-surface));
+    color: var(--md-on-surface);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 0 0 1px color-mix(in srgb, var(--md-on-surface) 6%, transparent);
+}
+.tb-tab.tb-tab-drop { box-shadow: inset 3px 0 0 var(--md-primary); }
+.tb-tab-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.tb-tab-close, .tb-tab-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: default;
+}
+.tb-tab-close { width: 22px; height: 22px; }
+.tb-tab-close .pi { font-size: .65rem; }
+.tb-tab:not(.tb-tab-on):not(:hover) .tb-tab-close { opacity: 0; }
+.tb-tab-close:hover, .tb-tab-new:hover { background: color-mix(in srgb, var(--md-on-surface) 10%, transparent); }
+.tb-tab-new { width: 32px; height: 32px; color: var(--md-on-surface-variant); }
+.tb-tab-new .pi { font-size: .8rem; }
+:root[data-desktop="windows"] .tb-tabbar { border-radius: 8px; }
+:root[data-desktop="windows"] .tb-tab { border-radius: 4px; }
