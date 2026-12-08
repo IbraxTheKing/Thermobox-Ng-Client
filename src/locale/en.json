@@ -2323,6 +2323,70 @@
     "fr": "Boîtier supprimé",
     "en": "Box deleted"
   },
+  "8315676423230513910": {
+    "fr": "Renommer",
+    "en": "Rename"
+  },
+  "4174597065456030263": {
+    "fr": "Qui voit cet élément",
+    "en": "Who sees it"
+  },
+  "5609329393899267541": {
+    "fr": "Aucun (à la racine)",
+    "en": "None (at the root)"
+  },
+  "8274667195923554370": {
+    "fr": "Ce qu'il contient le suit, avec les accès donnés sur lui ; il prend la consigne de son nouvel emplacement s'il n'a pas la sienne.",
+    "en": "What it contains follows it, with the accesses given on it; it takes the setpoint of its new place if it has none of its own."
+  },
+  "2170323976534393704": {
+    "fr": "Lecture des accès…",
+    "en": "Reading accesses…"
+  },
+  "5465288136122314140": {
+    "fr": "Voient tout",
+    "en": "See everything"
+  },
+  "7452461185395519113": {
+    "fr": "Les administrateurs et les comptes sans restriction.",
+    "en": "Administrators and accounts without restriction."
+  },
+  "3290904240251757606": {
+    "fr": "Par un groupe",
+    "en": "Through a group"
+  },
+  "1590597620405044765": {
+    "fr": "Aucun groupe.",
+    "en": "No group."
+  },
+  "1631866664774560737": {
+    "fr": "Accès donné à l'utilisateur",
+    "en": "Access given to the user"
+  },
+  "1924973459412548193": {
+    "fr": "Aucun utilisateur.",
+    "en": "No user."
+  },
+  "1576936787497216040": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Gérer les accès",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Manage access"
+  },
+  "9059155436017318544": {
+    "fr": "Fermer",
+    "en": "Close"
+  },
+  "3247991937925625747": {
+    "fr": "Renommé « {$PH} »",
+    "en": "Renamed “{$PH}”"
+  },
+  "6335001191232079281": {
+    "fr": "Déplacé dans « {$PH} »",
+    "en": "Moved into “{$PH}”"
+  },
+  "7955985740406047609": {
+    "fr": "Déplacé à la racine",
+    "en": "Moved to the root"
+  },
   "4276265612180962288": {
     "fr": "Cet élément n'existe pas ou a été supprimé.",
     "en": "This item does not exist or has been deleted."
@@ -4359,10 +4423,6 @@
     "fr": "Monter la consigne",
     "en": "Raise the setpoint"
   },
-  "9059155436017318544": {
-    "fr": "Fermer",
-    "en": "Close"
-  },
   "6369304702175101398": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} de plus) ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} more) "
@@ -5342,6 +5402,30 @@
   "4226205294408031897": {
     "fr": "Rattacher à une salle",
     "en": "Attach to a room"
+  },
+  "1719064330765817492": {
+    "fr": "Déplacer",
+    "en": "Move"
+  },
+  "1115862013814218334": {
+    "fr": "Qui voit ",
+    "en": "Who sees "
+  },
+  "7329902257908500970": {
+    "fr": "par ",
+    "en": "via "
+  },
+  "1306141671588594269": {
+    "fr": "directement",
+    "en": "directly"
+  },
+  "136640546016310802": {
+    "fr": "membres",
+    "en": "members"
+  },
+  "6126280473283853453": {
+    "fr": "membre",
+    "en": "member"
   },
   "4431218269864510098": {
     "fr": "au-dessus",
