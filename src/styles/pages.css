@@ -1004,3 +1004,19 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-setup .tb-server-settings .tb-setting-control { grid-column: 2; justify-content: flex-start; }
 :root body .tb-setup .tb-server-settings .tb-setting-control > .tb-input { width: 100%; }
 .tb-setup .tb-server-settings .tb-setting-bar { display: none; }
+/* ---------------------------------------------------------------- Préférences: one section at a time */
+
+.tb-segmented.tb-pref-sections {
+    display: flex;
+    max-width: 100%;
+    margin: 0 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.tb-pref-sections::-webkit-scrollbar { display: none; }
+.tb-pref-sections > button { flex: none; gap: 8px; white-space: nowrap; }
+.tb-pref-group.tb-pref-away { display: none; }
+/* The search of the Linux dialog looks in every group */
+.tb-adw-searching .tb-pref-sections { display: none; }
+.tb-adw-searching .tb-pref-group.tb-pref-away:not([hidden]) { display: block; }

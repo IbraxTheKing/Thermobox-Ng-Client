@@ -14,7 +14,7 @@
 }
 
 <ng-template #page>
-<div class="tb-narrow">
+<div class="tb-narrow" #narrow>
   @if (!dialog()) {
     <header class="tb-page-head">
       <div class="tb-page-title">
@@ -22,6 +22,20 @@
         <h1>{{ heading }}</h1>
       </div>
     </header>
+  }
+
+  <!-- The groups of the page, to show one only (« Tout »: all of them); the settings window of macOS has its tabs instead -->
+  @if (sections().length > 1 && !desktop.settingsWindow) {
+    <div class="tb-segmented tb-pref-sections" role="tablist" i18n-aria-label aria-label="Sections des préférences">
+      <button type="button" role="tab" [class.tb-seg-on]="section() === 'all'" [attr.aria-selected]="section() === 'all'" (click)="showSection('all')">
+        <i class="pi pi-th-large"></i><ng-container i18n>Tout</ng-container>
+      </button>
+      @for (s of sections(); track s.id) {
+        <button type="button" role="tab" [attr.aria-controls]="s.id" [class.tb-seg-on]="section() === s.id" [attr.aria-selected]="section() === s.id" (click)="showSection(s.id)">
+          <i class="pi {{ s.icon }}"></i>{{ s.label }}
+        </button>
+      }
+    </div>
   }
 
   <!-- Kept on this device, applied at once; in four groups -->
@@ -80,7 +94,7 @@
           <strong i18n>Fond des pages</strong>
           <span i18n class="tb-muted">Selon l'état : verte pour une salle stable, orange en chauffe, rouge trop chaude. Neutre : la même partout. Accent : une teinte légère de l'accent de couleur.</span>
           @if (panel()) {
-            <span i18n class="tb-pref-note tb-pref-note-off"><i class="pi pi-info-circle"></i> Sans effet avec le style panneau de configuration choisi par l'administrateur.</span>
+            <span i18n class="tb-pref-note tb-pref-note-off"><i class="pi pi-info-circle"></i> Sans effet en mode Pro, choisi par l'administrateur.</span>
           }
         </div>
         <div class="tb-segmented" role="radiogroup" i18n-aria-label aria-label="Fond des pages">
