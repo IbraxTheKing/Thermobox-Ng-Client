@@ -2239,13 +2239,9 @@
     "fr": "Supprimer le boîtier",
     "en": "Delete the box"
   },
-  "4042881005456276773": {
-    "fr": "Aucune mesure reçue",
-    "en": "No measurement received"
-  },
-  "7686066432652036052": {
-    "fr": "En ligne",
-    "en": "Online"
+  "5673069880019155663": {
+    "fr": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}Aucune mesure reçue",
+    "en": "{$START_TAG_SPAN}{$CLOSE_TAG_SPAN}No measurement received"
   },
   "2352444693679294353": {
     "fr": "Dernière mesure",
@@ -4527,14 +4523,6 @@
     "fr": "À ta première connexion, ThermoBox te demandera de choisir ton propre mot de passe.",
     "en": "At your first login, ThermoBox will ask you to choose your own password."
   },
-  "8098967882530337118": {
-    "fr": "Courbe des dernières 24 h en cours de chargement",
-    "en": "Curve of the last 24 h loading"
-  },
-  "97706483327735558": {
-    "fr": "Pas encore assez de mesures pour une courbe",
-    "en": "Not enough measurements for a curve yet"
-  },
   "345382201476557852": {
     "fr": " Ce que {$START_TAG_STRONG}{$INTERPOLATION}{$CLOSE_TAG_STRONG} ({$INTERPOLATION_1}) peut consulter{$INTERPOLATION_2}. ",
     "en": " What {$START_TAG_STRONG}{$INTERPOLATION}{$CLOSE_TAG_STRONG} ({$INTERPOLATION_1}) can see{$INTERPOLATION_2}. "
@@ -5091,6 +5079,14 @@
     "fr": " (flèches haut et bas)",
     "en": " (up and down arrows)"
   },
+  "7268078310093528641": {
+    "fr": "Monter ",
+    "en": "Move up "
+  },
+  "2982119953112328050": {
+    "fr": "Descendre ",
+    "en": "Move down "
+  },
   "1105180399584593747": {
     "fr": "Ouvrir ",
     "en": "Open "
@@ -5374,10 +5370,6 @@
   "7641599530594591506": {
     "fr": "Pas encore de mesure",
     "en": "No measurement yet"
-  },
-  "2034198357242213770": {
-    "fr": "Consigne héritée de « {name} »",
-    "en": "Setpoint inherited from “{name}”"
   },
   "5583621315025727357": {
     "fr": "Historique de ",

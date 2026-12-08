@@ -75,16 +75,12 @@ function ago(ms: number): string {
     <section class="tb-panel tb-device-now">
       <div class="tb-device-temp">
         <span class="tb-temp-xl">{{ unit.t(e.temperature) }}<span class="tb-deg">°</span></span>
-        <span class="tb-device-status" [class.tb-device-silent]="silent()" [class.tb-device-none]="lastAt() == null">
-          <span class="tb-device-dot" aria-hidden="true"></span>
-          @if (lastAt() == null) {
-            <ng-container i18n>Aucune mesure reçue</ng-container>
-          } @else if (silent()) {
-            {{ ('Silencieux depuis ' | tr) + sinceLast() }}
-          } @else {
-            <ng-container i18n>En ligne</ng-container>
-          }
-        </span>
+        <!-- Only when something is wrong: no measurement yet, or none for a while -->
+        @if (lastAt() == null) {
+          <span i18n class="tb-device-status tb-device-none"><span class="tb-device-dot" aria-hidden="true"></span>Aucune mesure reçue</span>
+        } @else if (silent()) {
+          <span class="tb-device-status tb-device-silent"><span class="tb-device-dot" aria-hidden="true"></span>{{ ('Silencieux depuis ' | tr) + sinceLast() }}</span>
+        }
       </div>
       <dl class="tb-device-facts">
         <div>
