@@ -25,8 +25,8 @@
 /* Panel: the colour scale, legend of the squares, with its handles (a range of gaps) */
 .tb-scale { margin: 4px 0 12px; color: var(--md-on-surface-variant); font-size: .8rem; }
 .tb-scale-bar { position: relative; height: 26px; }
-.tb-scale-gradient { position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2f5fae, #a9c1e2 26%, #b7dbc1 40%, #acd5b7 50%, #b7dbc1 60%, #f0b48f 74%, #c94a35); }
-:root[data-theme="dark"] .tb-scale-gradient { background: linear-gradient(90deg, #4673c4, #2b4467 26%, #224834 40%, #215037 50%, #224834 60%, #6e402a 74%, #c8523c); }
+.tb-scale-gradient { position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: var(--tb-scale, linear-gradient(90deg, #2f5fae, #a9c1e2 26%, #b7dbc1 40%, #acd5b7 50%, #b7dbc1 60%, #f0b48f 74%, #c94a35)); }
+:root[data-theme="dark"] .tb-scale-gradient { background: var(--tb-scale, linear-gradient(90deg, #4673c4, #2b4467 26%, #224834 40%, #215037 50%, #224834 60%, #6e402a 74%, #c8523c)); }
 /* What is left out of the range: the bar greyed under it */
 .tb-scale-excluded { position: absolute; top: 7px; height: 12px; background: color-mix(in srgb, var(--tb-background) 78%, transparent); pointer-events: none; transition: left .12s, width .12s; }
 /* One tick per salle */

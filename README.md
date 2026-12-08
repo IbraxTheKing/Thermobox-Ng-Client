@@ -26,7 +26,7 @@ apps, and the Windows, macOS and Linux apps.
   On the web, the look of a phone follows its system; `?platform=ios|android|web` in the address
   forces one (`?platform=auto` to go back to detection).
 - Two styles of interface, chosen for a server by its administrator: « Maison » for homes (calm,
-  the page in the colour of the room) and « Panneau de configuration » for professional sites.
+  the page in the colour of the room) and « Pro » (formerly « Panneau de configuration ») for professional sites.
 - In English and in French, the language of the system by default ([docs/i18n.md](docs/i18n.md)).
   The texts are written in French in the code; the code, comments and docs are in English.
 
