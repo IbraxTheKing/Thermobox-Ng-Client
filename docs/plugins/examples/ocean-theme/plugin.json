@@ -1,0 +1,10 @@
+{
+  "id": "ax.ibr.example.ocean-theme",
+  "name": "Thème Océan",
+  "version": "1.0.0",
+  "description": "Exemple de thème : des tons bleus pour toute l'application.",
+  "author": "ThermoBox",
+  "main": "main.js",
+  "theme": "theme.css",
+  "permissions": ["ui.theme"]
+}

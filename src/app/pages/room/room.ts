@@ -32,6 +32,7 @@ import { TbPhotoImg } from '../../ui/photo';
 import { ShownCount, TbMore } from '../../ui/more';
 import { TbDial } from '../../ui/dial';
 import { TrPipe } from '../../ui/tr.pipe';
+import { TbPluginPanels } from '../../plugins/plugin-view';
 import { TbElementAdmin } from './element-admin';
 import { TbDeviceView } from './device-view';
 import { TbRoomCard } from '../dashboard/room-card';
@@ -52,7 +53,7 @@ const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
  */
 @Component({
   selector: 'tb-room-page',
-  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView, TbRoomCard, TbElementAdmin],
+  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView, TbRoomCard, TbElementAdmin, TbPluginPanels],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './room.html',
 })
