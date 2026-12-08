@@ -1136,3 +1136,5 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-plugin-confirm-perms { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .tb-plugin-confirm-perms li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--tb-shape-sm); background: var(--md-surface-container, transparent); }
 .tb-plugin-confirm-perms li.tb-plugin-risky { box-shadow: inset 3px 0 0 var(--tb-heating, #e67e22); }
+.tb-plugin-platform { display: inline-flex; align-items: center; gap: 5px; color: var(--md-on-surface-variant); font-size: .8rem; font-weight: 600; }
+.tb-plugin-platform.tb-plugin-elsewhere { color: var(--tb-heating, #a8701c); }

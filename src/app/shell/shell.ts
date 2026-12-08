@@ -104,6 +104,8 @@ export class Shell implements OnInit, OnDestroy {
   private readonly plugins = inject(PluginHostService);
   protected readonly destinations = computed<Destination[]>(() => [
     ...destinationsOf(this.auth, this.home()),
+    // Desktop apps: the plugins, a page of the navigation
+    ...(this.plugins.supported ? [{ link: '/app/plugins', icon: 'pi-box', label: $localize`Plugins` }] : []),
     // Their pages, after those of the app
     ...this.plugins.pages().map((p) => ({ link: `/app/plugin/${p.plugin}/${p.id}`, icon: p.icon, label: p.title })),
   ]);

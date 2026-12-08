@@ -60,6 +60,13 @@ export class PluginHostService {
 
   /** Plugins exist in the desktop apps only. */
   readonly supported = TARGET.desktopOs != null;
+  /** This system: a plugin made for others is not started here. */
+  readonly os = TARGET.desktopOs;
+
+  /** It runs on this system (plugin.json « platforms »: all when absent). */
+  runsHere(m: { platforms?: readonly string[] }): boolean {
+    return !m.platforms?.length || (this.os != null && m.platforms.includes(this.os));
+  }
 
   /** The plugins of this device, null before they are read. */
   readonly installed = signal<InstalledPlugin[] | null>(null);
@@ -115,7 +122,7 @@ export class PluginHostService {
   // ---------------------------------------------------------------- start, stop
 
   private start(p: InstalledPlugin): void {
-    if (this.running.has(p.manifest.id)) return;
+    if (this.running.has(p.manifest.id) || !this.runsHere(p.manifest)) return;
     const code = text(p, p.manifest.main);
     if (code == null) return;
     const frame = this.doc.createElement('iframe');

@@ -138,11 +138,13 @@ function checkIndex(raw: unknown): RepositoryIndex {
   const plugins: RepositoryPlugin[] = [];
   for (const p of r.plugins.slice(0, 500)) {
     try {
-      const m = checkManifest(p);
       const e = p as RepositoryPlugin;
+      // Its icon is a URL here, not a file of an archive (checked below)
+      const m = checkManifest({ ...e, icon: undefined, main: undefined, theme: undefined });
       if (typeof e.download !== 'string' || typeof e.sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(e.sha256)) continue;
       plugins.push({
         ...m,
+        platforms: m.platforms,
         download: e.download,
         sha256: e.sha256.toLowerCase(),
         icon: typeof e.icon === 'string' && /^https:\/\//.test(e.icon) ? e.icon : undefined,
