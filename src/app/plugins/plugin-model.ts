@@ -61,6 +61,31 @@ export function platformsText(list: readonly PluginPlatform[] | undefined): stri
   return names.length === 1 ? $localize`${names[0]} uniquement` : $localize`${names[0]} et ${names[1]}`;
 }
 
+/** What a plugin is, to find it (plugin.json « categories »; absent: guessed, categoriesOf). */
+export type PluginCategory = 'theme' | 'feature' | 'customization' | 'accessibility';
+export const CATEGORIES: readonly PluginCategory[] = ['theme', 'feature', 'customization', 'accessibility'];
+
+/** label: the filter (« Thèmes »); one: on a plugin (« Thème »). */
+export function categoryLabel(c: PluginCategory): { label: string; one: string; icon: string } {
+  switch (c) {
+    case 'theme':
+      return { label: $localize`Thèmes`, one: $localize`Thème`, icon: 'pi-palette' };
+    case 'feature':
+      return { label: $localize`Fonctionnalités`, one: $localize`Fonctionnalité`, icon: 'pi-bolt' };
+    case 'customization':
+      return { label: $localize`Personnalisation`, one: $localize`Personnalisation`, icon: 'pi-sliders-h' };
+    case 'accessibility':
+      return { label: $localize`Accessibilité`, one: $localize`Accessibilité`, icon: 'pi-eye' };
+  }
+}
+
+/** Its categories: those it declares, else a theme when it only restyles, else a feature. */
+export function categoriesOf(m: { categories?: readonly PluginCategory[]; theme?: string; permissions?: readonly PluginPermission[] }): PluginCategory[] {
+  if (m.categories?.length) return [...m.categories];
+  const perms = m.permissions ?? [];
+  return m.theme || (perms.length > 0 && perms.every((p) => p === 'ui.theme')) ? ['theme'] : ['feature'];
+}
+
 /** Where a panel of a plugin goes. */
 export type PanelSlot = 'dashboard' | 'room' | 'settings';
 
@@ -84,6 +109,8 @@ export interface PluginManifest {
   permissions?: PluginPermission[];
   /** The systems it runs on (its look made for one of them…); absent: Windows, macOS and Linux. */
   platforms?: PluginPlatform[];
+  /** What it is (thème, fonctionnalité…), to filter the lists; absent: categoriesOf guesses. */
+  categories?: PluginCategory[];
 }
 
 /** A plugin on this device. */
@@ -116,6 +143,7 @@ export interface RepositoryPlugin {
   minClient?: string;
   permissions?: PluginPermission[];
   platforms?: PluginPlatform[];
+  categories?: PluginCategory[];
 }
 
 export interface RepositoryIndex {
@@ -158,6 +186,10 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(platforms) || platforms.some((p) => !PLATFORMS.includes(p))) {
     throw new Error($localize`Système inconnu dans plugin.json (windows, macos, linux)`);
   }
+  const categories = m.categories ?? [];
+  if (!Array.isArray(categories) || categories.some((c) => !CATEGORIES.includes(c))) {
+    throw new Error($localize`Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)`);
+  }
   for (const f of [m.main, m.theme, m.icon]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
@@ -174,6 +206,7 @@ export function checkManifest(raw: unknown): PluginManifest {
     icon: m.icon,
     permissions: [...new Set(permissions)],
     platforms: platforms.length ? [...new Set(platforms)] : undefined,
+    categories: categories.length ? [...new Set(categories)] : undefined,
   };
 }
 

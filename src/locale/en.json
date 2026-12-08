@@ -1939,6 +1939,26 @@
     "fr": "Dépôts",
     "en": "Repositories"
   },
+  "8218570767179546246": {
+    "fr": "Rechercher un plugin…",
+    "en": "Search plugins…"
+  },
+  "1112561105883691073": {
+    "fr": "Rechercher un plugin",
+    "en": "Search plugins"
+  },
+  "7628135981214238638": {
+    "fr": "Recharger la liste des plugins des dépôts et leurs mises à jour",
+    "en": "Reload the plugins of the repositories and their updates"
+  },
+  "5831985829809767394": {
+    "fr": "Catégorie",
+    "en": "Category"
+  },
+  "810479057776776686": {
+    "fr": "Seulement ceux qui fonctionnent sur ce système",
+    "en": "Only those that work on this system"
+  },
   "6504936893199780691": {
     "fr": "Aucun plugin installé",
     "en": "No plugin installed"
@@ -2014,6 +2034,18 @@
   "6528335920760941218": {
     "fr": "{$INTERPOLATION} et ses données sur cet appareil seront supprimés.",
     "en": "{$INTERPOLATION} and its data on this device will be removed."
+  },
+  "7892933911591816618": {
+    "fr": "Aucun plugin ne correspond",
+    "en": "No plugin matches"
+  },
+  "6567176133461589521": {
+    "fr": "Dépôt illisible",
+    "en": "Repository unreadable"
+  },
+  "6028007146094293637": {
+    "fr": "Liste des plugins à jour",
+    "en": "Plugin list up to date"
   },
   "1954593904018740152": {
     "fr": "Archive refusée",
@@ -4543,6 +4575,26 @@
     "fr": "{$PH} et {$PH_1}",
     "en": "{$PH} and {$PH_1}"
   },
+  "3920564052439417397": {
+    "fr": "Thèmes",
+    "en": "Themes"
+  },
+  "1957435476853893508": {
+    "fr": "Fonctionnalités",
+    "en": "Features"
+  },
+  "7558154334203910780": {
+    "fr": "Fonctionnalité",
+    "en": "Feature"
+  },
+  "7502475224869562461": {
+    "fr": "Personnalisation",
+    "en": "Customization"
+  },
+  "5066959347903984445": {
+    "fr": "Accessibilité",
+    "en": "Accessibility"
+  },
   "3755881607230547096": {
     "fr": "plugin.json illisible",
     "en": "plugin.json unreadable"
@@ -4566,6 +4618,10 @@
   "6475130733347138080": {
     "fr": "Système inconnu dans plugin.json (windows, macos, linux)",
     "en": "Unknown system in plugin.json (windows, macos, linux)"
+  },
+  "5042842691508318814": {
+    "fr": "Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)",
+    "en": "Unknown category in plugin.json (theme, feature, customization, accessibility)"
   },
   "8497608436101263264": {
     "fr": "Chemin de fichier invalide dans plugin.json",

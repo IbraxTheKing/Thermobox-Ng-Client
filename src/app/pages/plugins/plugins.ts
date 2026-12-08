@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { errorMessage } from '../../core/api.config';
 import { ToastService } from '../../core/messages';
-import { InstalledPlugin, PluginManifest, PluginPermission, RepositoryPlugin, compareSemver, permissionLabel, platformsText } from '../../plugins/plugin-model';
+import {
+  CATEGORIES, InstalledPlugin, PluginCategory, PluginManifest, PluginPermission, RepositoryPlugin, categoriesOf, categoryLabel, compareSemver, permissionLabel,
+  platformsText,
+} from '../../plugins/plugin-model';
 import { PluginPackage, dataUrl } from '../../plugins/plugin-package';
 import { PluginHostService } from '../../plugins/plugin-host';
 import { PluginRepositoriesService } from '../../plugins/plugin-repos';
@@ -13,6 +17,18 @@ import { TbSheet } from '../../ui/sheet';
 import { TrPipe } from '../../ui/tr.pipe';
 
 type Tab = 'installed' | 'browse' | 'repositories';
+
+/** What the lists are filtered on (Installés, Parcourir). */
+interface Filterable {
+  id: string;
+  name: string;
+  description?: string;
+  author?: string;
+  categories?: PluginCategory[];
+  theme?: string;
+  permissions?: PluginPermission[];
+  platforms?: readonly string[];
+}
 
 /** What the user accepts before an installation. */
 interface Pending {
@@ -29,7 +45,7 @@ interface Pending {
  */
 @Component({
   selector: 'tb-plugins-page',
-  imports: [TrPipe, TbSwitch, TbSheet, TbPluginView],
+  imports: [NgTemplateOutlet, TrPipe, TbSwitch, TbSheet, TbPluginView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './plugins.html',
 })
@@ -53,12 +69,60 @@ export class PluginsPage implements OnInit {
     this.host.installed();
     return this.repos.updates();
   });
+  // Filters of the lists: a category, words, this system only
+  protected readonly category = signal<PluginCategory | 'all'>('all');
+  protected readonly query = signal('');
+  protected readonly hereOnly = signal(false);
+  protected readonly categories = CATEGORIES;
+  protected readonly categoryLabel = categoryLabel;
+  protected readonly categoriesOf = categoriesOf;
+  protected readonly filtering = computed(() => this.category() !== 'all' || !!this.query().trim() || this.hereOnly());
+
+  /** The plugins installed that the filters keep. */
+  protected readonly shownInstalled = computed(() => (this.host.installed() ?? []).filter((p) => this.matches(p.manifest)));
+  /** The repositories, each with the plugins the filters keep. */
+  protected readonly shownRepositories = computed(() =>
+    this.repos.repositories().map((r) => ({ repo: r, plugins: (r.index?.plugins ?? []).filter((e) => this.matches(e)) })),
+  );
+
+  protected readonly hasBrowseMatch = computed(() => this.shownRepositories().some((r) => r.plugins.length > 0));
+
   protected readonly label = permissionLabel;
   /** « Windows uniquement »…, null for every system. */
   protected readonly platforms = platformsText;
 
   ngOnInit(): void {
     if (this.host.supported) void this.repos.readAll();
+  }
+
+  private matches(m: Filterable): boolean {
+    const c = this.category();
+    if (c !== 'all' && !categoriesOf(m).includes(c)) return false;
+    if (this.hereOnly() && !this.host.runsHere(m)) return false;
+    const words = this.query().trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const text = [m.name, m.description, m.author, m.id, ...categoriesOf(m).flatMap((x) => [categoryLabel(x).label, categoryLabel(x).one])].join(' ').toLocaleLowerCase();
+    return words.every((w) => text.includes(w));
+  }
+
+  protected clearFilters(): void {
+    this.category.set('all');
+    this.query.set('');
+    this.hereOnly.set(false);
+  }
+
+  /** The repositories read again: their plugins, the updates of those installed. */
+  protected async reload(): Promise<void> {
+    if (this.busy() === 'reload') return;
+    this.busy.set('reload');
+    try {
+      await this.repos.readAll();
+      const failed = this.repos.repositories().filter((r) => r.error);
+      if (failed.length) this.toasts.error($localize`Dépôt illisible`, failed.map((r) => `${r.index?.name ?? r.url} : ${r.error}`).join('\n'));
+      else this.toasts.info($localize`Liste des plugins à jour`);
+    } finally {
+      this.busy.set(null);
+    }
   }
 
   private tabOf(t: string | null): Tab {

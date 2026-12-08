@@ -44,9 +44,15 @@ At most 10 MB unpacked, 500 files.
   "theme": "theme.css",
   "icon": "icon.svg",
   "permissions": ["server.read", "ui.pages", "ui.panels"],
-  "platforms": ["windows", "macos", "linux"]
+  "platforms": ["windows", "macos", "linux"],
+  "categories": ["feature"]
 }
 ```
+
+- `categories`: what it is, to filter the lists of Plugins (Installés, Parcourir): `theme`
+  (Thèmes), `feature` (Fonctionnalités), `customization` (Personnalisation), `accessibility`
+  (Accessibilité), one or more. Absent: a theme when it has a `theme` file or asks `ui.theme` only,
+  else a feature.
 
 - `platforms`: the systems it runs on, `windows`, `macos`, `linux`; absent: all three. A look made
   for one system (its window, its controls) names it: elsewhere it is shown « Windows uniquement »,
@@ -154,6 +160,7 @@ Plugins (in the navigation of the desktop apps, and Préférences › Plugins) �
       "minClient": "26.12.0",
       "permissions": ["server.read", "ui.pages", "ui.panels"],
       "platforms": ["linux"],
+      "categories": ["theme"],
       "download": "https://…/ax.ibr.example.summary-1.0.0.tbplugin",
       "sha256": "ca14daf5…"
     }
@@ -164,6 +171,10 @@ Plugins (in the navigation of the desktop apps, and Préférences › Plugins) �
 `icon`: an `https://` URL, shown in Plugins › Parcourir before installing. `plugin:pack` (and
 `plugin:repo`) put the icon of the plugin beside its archive when it is a PNG, JPEG, GIF or WebP
 (not an SVG: GitHub serves those as text, no image shows), and give its URL.
+
+Installés and Parcourir are filtered by words, by category and to the plugins of this system;
+« Actualiser » reads the repositories again (their plugins, the updates of those installed). A
+repository unreadable then keeps showing what was read before, with the error.
 
 The client downloads the archive (never the plugin) and refuses it unless its SHA-256 is the one
 of the index and it holds the id and version announced. A newer version in the repository a plugin

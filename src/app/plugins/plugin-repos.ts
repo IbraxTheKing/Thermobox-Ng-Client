@@ -75,7 +75,8 @@ export class PluginRepositoriesService {
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
-    this.repositories.update((l) => l.map((x) => (x.url === url ? { ...x, index, error } : x)));
+    // Unreadable now: what was read before stays shown, with the error
+    this.repositories.update((l) => l.map((x) => (x.url === url ? { ...x, index: index ?? (error ? x.index : null), error } : x)));
   }
 
   /** Downloads a plugin of a repository: its archive read and checked, to be accepted. */
@@ -145,6 +146,7 @@ function checkIndex(raw: unknown): RepositoryIndex {
       plugins.push({
         ...m,
         platforms: m.platforms,
+        categories: m.categories,
         download: e.download,
         sha256: e.sha256.toLowerCase(),
         icon: typeof e.icon === 'string' && /^https:\/\//.test(e.icon) ? e.icon : undefined,

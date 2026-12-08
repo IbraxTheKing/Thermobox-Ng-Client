@@ -1137,4 +1137,14 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-plugin-confirm-perms li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--tb-shape-sm); background: var(--md-surface-container, transparent); }
 .tb-plugin-confirm-perms li.tb-plugin-risky { box-shadow: inset 3px 0 0 var(--tb-heating, #e67e22); }
 .tb-plugin-platform { display: inline-flex; align-items: center; gap: 5px; color: var(--md-on-surface-variant); font-size: .8rem; font-weight: 600; }
+.tb-plugin-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.tb-plugin-kind { display: inline-flex; align-items: center; gap: 5px; color: var(--md-on-surface-variant); font-size: .8rem; font-weight: 600; }
+.tb-plugin-kind .pi, .tb-plugin-platform .pi { font-size: .75rem; }
+.tb-plugin-filters { display: grid; gap: 10px; margin: 0 0 18px; }
+.tb-plugin-filters-row { display: flex; gap: 8px; }
+.tb-plugin-search { flex: 1; min-width: 0; }
+.tb-plugin-categories { justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tb-plugin-categories > button { white-space: nowrap; }
+.tb-plugin-here { display: flex; align-items: center; gap: 10px; color: var(--md-on-surface-variant); font-size: .9rem; }
+.tb-plugin-here > span { cursor: pointer; }
 .tb-plugin-platform.tb-plugin-elsewhere { color: var(--tb-heating, #a8701c); }

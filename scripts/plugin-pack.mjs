@@ -61,6 +61,7 @@ const entry = {
   minClient: manifest.minClient,
   permissions: manifest.permissions ?? [],
   platforms: manifest.platforms,
+  categories: manifest.categories,
   download: `${base || 'https://…/'}${file}`,
   sha256,
 };
