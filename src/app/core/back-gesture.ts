@@ -38,7 +38,7 @@ export class BackGestureService {
   /** For the page being built (call from its constructor): its swipe goes back with [back]. */
   activate(back: () => void): void {
     // Android app: the back gesture of the system, from the edge (platforms/android/)
-    if (!('ontouchstart' in window) || this.nativeUi.active) return;
+    if (!('ontouchstart' in window) || this.nativeUi.systemBack) return;
     const root = this.doc.documentElement;
     let g: { x0: number; y0: number; t: number; dx: number; vx: number; mode: '?' | 'h' | 'non'; main: HTMLElement; passed: boolean } | null = null;
 

@@ -1,8 +1,13 @@
 # thermobox-native
 
-A local Capacitor plugin of the Android app (`ThermoboxNative`): native **Material 3** components
-laid over the page, in the colours of the ThermoBox theme. The page keeps everything else.
-Its side in the client: `src/platforms/android/native.ts` (only in the Android build).
+A local Capacitor plugin of the mobile apps (`ThermoboxNative`): native components laid over the
+page, in the colours of the ThermoBox theme. The page keeps everything else.
+
+- **Android**: Material 3 (`android/`, Java). Its side in the client: `src/platforms/android/native.ts`.
+- **iOS**: UIKit (`ios/Sources/ThermoboxNativePlugin`, Swift; `Package.swift` for Swift Package
+  Manager). Its side in the client: `src/platforms/ios/native.ts`. Below.
+
+## Android
 
 | Method | Component |
 | --- | --- |
@@ -26,3 +31,19 @@ and sheets.
 
 Java: `android/src/main/java/ax/ibr/thermobox/plugin/ThermoboxNativePlugin.java` (package
 `ax.ibr.thermobox.plugin`), its icons in `android/src/main/res/drawable`.
+
+## iOS
+
+| Method | Component |
+| --- | --- |
+| `configureBar`, `selectTab`, `showBar` | a real `UITabBar` at the bottom of the screen, laid over the page: Liquid Glass when built with the iOS 26 SDK and run on iOS 26 (floating capsule, lens, glass), the translucent bar before; icons as SF Symbols, badges, a selection haptic. `mode: "rail"` hides it (the page keeps its sidebar on wide screens) |
+| `confirm` | an alert (`UIAlertController`), destructive button for a deletion |
+| `menu` | an action sheet (a popover on iPad), the current choice marked ✓ |
+| `snackbar` | a capsule of glass (`UIGlassEffect` on iOS 26) at the top, announced to VoiceOver |
+| `systemAccent`, `configureFab`, `expandFab`, `enableBack` | answered without effect (Android only) |
+
+Events: `tab` (`{ id, repeated }`), `size` (`{ height, visible }`: room taken by the bar, points =
+CSS px).
+
+`npx cap sync ios` registers it in `ios/App/CapApp-SPM/Package.swift`; build with Xcode 26 for
+Liquid Glass.

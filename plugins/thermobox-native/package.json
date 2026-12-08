@@ -2,10 +2,18 @@
   "name": "thermobox-native",
   "version": "0.0.0",
   "private": true,
-  "description": "Native components of Thermobox for the Android app: Material 3 navigation bar and action button, snackbars, dialogs.",
+  "description": "Native components of Thermobox: Material 3 on Android (navigation bar, action button, snackbars, dialogs), UIKit on iOS (Liquid Glass tab bar, alerts, action sheets).",
   "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
     "android": {
       "src": "android"
     }
-  }
+  },
+  "files": [
+    "android",
+    "ios",
+    "Package.swift"
+  ]
 }
