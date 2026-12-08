@@ -25,11 +25,13 @@
   }
 
   <!-- The groups of the page, to show one only (« Tout »: all of them); the settings window of macOS has its tabs instead -->
-  @if (sections().length > 1 && !desktop.settingsWindow) {
+  @if (sections().length > 1 && !desktop.settingsWindow && !nav.hosted()) {
     <div class="tb-segmented tb-pref-sections" role="tablist" i18n-aria-label aria-label="Sections des préférences">
-      <button type="button" role="tab" [class.tb-seg-on]="section() === 'all'" [attr.aria-selected]="section() === 'all'" (click)="showSection('all')">
-        <i class="pi pi-th-large"></i><ng-container i18n>Tout</ng-container>
-      </button>
+      @if (!pages) {
+        <button type="button" role="tab" [class.tb-seg-on]="section() === 'all'" [attr.aria-selected]="section() === 'all'" (click)="showSection('all')">
+          <i class="pi pi-th-large"></i><ng-container i18n>Tout</ng-container>
+        </button>
+      }
       @for (s of sections(); track s.id) {
         <button type="button" role="tab" [attr.aria-controls]="s.id" [class.tb-seg-on]="section() === s.id" [attr.aria-selected]="section() === s.id" (click)="showSection(s.id)">
           <i class="pi {{ s.icon }}"></i>{{ s.label }}

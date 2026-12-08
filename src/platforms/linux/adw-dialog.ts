@@ -14,6 +14,8 @@ import {
 } from '@angular/core';
 
 import { AdwDialogKind, AdwDialogsService } from './adw-dialogs';
+import { adwComboRows } from './adw-combo';
+import { PreferenceSectionsService } from '../../app/core/preference-sections';
 import { AboutPage } from '../../app/pages/about/about';
 import { PreferencesPage } from '../../app/pages/preferences/preferences';
 
@@ -24,8 +26,9 @@ const CLOSING = 200;
  * The Linux app: the dialogs of libadwaita over the window, their own header bar.
  *
  * - Préférences: an AdwPreferencesDialog (the preferences of Fichiers, of Paramètres…). The search
- *   button at the start, the title in the middle, the round close button at the end; the groups of
- *   the page, their title above their boxed list. The search (the button, Ctrl+F, or typing) keeps
+ *   button at the start, its pages in the middle (AdwViewSwitcher: Général, Apparence, Avancé;
+ *   TARGET.traits.preferencePages), the round close button at the end; the groups of the page,
+ *   their title above their boxed list; a choice of three or more an AdwComboRow (adw-combo.ts). The search (the button, Ctrl+F, or typing) keeps
  *   the rows whose title or description match, and the groups that still have one; « Aucun
  *   résultat » otherwise. Escape closes the search, then the dialog.
  * - À propos: an AdwAboutDialog: no title, the logo, the name and the version in the middle, then
@@ -119,6 +122,16 @@ const CLOSING = 200;
                 />
               </label>
               <h2 id="tb-adw-title" class="tb-adw-visually-hidden">{{ title() }}</h2>
+            } @else if (kind === 'preferences' && nav.sections().length > 1) {
+              <!-- AdwPreferencesDialog with pages: their switcher in the middle (AdwViewSwitcher, wide) -->
+              <h2 id="tb-adw-title" class="tb-adw-visually-hidden">{{ title() }}</h2>
+              <nav class="tb-adw-switcher" role="tablist" [attr.aria-label]="title()">
+                @for (p of nav.sections(); track p.id) {
+                  <button type="button" role="tab" class="tb-adw-switcher-btn" [class.tb-adw-on]="nav.current() === p.id" [attr.aria-selected]="nav.current() === p.id" (click)="page(p.id)">
+                    <i class="pi {{ p.icon }}" aria-hidden="true"></i><span>{{ p.label }}</span>
+                  </button>
+                }
+              </nav>
             } @else {
               <!-- AdwAboutDialog has no title of its own: its name is in the middle of it -->
               <h2
@@ -196,6 +209,8 @@ const CLOSING = 200;
 })
 export class TbAdwDialog {
   protected readonly dialogs = inject(AdwDialogsService);
+  /** The pages of Préférences, shown in the header bar (the page hides its own switcher). */
+  protected readonly nav = inject(PreferenceSectionsService);
   private readonly doc = inject(DOCUMENT);
   private readonly injector = inject(Injector);
 
@@ -231,6 +246,14 @@ export class TbAdwDialog {
     effect(() => {
       const q = this.query();
       if (this.shown() === 'preferences') untracked(() => this.filter(q));
+    });
+    effect(() => this.nav.hosted.set(this.shown() === 'preferences'));
+    // The choices of three or more of Préférences as AdwComboRow (adw-combo.ts)
+    let stopCombos: (() => void) | null = null;
+    effect(() => {
+      const body = this.shown() === 'preferences' ? this.body()?.nativeElement : undefined;
+      stopCombos?.();
+      stopCombos = body ? adwComboRows(body, this.box()!.nativeElement) : null;
     });
     // A click on the scrim (pressed and released on it) closes, as AdwDialog
     this.doc.addEventListener('click', (e) => {
@@ -271,6 +294,12 @@ export class TbAdwDialog {
       this.closing.set(false);
       if (this.before?.isConnected) this.before.focus({ preventScroll: true });
     }, CLOSING);
+  }
+
+  /** Another page of Préférences, from its top. */
+  protected page(id: string): void {
+    this.nav.current.set(id);
+    this.body()?.nativeElement.scrollTo({ top: 0 });
   }
 
   protected toggleSearch(): void {

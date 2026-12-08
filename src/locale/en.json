@@ -5187,6 +5187,14 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} En ce moment : dessinée par la carte graphique.",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Right now: drawn by the graphics card."
   },
+  "8277726543076335173": {
+    "fr": "Général",
+    "en": "General"
+  },
+  "3005704436571994766": {
+    "fr": "Avancé",
+    "en": "Advanced"
+  },
   "4400564979333262351": {
     "fr": "Nouvelle version du client",
     "en": "New client version"

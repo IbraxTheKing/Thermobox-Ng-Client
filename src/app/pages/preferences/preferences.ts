@@ -23,14 +23,7 @@ import { ClientUpdateService } from '../../core/client-update';
 import { TbAppUpdateRow } from '../../ui/app-update';
 import { ToastService } from '../../core/messages';
 import { TARGET } from '../../../platforms/current';
-
-/** A group of the page that can be shown alone: its section, its heading. */
-interface Section {
-  /** The id of its heading (tb-pref-look…). */
-  id: string;
-  label: string;
-  icon: string;
-}
+import { PreferenceSection, PreferenceSectionsService } from '../../core/preference-sections';
 
 /** The icons of the groups (the platform's own: pi-cog unless named here). */
 const SECTION_ICONS: Record<string, string> = {
@@ -154,31 +147,36 @@ export class PreferencesPage {
 
   private readonly narrow = viewChild<ElementRef<HTMLElement>>('narrow');
   private readonly route = inject(ActivatedRoute, { optional: true });
-  /** The groups of the page (those with settings of their own: « Divers » from the login page has none). */
-  protected readonly sections = signal<Section[]>([]);
-  /** The one shown alone, 'all': every group (?section=tb-pref-look opens on one). */
-  protected readonly section = signal<string>(this.route?.snapshot.queryParamMap.get('section') ?? 'all');
+  /** The sections, shared with the window around the page (the header bar of the Linux dialog). */
+  protected readonly nav = inject(PreferenceSectionsService);
+  /** In pages (GNOME: AdwPreferencesDialog), or a button per group with « Tout ». */
+  protected readonly pages = TARGET.traits.preferencePages;
+  protected readonly sections = this.nav.sections;
+  protected readonly section = this.nav.current;
 
   constructor() {
+    // ?section=tb-pref-look opens on one; with pages, the first (no « Tout » there)
+    const asked = this.route?.snapshot.queryParamMap.get('section');
+    this.section.set(asked ?? (this.pages ? this.pages[0].id : 'all'));
     // The groups come from the page and from the platform (TARGET.preferenceGroups), some only
     // when they apply (Notifications, Mises à jour): read from the page, again when one comes or goes
     afterNextRender(() => {
       const page = this.narrow()?.nativeElement;
       if (!page) return;
       const scan = () => {
-        const found = this.groups(page)
-          .filter((g) => g.querySelector('.tb-pref'))
-          .map((g): Section => {
-            const id = g.getAttribute('aria-labelledby')!;
-            return { id, label: page.querySelector(`#${id}`)?.textContent?.trim() ?? id, icon: SECTION_ICONS[id] ?? 'pi-cog' };
-          });
+        const found = this.found(page);
         if (found.map((x) => x.id + x.label).join() !== this.sections().map((x) => x.id + x.label).join()) this.sections.set(found);
+        // A page or a group that is no longer there: the first one
+        if (this.pages && !found.some((x) => x.id === this.section()) && found.length) this.section.set(found[0].id);
         this.apply(page);
       };
       const watch = new MutationObserver(scan);
       watch.observe(page, { childList: true, subtree: true });
       scan();
-      this.destroyRef.onDestroy(() => watch.disconnect());
+      this.destroyRef.onDestroy(() => {
+        watch.disconnect();
+        this.sections.set([]);
+      });
     });
     effect(() => {
       this.section();
@@ -194,12 +192,30 @@ export class PreferencesPage {
     return [...page.querySelectorAll<HTMLElement>('.tb-pref-group[aria-labelledby]')];
   }
 
-  /** Hides the groups of the other sections (a group without settings of its own stays under each). */
+  /** The groups with settings of their own (« Divers » from the login page has none), or the pages holding one. */
+  private found(page: HTMLElement): PreferenceSection[] {
+    const ids = this.groups(page)
+      .filter((g) => g.querySelector('.tb-pref'))
+      .map((g) => g.getAttribute('aria-labelledby')!);
+    if (this.pages) return this.pages.filter((p) => ids.some((id) => this.pageOf(id) === p.id)).map(({ id, label, icon }) => ({ id, label, icon }));
+    return ids.map((id) => ({ id, label: page.querySelector(`#${id}`)?.textContent?.trim() ?? id, icon: SECTION_ICONS[id] ?? 'pi-cog' }));
+  }
+
+  /** The page of a group: the one naming it, else the one taking the others ('*'). */
+  private pageOf(group: string): string | null {
+    const pages = this.pages ?? [];
+    return (pages.find((p) => p.groups.includes(group)) ?? pages.find((p) => p.groups.includes('*')))?.id ?? null;
+  }
+
+  /** Hides the groups of the other sections (a group without settings of its own stays under each, but with pages). */
   private apply(page: HTMLElement): void {
     const id = this.section();
     const known = id === 'all' || this.sections().some((s) => s.id === id);
     for (const g of this.groups(page)) {
-      const away = known && id !== 'all' && g.getAttribute('aria-labelledby') !== id && !!g.querySelector('.tb-pref');
+      const group = g.getAttribute('aria-labelledby')!;
+      const away = this.pages
+        ? known && this.pageOf(group) !== id
+        : known && id !== 'all' && group !== id && !!g.querySelector('.tb-pref');
       g.classList.toggle('tb-pref-away', away);
     }
   }
