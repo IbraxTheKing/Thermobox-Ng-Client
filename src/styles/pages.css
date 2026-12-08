@@ -961,3 +961,6 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
     .tb-audit-facts { grid-template-columns: minmax(0, 1fr); }
     .tb-audit-facts dd { margin-bottom: 4px; }
 }
+
+/* A sentence under the heading of a group (Préférences › Rendu) */
+.tb-pref-group .tb-pref-intro { margin: -4px 0 10px; font-size: .88rem; }

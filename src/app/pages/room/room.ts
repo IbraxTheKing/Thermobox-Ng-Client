@@ -584,7 +584,8 @@ export class RoomPage implements OnDestroy {
    */
   private movePhoto(change: () => void): void {
     const root = document.documentElement;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset['motion'] === 'off';
+    // (the motion chosen: html[data-motion], PreferencesService)
+    const still = root.dataset['motion'] !== 'on';
     const reading = () => this.host.querySelector<HTMLElement>('.tb-hero > :first-child');
     const photo = () => this.host.querySelector<HTMLElement>('.tb-hero > .tb-photo');
     const before = reading()?.getBoundingClientRect();
