@@ -39,6 +39,34 @@
       </button>
     </div>
 
+    <!-- Installés, Parcourir: words, a category, this system only; the repositories read again -->
+    @if (tab() !== 'repositories') {
+      <div class="tb-plugin-filters">
+        <div class="tb-plugin-filters-row">
+          <input class="tb-input tb-plugin-search" type="search" i18n-placeholder placeholder="Rechercher un plugin…" autocomplete="off"
+                 i18n-aria-label aria-label="Rechercher un plugin" [value]="query()" (input)="query.set($any($event.target).value)" />
+          <button type="button" class="tb-btn tb-tonal" [class.tb-busy]="busy() === 'reload'" [disabled]="busy() === 'reload'"
+                  i18n-title title="Recharger la liste des plugins des dépôts et leurs mises à jour" (click)="reload()">
+            <i class="pi pi-refresh"></i><ng-container i18n>Actualiser</ng-container>
+          </button>
+        </div>
+        <div class="tb-segmented tb-plugin-categories" role="radiogroup" i18n-aria-label aria-label="Catégorie">
+          <button type="button" role="radio" [class.tb-seg-on]="category() === 'all'" [attr.aria-checked]="category() === 'all'" (click)="category.set('all')">
+            <i class="pi pi-th-large"></i><ng-container i18n>Tous</ng-container>
+          </button>
+          @for (c of categories; track c) {
+            <button type="button" role="radio" [class.tb-seg-on]="category() === c" [attr.aria-checked]="category() === c" (click)="category.set(c)">
+              <i class="pi {{ categoryLabel(c).icon }}"></i>{{ categoryLabel(c).label }}
+            </button>
+          }
+        </div>
+        <div class="tb-plugin-here">
+          <tb-switch [checked]="hereOnly()" (checkedChange)="hereOnly.set($event)" [label]="'Seulement ceux qui fonctionnent sur ce système' | tr" />
+          <span i18n (click)="hereOnly.set(!hereOnly())">Seulement ceux qui fonctionnent sur ce système</span>
+        </div>
+      </div>
+    }
+
     @switch (tab()) {
       @case ('installed') {
         @let list = host.installed();
@@ -51,7 +79,10 @@
             <span i18n>Parcourez les dépôts, ou installez une archive .tbplugin.</span>
           </div>
         }
-        @for (p of list ?? []; track p.manifest.id) {
+        @if (list?.length && !shownInstalled().length) {
+          <ng-container *ngTemplateOutlet="noMatch" />
+        }
+        @for (p of shownInstalled(); track p.manifest.id) {
           <article class="tb-card tb-plugin-card" [class.tb-plugin-off]="!p.enabled">
             <div class="tb-plugin-card-head">
               @if (iconOf(p); as src) {
@@ -64,11 +95,14 @@
                 <span class="tb-muted">
                   @if (p.manifest.author) { {{ p.manifest.author }} · }{{ sourceLabel(p.source) }}
                 </span>
-                @if (platforms(p.manifest.platforms); as only) {
-                  <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(p.manifest)"><i class="pi pi-desktop"></i>{{ only }}
-                    @if (!host.runsHere(p.manifest)) { · {{ 'pas sur ce système' | tr }} }
-                  </span>
-                }
+                <span class="tb-plugin-meta">
+                  <ng-container *ngTemplateOutlet="kinds; context: { $implicit: p.manifest }" />
+                  @if (platforms(p.manifest.platforms); as only) {
+                    <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(p.manifest)"><i class="pi pi-desktop"></i>{{ only }}
+                      @if (!host.runsHere(p.manifest)) { · {{ 'pas sur ce système' | tr }} }
+                    </span>
+                  }
+                </span>
               </div>
               <tb-switch [checked]="p.enabled" (checkedChange)="toggle(p, $event)" [label]="p.enabled ? ('Désactiver' | tr) : ('Activer' | tr)" />
             </div>
@@ -112,21 +146,26 @@
       }
 
       @case ('browse') {
-        @for (r of repos.repositories(); track r.url) {
+        @if (filtering() && !hasBrowseMatch()) {
+          <ng-container *ngTemplateOutlet="noMatch" />
+        }
+        @for (shown of shownRepositories(); track shown.repo.url) {
+          @let r = shown.repo;
           <section class="tb-section">
             <h2 class="tb-section-title">
               <span class="tb-section-icon"><i class="pi" [class.pi-verified]="r.official" [class.pi-database]="!r.official"></i></span>
               {{ r.index?.name ?? (r.official ? ('Dépôt officiel' | tr) : r.url) }}
-              @if (r.index) { <span class="tb-section-meta">{{ r.index.plugins.length }}</span> }
+              @if (r.index) { <span class="tb-section-meta">{{ filtering() ? shown.plugins.length + ' / ' + r.index.plugins.length : r.index.plugins.length }}</span> }
             </h2>
             @if (r.error) {
               <p class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> {{ r.error }}</p>
-            } @else if (!r.index) {
+            }
+            @if (!r.index && !r.error) {
               <p i18n class="tb-muted">Lecture du dépôt…</p>
-            } @else if (!r.index.plugins.length) {
+            } @else if (r.index && !r.index.plugins.length) {
               <p i18n class="tb-muted">Ce dépôt ne propose aucun plugin pour l'instant.</p>
             }
-            @for (e of r.index?.plugins ?? []; track e.id) {
+            @for (e of shown.plugins; track e.id) {
               <article class="tb-card tb-plugin-card">
                 <div class="tb-plugin-card-head">
                   @if (e.icon) {
@@ -137,9 +176,12 @@
                   <div class="tb-plugin-card-text">
                     <strong>{{ e.name }} <span class="tb-muted">{{ e.version }}</span></strong>
                     @if (e.author) { <span class="tb-muted">{{ e.author }}</span> }
-                    @if (platforms(e.platforms); as only) {
-                      <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(e)"><i class="pi pi-desktop"></i>{{ only }}</span>
-                    }
+                    <span class="tb-plugin-meta">
+                      <ng-container *ngTemplateOutlet="kinds; context: { $implicit: e }" />
+                      @if (platforms(e.platforms); as only) {
+                        <span class="tb-plugin-platform" [class.tb-plugin-elsewhere]="!host.runsHere(e)"><i class="pi pi-desktop"></i>{{ only }}</span>
+                      }
+                    </span>
                   </div>
                   @if (installedVersion(e.id); as v) {
                     @if (newer(e)) {
@@ -239,3 +281,19 @@
     </div>
   }
 </tb-sheet>
+
+<!-- What a plugin is: its categories -->
+<ng-template #kinds let-m>
+  @for (c of categoriesOf(m); track c) {
+    <span class="tb-plugin-kind"><i class="pi {{ categoryLabel(c).icon }}"></i>{{ categoryLabel(c).one }}</span>
+  }
+</ng-template>
+
+<!-- Filters keeping none -->
+<ng-template #noMatch>
+  <div class="tb-empty">
+    <span class="tb-empty-icon"><i class="pi pi-filter-slash"></i></span>
+    <strong i18n>Aucun plugin ne correspond</strong>
+    <button i18n type="button" class="tb-btn tb-flat" (click)="clearFilters()"><i class="pi pi-times"></i>Effacer les filtres</button>
+  </div>
+</ng-template>
