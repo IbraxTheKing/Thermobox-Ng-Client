@@ -930,3 +930,17 @@ html.tb-pull-page { overscroll-behavior-y: auto; }
 :root[data-desktop="linux"] .tb-adw-popover-item:hover, :root[data-desktop="linux"] .tb-adw-popover-item:focus-visible { background: var(--lx-flat-hover); outline: none; }
 :root[data-desktop="linux"] .tb-adw-popover-item:disabled { opacity: .5; }
 :root[data-desktop="linux"] .tb-adw-popover-item svg { flex: none; width: 16px; height: 16px; }
+/*
+ * What WebKitGTK paints again at every frame of an animation (measured in the app: twice as many
+ * frames when a card moves, a page slides, or the snow falls, drawing with the processor):
+ * - no blur behind surfaces anywhere: libadwaita has none, and each frame recomputed it;
+ * - the decorations of the holidays: fewer, falling straight (no sway, no outline), as they
+ *   cross everything behind the cards;
+ * - the page of login: its background no longer drifts (the whole window painted again).
+ */
+:root[data-desktop="linux"] *,
+:root[data-desktop="linux"] *::before,
+:root[data-desktop="linux"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-desktop="linux"] .tb-season-p:nth-child(n + 9) { display: none; }
+:root[data-desktop="linux"] .tb-season-p > svg { animation: none !important; filter: none !important; }
+:root[data-desktop="linux"] .tb-public { animation: none; }
