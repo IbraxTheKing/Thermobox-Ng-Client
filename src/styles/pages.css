@@ -980,3 +980,19 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-who-rows .tb-muted { font-size: .85rem; }
 .tb-who-members { font-size: .85rem; overflow-wrap: anywhere; }
 .tb-access-wait { padding: 24px 0; text-align: center; }
+/* ---------------------------------------------------------------- Préférences: one section at a time */
+
+.tb-segmented.tb-pref-sections {
+    display: flex;
+    max-width: 100%;
+    margin: 0 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.tb-pref-sections::-webkit-scrollbar { display: none; }
+.tb-pref-sections > button { flex: none; gap: 8px; white-space: nowrap; }
+.tb-pref-group.tb-pref-away { display: none; }
+/* The search of the Linux dialog looks in every group */
+.tb-adw-searching .tb-pref-sections { display: none; }
+.tb-adw-searching .tb-pref-group.tb-pref-away:not([hidden]) { display: block; }

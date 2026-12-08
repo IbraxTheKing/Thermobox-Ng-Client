@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, booleanAttribute, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { DatePipe, NgComponentOutlet, NgTemplateOutlet, Location } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/auth';
 import { KeyboardService } from '../../core/keyboard';
@@ -23,6 +23,25 @@ import { ClientUpdateService } from '../../core/client-update';
 import { TbAppUpdateRow } from '../../ui/app-update';
 import { ToastService } from '../../core/messages';
 import { TARGET } from '../../../platforms/current';
+
+/** A group of the page that can be shown alone: its section, its heading. */
+interface Section {
+  /** The id of its heading (tb-pref-look…). */
+  id: string;
+  label: string;
+  icon: string;
+}
+
+/** The icons of the groups (the platform's own: pi-cog unless named here). */
+const SECTION_ICONS: Record<string, string> = {
+  'tb-pref-look': 'pi-palette',
+  'tb-pref-linux': 'pi-window-maximize',
+  'tb-pref-render': 'pi-bolt',
+  'tb-pref-tools': 'pi-wrench',
+  'tb-pref-notify': 'pi-bell',
+  'tb-pref-updates': 'pi-download',
+  'tb-pref-misc': 'pi-ellipsis-h',
+};
 
 /**
  * Preferences (preferences.xhtml): theme, colours following the state, unit, keyboard shortcuts
@@ -130,6 +149,71 @@ export class PreferencesPage {
 
 
   private readonly toasts = inject(ToastService);
+
+  // ---------------------------------------------------------------- sections
+
+  private readonly narrow = viewChild<ElementRef<HTMLElement>>('narrow');
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  /** The groups of the page (those with settings of their own: « Divers » from the login page has none). */
+  protected readonly sections = signal<Section[]>([]);
+  /** The one shown alone, 'all': every group (?section=tb-pref-look opens on one). */
+  protected readonly section = signal<string>(this.route?.snapshot.queryParamMap.get('section') ?? 'all');
+
+  constructor() {
+    // The groups come from the page and from the platform (TARGET.preferenceGroups), some only
+    // when they apply (Notifications, Mises à jour): read from the page, again when one comes or goes
+    afterNextRender(() => {
+      const page = this.narrow()?.nativeElement;
+      if (!page) return;
+      const scan = () => {
+        const found = this.groups(page)
+          .filter((g) => g.querySelector('.tb-pref'))
+          .map((g): Section => {
+            const id = g.getAttribute('aria-labelledby')!;
+            return { id, label: page.querySelector(`#${id}`)?.textContent?.trim() ?? id, icon: SECTION_ICONS[id] ?? 'pi-cog' };
+          });
+        if (found.map((x) => x.id + x.label).join() !== this.sections().map((x) => x.id + x.label).join()) this.sections.set(found);
+        this.apply(page);
+      };
+      const watch = new MutationObserver(scan);
+      watch.observe(page, { childList: true, subtree: true });
+      scan();
+      this.destroyRef.onDestroy(() => watch.disconnect());
+    });
+    effect(() => {
+      this.section();
+      this.sections();
+      const page = this.narrow()?.nativeElement;
+      if (page) this.apply(page);
+    });
+  }
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  private groups(page: HTMLElement): HTMLElement[] {
+    return [...page.querySelectorAll<HTMLElement>('.tb-pref-group[aria-labelledby]')];
+  }
+
+  /** Hides the groups of the other sections (a group without settings of its own stays under each). */
+  private apply(page: HTMLElement): void {
+    const id = this.section();
+    const known = id === 'all' || this.sections().some((s) => s.id === id);
+    for (const g of this.groups(page)) {
+      const away = known && id !== 'all' && g.getAttribute('aria-labelledby') !== id && !!g.querySelector('.tb-pref');
+      g.classList.toggle('tb-pref-away', away);
+    }
+  }
+
+  protected showSection(id: string): void {
+    this.section.set(id);
+    // The address keeps it (the page opened again, sent), not in the dialog of the Linux app
+    if (!this.dialog() && this.route) {
+      void this.router.navigate([], { relativeTo: this.route, queryParams: { section: id === 'all' ? null : id }, queryParamsHandling: 'merge', replaceUrl: true });
+    }
+    const top = this.narrow()?.nativeElement.closest('.tb-adw-body');
+    if (top) top.scrollTop = 0;
+    else scrollTo({ top: 0 });
+  }
 
   protected async testNotification(): Promise<void> {
     if (!(await this.notifications.test())) this.toasts.error($localize`Les notifications sont bloquées pour Thermobox dans les réglages du système.`);
