@@ -964,6 +964,24 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 
 /* A sentence under the heading of a group (Préférences › Rendu) */
 .tb-pref-group .tb-pref-intro { margin: -4px 0 10px; font-size: .88rem; }
+/* ---------------------------------------------------------------- who sees an element (element-admin.ts) */
+
+.tb-who { display: grid; gap: 18px; }
+.tb-who h3 { margin: 0 0 6px; font-size: .95rem; }
+.tb-who p { margin: 0 0 8px; }
+.tb-who-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-who-list .tb-chip { height: 30px; padding: 0 10px; gap: 6px; cursor: default; }
+.tb-who-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tb-who-rows li {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--tb-glass-line);
+    border-radius: var(--tb-shape-sm);
+}
+.tb-who-rows .tb-muted { font-size: .85rem; }
+.tb-who-members { font-size: .85rem; overflow-wrap: anywhere; }
+.tb-access-wait { padding: 24px 0; text-align: center; }
 /* ---------------------------------------------------------------- Gérer, compact (Web, Linux app)
    Every row the same height, one line per cell: the tags beside the name, the place below it cut
    with « … », the accesses and groups on one line. Tables only (wider than 840 px). */

@@ -32,6 +32,7 @@ import { TbPhotoImg } from '../../ui/photo';
 import { ShownCount, TbMore } from '../../ui/more';
 import { TbDial } from '../../ui/dial';
 import { TrPipe } from '../../ui/tr.pipe';
+import { TbElementAdmin } from './element-admin';
 import { TbDeviceView } from './device-view';
 import { TbRoomCard } from '../dashboard/room-card';
 import { RoomSummary } from '../dashboard/summary';
@@ -51,7 +52,7 @@ const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
  */
 @Component({
   selector: 'tb-room-page',
-  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView, TbRoomCard],
+  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView, TbRoomCard, TbElementAdmin],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './room.html',
 })
@@ -402,7 +403,7 @@ export class RoomPage implements OnDestroy {
     return this.hierarchy.detail(id, quiet);
   }
 
-  /** The box was renamed or moved (device-view.ts): read again. */
+  /** Renamed or moved (device-view.ts, element-admin.ts): read again. */
   protected reload(): void {
     const id = this.detail()?.element.id;
     if (id != null) void this.refresh(id, true);

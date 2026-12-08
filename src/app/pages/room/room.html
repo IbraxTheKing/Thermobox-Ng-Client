@@ -32,6 +32,10 @@
       <h1 data-vt="room-name" [attr.data-vt-id]="e.id">{{ e.name }}</h1>
     </div>
     <div class="tb-head-actions">
+      @if (auth.admin()) {
+        <!-- ADMIN: rename, move, who sees it (element-admin.ts) -->
+        <tb-element-admin [detail]="d" (changed)="reload()" />
+      }
       @if (isRoom()) {
         <button type="button" class="tb-btn tb-icon tb-flat tb-fav" [class.tb-fav-on]="e.favorite" [attr.aria-pressed]="e.favorite"
                 [title]="e.favorite ? ('Retirer des favoris' | tr) : ('Ajouter aux favoris' | tr)" (click)="toggleFavorite()">
