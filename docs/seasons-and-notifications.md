@@ -11,7 +11,7 @@ Halloween (25 Oct – 1 Nov), Christmas (1–26 Dec). On those days, in the « M
   `TbSeasonDecor`, `src/styles/seasons.css`), still when the system asks for less motion;
 - « Maison » greets (« Joyeux Noël »), the logo of the side bar wears the colours.
 
-Nothing changes in the « Panneau de configuration » style. Préférences › Thèmes de saison turns it
+Nothing changes in the Pro mode. Préférences › Thèmes de saison turns it
 off. `SeasonService` checks again at midnight and when the app comes back; `?season=christmas` in
 the address shows one at once (preview).
 

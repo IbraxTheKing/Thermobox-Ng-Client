@@ -33,7 +33,8 @@ import { ShownCount, TbMore } from '../../ui/more';
 import { TbDial } from '../../ui/dial';
 import { TrPipe } from '../../ui/tr.pipe';
 import { TbDeviceView } from './device-view';
-import { TbSpark } from '../../ui/spark';
+import { TbRoomCard } from '../dashboard/room-card';
+import { RoomSummary } from '../dashboard/summary';
 
 /** One colour per box or room, defined by the theme (light and dark differ). */
 const PALETTE = Array.from({ length: 8 }, (_, i) => `--tb-series-${i + 1}`);
@@ -50,7 +51,7 @@ const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
  */
 @Component({
   selector: 'tb-room-page',
-  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbSpark, TbDeviceView],
+  imports: [TrPipe, RouterLink, NgTemplateOutlet, TbStepper, TbSwitch, TbWatch, TbChart, TbPhotoImg, TbDial, TbMore, TbDeviceView, TbRoomCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './room.html',
 })
@@ -102,16 +103,37 @@ export class RoomPage implements OnDestroy {
       g.all.push(s);
       groups.set(k, g);
     }
+    // The order of the floors arranged in the overview (Préférences), then by name
+    const order = this.prefs.floorOrder();
+    const rank = (k: string) => (order.includes(k) ? order.indexOf(k) : Infinity);
     const ordered = [...groups.values()].sort(
-      (a, b) => Number(a.name != null) - Number(b.name != null) || (a.name ?? '').localeCompare(b.name ?? '', 'fr', { numeric: true }),
+      (a, b) =>
+        Number(a.name != null) - Number(b.name != null) ||
+        rank(a.key) - rank(b.key) ||
+        (a.name ?? '').localeCompare(b.name ?? '', 'fr', { numeric: true }),
     );
     let left = this.shownRooms.count();
-    const out: { key: string; name: string | null; total: number; rooms: Node[] }[] = [];
+    const out: { key: string; name: string | null; total: number; rooms: Node[]; cards: RoomSummary[] }[] = [];
+    const trends = this.roomTrends();
+    const byId = this.store.byId();
+    // As the cards of the overview: the room as the tree knows it (favorite, photo), its state, its curve
+    const card = (s: Node): RoomSummary => {
+      const room = byId.get(s.id) ?? s;
+      const setpoint = room.setpoint?.value ?? null;
+      return {
+        room,
+        path: this.store.pathText(room.id),
+        building: this.store.buildingOf(room.id),
+        state: stateOf(room.temperature, setpoint),
+        delta: room.temperature != null && setpoint != null ? room.temperature - setpoint : null,
+        trend: trends.has(room.id) ? trends.get(room.id) : undefined,
+      };
+    };
     for (const g of ordered) {
       if (left <= 0) break;
       const rooms = [...g.all].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', 'fr', { numeric: true })).slice(0, left);
       left -= rooms.length;
-      out.push({ key: g.key, name: g.name, total: g.all.length, rooms });
+      out.push({ key: g.key, name: g.name, total: g.all.length, rooms, cards: rooms.map(card) });
     }
     return out;
   });
@@ -395,6 +417,21 @@ export class RoomPage implements OnDestroy {
   }
 
   // ---------------------------------------------------------------- favourite
+
+  /** The star of a room card of the building or the floor. */
+  protected async toggleRoomFavorite(id: number): Promise<void> {
+    const n = this.store.byId().get(id);
+    if (!n) return;
+    const favorite = !n.favorite;
+    this.store.replace({ ...n, favorite });
+    this.platform.vibrate();
+    try {
+      await firstValueFrom(favorite ? this.favorites.add(id) : this.favorites.remove(id));
+    } catch (e) {
+      this.store.replace({ ...n, favorite: !favorite });
+      this.toasts.error('Impossible de modifier les favoris', errorMessage(e));
+    }
+  }
 
   protected async toggleFavorite(): Promise<void> {
     const d = this.detail();
