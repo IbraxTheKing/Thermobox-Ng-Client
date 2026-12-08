@@ -69,5 +69,19 @@ export const TARGET: PlatformTarget = {
   preferenceGroups: [TbLinuxPreferences, TbLinuxRenderPreferences],
   // The cards move in about half the time: WebKitGTK paints each frame of a move (a room put in the
   // favourites crossed the page slowly)
-  traits: { ...WEB_TRAITS, overlayPane: true, chartsAnimate: false, flipPace: 0.55 },
+  traits: {
+    ...WEB_TRAITS,
+    overlayPane: true,
+    chartsAnimate: false,
+    flipPace: 0.55,
+    // Préférences as the AdwPreferencesDialog of GNOME apps: pages in the header bar (adw-dialog.ts)
+    // (a getter: read once the language is loaded)
+    get preferencePages() {
+      return [
+        { id: 'general', label: $localize`Général`, icon: 'pi-cog', groups: ['tb-pref-tools', 'tb-pref-notify', 'tb-pref-updates', 'tb-pref-misc', '*'] },
+        { id: 'appearance', label: $localize`Apparence`, icon: 'pi-palette', groups: ['tb-pref-look'] },
+        { id: 'advanced', label: $localize`Avancé`, icon: 'pi-sliders-h', groups: ['tb-pref-linux', 'tb-pref-render'] },
+      ];
+    },
+  },
 };

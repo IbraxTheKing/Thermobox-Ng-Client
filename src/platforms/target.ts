@@ -41,6 +41,18 @@ export interface PlatformTarget {
   readonly traits: PlatformTraits;
 }
 
+/**
+ * A page of Préférences where the system groups its settings in pages (AdwPreferencesDialog of
+ * GNOME): the groups it holds, by the id of their heading (tb-pref-look…); '*' takes those no
+ * other page names.
+ */
+export interface PreferencePage {
+  readonly id: string;
+  readonly label: string;
+  readonly icon: string;
+  readonly groups: readonly string[];
+}
+
 export interface PlatformTraits {
   /** The settings are in the menu bar of the system, in a window of their own (macOS). */
   readonly settingsInMenu: boolean;
@@ -62,6 +74,8 @@ export interface PlatformTraits {
    * each frame costs more (WebKitGTK).
    */
   readonly flipPace: number;
+  /** Préférences in pages (GNOME); null: a button per group, and « Tout ». */
+  readonly preferencePages: readonly PreferencePage[] | null;
 }
 
 /** The traits of the web, that the platforms change where they differ. */
@@ -73,4 +87,5 @@ export const WEB_TRAITS: PlatformTraits = {
   chartFont: null,
   guideTip: false,
   flipPace: 1,
+  preferencePages: null,
 };
