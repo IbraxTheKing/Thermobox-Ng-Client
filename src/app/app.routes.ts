@@ -73,6 +73,8 @@ export const routes: Routes = [
       },
       // The updates are a tab of the Serveur page
       { path: 'updates', redirectTo: () => inject(Router).parseUrl('/app/server?tab=updates') },
+      { path: 'plugins', title: $localize`Plugins`, loadComponent: () => import('./pages/plugins/plugins').then((m) => m.PluginsPage) },
+      { path: 'plugin/:plugin/:page', title: $localize`Plugin`, loadComponent: () => import('./plugins/plugin-view').then((m) => m.PluginPage) },
       { path: 'profile', title: $localize`Mon profil`, loadComponent: () => import('./pages/profile/profile').then((m) => m.ProfilePage) },
       { path: 'about', title: $localize`À propos`, canActivate: [pageDialogGuard], loadComponent: () => import('./pages/about/about').then((m) => m.AboutPage) },
       { path: 'more', title: $localize`Plus`, loadComponent: () => import('./pages/more/more').then((m) => m.MorePage) },

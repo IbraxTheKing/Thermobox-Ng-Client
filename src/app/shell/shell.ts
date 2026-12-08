@@ -36,6 +36,7 @@ import { TreeStore } from '../services/tree.store';
 import { TbAccounts } from '../ui/accounts';
 import { TbServerLogo } from '../ui/server-logo';
 import { Destination, lastTab, destinationsOf, barSlots } from './destinations';
+import { PluginHostService } from '../plugins/plugin-host';
 import { TbOnboardingGuide } from '../ui/onboarding-guide';
 import { SetupService } from '../core/setup';
 import { TbSetupAssistant } from '../pages/server/setup-assistant';
@@ -99,7 +100,13 @@ export class Shell implements OnInit, OnDestroy {
 
   /** « Maison » look: the words and the short bar of a home. */
   protected readonly home = computed(() => this.prefs.style() !== 'panel');
-  protected readonly destinations = computed(() => destinationsOf(this.auth, this.home()));
+  /** Desktop apps: the plugins of this device, started for the account (plugin-host.ts). */
+  private readonly plugins = inject(PluginHostService);
+  protected readonly destinations = computed<Destination[]>(() => [
+    ...destinationsOf(this.auth, this.home()),
+    // Their pages, after those of the app
+    ...this.plugins.pages().map((p) => ({ link: `/app/plugin/${p.plugin}/${p.id}`, icon: p.icon, label: p.title })),
+  ]);
   /** Places of the bar of phones before « Plus ». */
   protected readonly inBar = computed(() => barSlots(this.home()));
   /** Some pages only fit behind the last tab: it is « Plus » rather than « Compte ». */
@@ -205,6 +212,7 @@ export class Shell implements OnInit, OnDestroy {
       this.compact.set(false);
       this.transitions.withoutTransition();
       setTimeout(() => this.measureScroll(), 50);
+      this.plugins.routeChanged(this.router.url);
     });
   }
 

@@ -46,6 +46,13 @@
     </div>
   </header>
 
+  <!-- Desktop apps: the panels of the plugins for a room, a floor, a building -->
+  @if (d.element.kind !== 'DEVICE') {
+    @for (k of [d.element.id]; track k) {
+      <tb-plugin-panels slot="room" [context]="{ id: d.element.id, kind: d.element.kind, name: d.element.name }" />
+    }
+  }
+
   <!-- Floor / building: direct access to what it contains -->
   @if (d.children.length) {
     <div class="tb-chips">

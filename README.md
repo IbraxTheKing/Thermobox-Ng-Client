@@ -52,6 +52,9 @@ apps, and the Windows, macOS and Linux apps.
   ([docs/seasons-and-notifications.md](docs/seasons-and-notifications.md))
 - **Accounts import**, provisional passwords and a guide for the first visit
   ([docs/accounts.md](docs/accounts.md))
+- **Plugins** (desktop apps only): pages, panels and looks of their own, installed from a repository
+  or an archive, run in a sandbox without network through the API of the client
+  ([docs/plugins.md](docs/plugins.md))
 - **About**: versions of the client and the server; client versions published on GitHub; source code
   and credits
 - **Motion**: transitions between pages, cards that slide when a filter or a favorite moves them,
@@ -129,6 +132,7 @@ Against a real server: start ThermoBox on `:8080`, then `npm start` (`proxy.conf
 | `npm run cap:android`, `npm run cap:ios`, `npm run cap:sync` | build and copy into the Capacitor projects |
 | `npm run desktop`, `npm run desktop:build` | the desktop app of this system: dev window / installers ([src-tauri](src-tauri/README.md)) |
 | `npm run i18n` | gathers the texts of every platform into `src/locale/en.json` ([docs/i18n.md](docs/i18n.md)) |
+| `npm run plugin:pack`, `npm run plugin:repo` | a plugin archive, a plugin repository ([docs/plugins.md](docs/plugins.md)) |
 
 ## Large installations
 
@@ -405,6 +409,7 @@ docs/             the documents below
 | [docs/accounts.md](docs/accounts.md) | import of users, provisional passwords, guide of a first visit |
 | [docs/seasons-and-notifications.md](docs/seasons-and-notifications.md) | seasonal looks, notifications of the setpoints |
 | [docs/release-notes.md](docs/release-notes.md) | what the client reads in the notes of a GitHub release |
+| [docs/plugins.md](docs/plugins.md) | the plugins of the desktop apps: format, API, permissions, repositories |
 | [src/app/README.md](src/app/README.md) | the map of the shared client |
 | [src/platforms/README.md](src/platforms/README.md) | the folders of the platforms |
 | [src-tauri/README.md](src-tauri/README.md) | the Rust side of the desktop apps |

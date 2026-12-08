@@ -1,0 +1,14 @@
+/* Appliqué à toute l'application. Pas de url() vers Internet ni d'@import : ils sont retirés. */
+:root {
+  --md-primary: #1c6fb8;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e6f8;
+  --md-on-primary-container: #0b3d6b;
+}
+:root[data-theme="dark"] {
+  --md-primary: #7cb8ee;
+  --md-on-primary: #0b2a47;
+  --md-primary-container: #12385a;
+  --md-on-primary-container: #cfe5fa;
+}
+.tb-page-head h1 { letter-spacing: -0.01em; }

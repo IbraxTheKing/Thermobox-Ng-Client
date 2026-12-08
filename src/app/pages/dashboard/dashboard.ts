@@ -26,6 +26,7 @@ import { ClimateService, SPARKLINE_POINTS } from '../../services/climate.service
 import { FavoriteService } from '../../services/favorite.service';
 import { DeltaRange } from './delta-range';
 import { TbRoomOverview } from './room-overview';
+import { TbPluginPanels } from '../../plugins/plugin-view';
 import { TbRoomCard } from './room-card';
 import { RoomSummary } from './summary';
 import { TrPipe } from '../../ui/tr.pipe';
@@ -76,7 +77,7 @@ interface Block {
  */
 @Component({
   selector: 'tb-dashboard',
-  imports: [TbContextMenu, TrPipe, RouterLink, NgTemplateOutlet, TbRoomCard, TbRoomOverview, TbAppUpdateBanner],
+  imports: [TbContextMenu, TrPipe, RouterLink, NgTemplateOutlet, TbRoomCard, TbRoomOverview, TbAppUpdateBanner, TbPluginPanels],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.html',
   // Computers: the size of the cards (the slider of the header)
