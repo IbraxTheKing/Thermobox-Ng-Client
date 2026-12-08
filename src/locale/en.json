@@ -3839,6 +3839,10 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ressources ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Resources "
   },
+  "5972994611968781474": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Assistant de configuration",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Setup assistant"
+  },
   "4725793968405907174": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Processeur",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Processor"
@@ -3942,6 +3946,94 @@
   "6262006260547215161": {
     "fr": "Pauses",
     "en": "Pauses"
+  },
+  "385707204717613716": {
+    "fr": "Étapes de la configuration",
+    "en": "Setup steps"
+  },
+  "423771950994828211": {
+    "fr": "En quelques étapes, règle ce que tout le monde verra sur ce serveur : son nom et son logo, les températures qu'il accepte, le mode Pro et les alertes.",
+    "en": "In a few steps, set what everyone will see on this server: its name and logo, the temperatures it accepts, Pro mode and alerts."
+  },
+  "3675948486323918263": {
+    "fr": "Tout se retrouve ensuite dans Serveur › Réglages : tu peux passer cette configuration et y revenir plus tard.",
+    "en": "Everything is then in Server › Settings: you can skip this setup and come back to it later."
+  },
+  "2593357223482043821": {
+    "fr": "Le nom remplace l'adresse du serveur partout (comptes, connexion, notifications). Les températures hors bornes sont refusées pour une consigne, ignorées pour une mesure.",
+    "en": "The name replaces the address of the server everywhere (accounts, login, notifications). Temperatures out of bounds are refused for a setpoint, ignored for a measurement."
+  },
+  "6887864396124887412": {
+    "fr": "L'apparence de ThermoBox pour tous les utilisateurs. Le mode Pro montre les salles en tableau compact, sans effets : pratique pour suivre beaucoup de salles.",
+    "en": "The look of ThermoBox for every user. Pro mode shows the rooms in a compact table, without effects: handy to follow many rooms."
+  },
+  "7588575143990771002": {
+    "fr": "Le serveur surveille les salles lui-même et prévient quand l'une reste trop chaude : par e-mail ou par webhook (Discord, Slack, Teams…).",
+    "en": "The server watches the rooms itself and warns when one stays too warm: by email or webhook (Discord, Slack, Teams…)."
+  },
+  "2695379436908003506": {
+    "fr": "Le serveur est prêt. Prochaine étape : créer les bâtiments, les étages et les salles dans Gérer, puis inviter ou importer les autres utilisateurs.",
+    "en": "The server is ready. Next: create the buildings, floors and rooms in Manage, then invite or import the other users."
+  },
+  "9078548185858722825": {
+    "fr": "Ces réglages restent dans Serveur › Réglages, avec l'assistant pour les revoir.",
+    "en": "These settings stay in Server › Settings, with the assistant to go through them again."
+  },
+  "4109601293538653436": {
+    "fr": "Plus tard",
+    "en": "Later"
+  },
+  "1369350890745732082": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Précédent",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back"
+  },
+  "6990368279006654484": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Gérer les salles",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Manage rooms"
+  },
+  "4047667094297182567": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Terminer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Finish"
+  },
+  "1729406214519639874": {
+    "fr": "Bienvenue",
+    "en": "Welcome"
+  },
+  "1374672605394265303": {
+    "fr": "Nom et températures",
+    "en": "Name and temperatures"
+  },
+  "4894249235741255844": {
+    "fr": "Mode Pro",
+    "en": "Pro mode"
+  },
+  "8991308190521486230": {
+    "fr": "Alertes",
+    "en": "Alerts"
+  },
+  "656733660325275889": {
+    "fr": "Terminé",
+    "en": "Done"
+  },
+  "1499285620860620334": {
+    "fr": "Configurer le serveur",
+    "en": "Set up the server"
+  },
+  "3108863127289848255": {
+    "fr": "Surveillance désactivée sur ce serveur (THERMOBOX_ALERTS=false).",
+    "en": "Monitoring turned off on this server (THERMOBOX_ALERTS=false)."
+  },
+  "8327841964815856424": {
+    "fr": "Où envoyer les alertes : une adresse e-mail ou un webhook. Aucun pour l'instant.",
+    "en": "Where to send the alerts: an email address or a webhook. None yet."
+  },
+  "8889401957510342438": {
+    "fr": "Quand prévenir (au-dessus de la consigne, depuis combien de temps) et sur quel canal. Aucune pour l'instant.",
+    "en": "When to warn (above the setpoint, for how long) and on which channel. None yet."
+  },
+  "5011608441440301693": {
+    "fr": "Ajoute d'abord un canal.",
+    "en": "Add a channel first."
   },
   "8736004799623884837": {
     "fr": "Style panneau de configuration",
@@ -4287,10 +4379,6 @@
     "fr": "Installation, Thermobox va redémarrer…",
     "en": "Installing, Thermobox will restart…"
   },
-  "4109601293538653436": {
-    "fr": "Plus tard",
-    "en": "Later"
-  },
   "7870061657882297765": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installer et redémarrer",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Install and restart"
@@ -4382,10 +4470,6 @@
   "266487151776477570": {
     "fr": "Passer le guide",
     "en": "Skip the guide"
-  },
-  "1369350890745732082": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Précédent",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Back"
   },
   "3199132445957600150": {
     "fr": "Bienvenue, {$PH}",
@@ -5506,6 +5590,10 @@
   "1635229134440801362": {
     "fr": "version antérieure",
     "en": "older version"
+  },
+  "8277717320641073642": {
+    "fr": "Configurer",
+    "en": "Set up"
   },
   "7477035611287114161": {
     "fr": "Développement",

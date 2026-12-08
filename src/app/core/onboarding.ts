@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 
 import { AuthService } from './auth';
+import { SetupService } from './setup';
 
 /** Raised when the guide changes enough to be worth showing again to everyone. */
 const VERSION = 1;
@@ -14,6 +15,8 @@ const KEY = 'tb-guide';
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
   private readonly auth = inject(AuthService);
+  /** The assistant of a new server comes first (setup.ts). */
+  private readonly setup = inject(SetupService);
 
   /** Shown now. */
   readonly open = signal(false);
@@ -22,7 +25,7 @@ export class OnboardingService {
   /** The account has not seen this version of the guide on this device. */
   readonly due = computed(() => {
     const key = this.auth.key();
-    return !!key && !this.auth.mustChangePassword() && (this.seen()[key] ?? 0) < VERSION;
+    return !!key && !this.auth.mustChangePassword() && !this.setup.pending() && !this.setup.open() && (this.seen()[key] ?? 0) < VERSION;
   });
 
   constructor() {

@@ -11,6 +11,8 @@ import { TrPipe } from '../../ui/tr.pipe';
  * The settings of the server itself (ADMIN, 26.12): its name, its logo, and the temperatures it accepts
  * (setpoints, measurements). A tab of the Serveur page.
  */
+let next = 0;
+
 @Component({
   selector: 'tb-server-settings',
   imports: [TrPipe],
@@ -22,12 +24,12 @@ import { TrPipe } from '../../ui/tr.pipe';
           <div class="tb-pref tb-setting">
             <span class="tb-section-icon"><i class="pi pi-tag"></i></span>
             <div class="tb-pref-text">
-              <label i18n for="tb-server-name"><strong>Nom du serveur</strong></label>
+              <label i18n [for]="nameId"><strong>Nom du serveur</strong></label>
               <span i18n class="tb-muted">Affiché à la place de son adresse dans les comptes, sur la page de connexion, dans le titre de la fenêtre et les notifications. Vide : son adresse.</span>
               @if (nameError(); as e) { <span class="tb-field-error">{{ e }}</span> }
             </div>
             <div class="tb-setting-control">
-              <input id="tb-server-name" class="tb-input" maxlength="60" autocomplete="off" i18n-placeholder placeholder="Ex. : Siège social, Maison…"
+              <input [id]="nameId" class="tb-input" maxlength="60" autocomplete="off" i18n-placeholder placeholder="Ex. : Siège social, Maison…"
                      [value]="name()" (input)="name.set($any($event.target).value)" />
             </div>
           </div>
@@ -86,6 +88,8 @@ export class ServerSettings {
   private readonly toasts = inject(ToastService);
 
   protected readonly logoSaving = signal(false);
+  /** Its own (the page and the assistant of a new server may show it at once). */
+  protected readonly nameId = `tb-server-name-${++next}`;
 
   /** The name being typed; follows the server's until edited. */
   protected readonly name = linkedSignal(() => this.features.name() ?? '');
@@ -119,8 +123,8 @@ export class ServerSettings {
   }
 
   protected readonly saving = signal(false);
-  /** Something typed and not saved yet. */
-  protected readonly changed = computed(() => (this.features.nameable() && this.nameChanged()) || this.limitsChanged());
+  /** Something typed and not saved yet (the assistant of a new server saves it on « Suivant »). */
+  readonly changed = computed(() => (this.features.nameable() && this.nameChanged()) || this.limitsChanged());
 
   /** The name and the temperatures typed, back to what the server has. */
   protected cancel(): void {
@@ -130,15 +134,15 @@ export class ServerSettings {
     this.limitsError.set(null);
   }
 
-  /** Saves what changed: the name, the temperatures. */
-  protected async save(e: Event): Promise<void> {
-    e.preventDefault();
+  /** Saves what changed: the name, the temperatures. false: refused (the error is shown). */
+  async save(e?: Event): Promise<boolean> {
+    e?.preventDefault();
     this.nameError.set(null);
     this.limitsError.set(null);
     let limits: TemperatureLimits | null = null;
     if (this.limitsChanged()) {
       limits = this.typedLimits();
-      if (!limits) return;
+      if (!limits) return false;
     }
     this.saving.set(true);
     try {
@@ -147,7 +151,7 @@ export class ServerSettings {
           await this.features.setName(this.name());
         } catch (err) {
           this.nameError.set(errorMessage(err));
-          return;
+          return false;
         }
       }
       if (limits) {
@@ -156,10 +160,11 @@ export class ServerSettings {
           this.typed.set({});
         } catch (err) {
           this.limitsError.set(errorMessage(err));
-          return;
+          return false;
         }
       }
       this.toasts.info($localize`Réglages du serveur enregistrés`);
+      return true;
     } finally {
       this.saving.set(false);
     }
