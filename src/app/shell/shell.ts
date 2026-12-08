@@ -37,6 +37,7 @@ import { TbAccounts } from '../ui/accounts';
 import { TbServerLogo } from '../ui/server-logo';
 import { Destination, lastTab, destinationsOf, barSlots } from './destinations';
 import { PluginHostService } from '../plugins/plugin-host';
+import { PluginTabsService, TbTabBar } from '../plugins/plugin-tabs';
 import { TbOnboardingGuide } from '../ui/onboarding-guide';
 import { SetupService } from '../core/setup';
 import { TbSetupAssistant } from '../pages/server/setup-assistant';
@@ -60,7 +61,7 @@ const SLIDE = 8;
  */
 @Component({
   selector: 'tb-shell',
-  imports: [TrPipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TbAccounts, TbServerLogo, TbSeasonDecor, TbOnboardingGuide, TbSetupAssistant],
+  imports: [TrPipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, TbAccounts, TbServerLogo, TbSeasonDecor, TbOnboardingGuide, TbSetupAssistant, TbTabBar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.html',
   host: {
@@ -102,6 +103,7 @@ export class Shell implements OnInit, OnDestroy {
   protected readonly home = computed(() => this.prefs.style() !== 'panel');
   /** Desktop apps: the plugins of this device, started for the account (plugin-host.ts). */
   private readonly plugins = inject(PluginHostService);
+  protected readonly pageTabs = inject(PluginTabsService);
   protected readonly destinations = computed<Destination[]>(() => [
     ...destinationsOf(this.auth, this.home()),
     // Desktop apps: the plugins, a page of the navigation

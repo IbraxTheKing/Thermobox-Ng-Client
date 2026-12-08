@@ -74,6 +74,8 @@ same bytes for the same files) and prints its SHA-256 and its entry for an `inde
 | `ui.pages` | `thermobox.ui.page`: pages in the navigation |
 | `ui.panels` | `thermobox.ui.panel`: panels in the Overview, the rooms, its settings |
 | `ui.theme` | its `theme` file and `thermobox.ui.css`: CSS for the whole app |
+| `ui.mode` | `thermobox.ui.mode`: Pro or Maison on this device, whatever the server's look |
+| `ui.tabs` | `thermobox.ui.tabs`: the pages in tabs, as in a browser |
 | `notifications` | `thermobox.notify`: notifications of the system |
 
 A call without its permission is refused (and shown in Préférences › Plugins). Rendering in its own
@@ -111,6 +113,18 @@ thermobox.ui.css(':root { --md-primary: #1c6fb8; }');   // ui.theme: replaces it
 thermobox.ui.toast('Enregistré', 'info');               // 'info' | 'warn' | 'error'
 thermobox.ui.navigate('/app/room/12');                  // pages of the app only
 await thermobox.ui.context();                           // { route, theme, language, platform }
+
+// ui.mode: the look of this device ('pro' | 'home'), null: the server's again
+await thermobox.ui.mode.get();                          // { server: 'home', shown: 'pro', chosen: 'pro' }
+await thermobox.ui.mode.set('pro');
+
+// ui.tabs: a bar of tabs above the page (one plugin at a time). Ctrl/⌘+click or middle click on a
+// link of the app opens it in a new tab (Shift: shown); Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+1…9;
+// tabs dragged to reorder, a menu on each. Kept per server on the device when restore is true.
+await thermobox.ui.tabs.enable({ restore: true, always: false, home: '/app/overview' });
+await thermobox.ui.tabs.open('/app/room/12', true);     // true: in the background
+await thermobox.ui.tabs.disable();
+// A plugin stopped (turned off, removed, the account logged out): its mode and its tabs go with it.
 
 await thermobox.storage.get('key');                     // its data on this device (JSON, 1 MB)
 await thermobox.storage.set('key', value);

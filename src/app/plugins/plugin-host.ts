@@ -14,6 +14,7 @@ import { PreferencesService } from '../core/preferences';
 import { ServerFeaturesService } from '../services/server-features.service';
 import { InstalledPlugin, PanelSlot, PluginManifest, PluginPage, PluginPanel, PluginPermission } from './plugin-model';
 import { dataUrl, text } from './plugin-package';
+import { PluginTabsService } from './plugin-tabs';
 import { SANDBOX_PAGE, workerCode } from './plugin-runtime';
 import { PluginData, PluginStore } from './plugin-store';
 
@@ -57,6 +58,10 @@ export class PluginHostService {
   private readonly features = inject(ServerFeaturesService);
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
+  private readonly tabs = inject(PluginTabsService);
+  /** The plugin that chose the look of this device (ui.mode), the one that turned the tabs on. */
+  private modeOwner: string | null = null;
+  private tabsOwner: string | null = null;
 
   /** Plugins exist in the desktop apps only. */
   readonly supported = TARGET.desktopOs != null;
@@ -163,6 +168,15 @@ export class PluginHostService {
     this.allPages.update((l) => l.filter((x) => x.plugin !== id));
     this.allPanels.update((l) => l.filter((x) => x.plugin !== id));
     for (const v of this.views.values()) if (v.plugin === id) v.html.set('');
+    // What it changed in the app goes back as it was
+    if (this.modeOwner === id) {
+      this.modeOwner = null;
+      this.prefs.styleOverride.set(null);
+    }
+    if (this.tabsOwner === id) {
+      this.tabsOwner = null;
+      this.tabs.disable();
+    }
   }
 
   private stopAll(): void {
@@ -288,6 +302,43 @@ export class PluginHostService {
         // Inside the app only
         if (!/^\/app\/[A-Za-z0-9/_?=&.%-]*$/.test(path) || path.includes('..')) throw new Error('only /app/… paths');
         await this.router.navigateByUrl(path);
+        return null;
+      }
+      case 'ui.mode.get': {
+        this.need(p, 'ui.mode');
+        const name = (s: string | null) => (s === 'panel' ? 'pro' : s === 'glass' ? 'home' : null);
+        return { server: name(this.prefs.serverStyle()), shown: name(this.prefs.style()), chosen: name(this.prefs.styleOverride()) };
+      }
+      case 'ui.mode.set': {
+        this.need(p, 'ui.mode');
+        const m = a[0];
+        if (m !== 'pro' && m !== 'home' && m != null) throw new Error("mode: 'pro', 'home' or null");
+        this.modeOwner = m == null ? null : id;
+        this.prefs.styleOverride.set(m === 'pro' ? 'panel' : m === 'home' ? 'glass' : null);
+        return null;
+      }
+      case 'ui.tabs.enable': {
+        this.need(p, 'ui.tabs');
+        if (this.tabsOwner && this.tabsOwner !== id) throw new Error('tabs: already turned on by another plugin');
+        const o = (a[0] ?? {}) as { restore?: unknown; always?: unknown; home?: unknown };
+        const home = typeof o.home === 'string' && /^\/app\/[A-Za-z0-9/_?=&.%-]*$/.test(o.home) ? o.home : '/app/overview';
+        this.tabsOwner = id;
+        this.tabs.enable({ restore: o.restore !== false, always: o.always === true, home });
+        return null;
+      }
+      case 'ui.tabs.disable':
+        this.need(p, 'ui.tabs');
+        if (this.tabsOwner === id) {
+          this.tabsOwner = null;
+          this.tabs.disable();
+        }
+        return null;
+      case 'ui.tabs.open': {
+        this.need(p, 'ui.tabs');
+        if (this.tabsOwner !== id) throw new Error('tabs: not turned on (thermobox.ui.tabs.enable)');
+        const path = String(a[0] ?? '');
+        if (!/^\/app\/[A-Za-z0-9/_?=&.%-]*$/.test(path) || path.includes('..')) throw new Error('only /app/… paths');
+        this.tabs.open(path, a[1] === true);
         return null;
       }
       case 'ui.context':
