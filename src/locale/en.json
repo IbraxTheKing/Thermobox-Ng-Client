@@ -1939,6 +1939,10 @@
     "fr": "Dépôts",
     "en": "Repositories"
   },
+  "6649841327843301834": {
+    "fr": "Du serveur",
+    "en": "From the server"
+  },
   "8218570767179546246": {
     "fr": "Rechercher un plugin…",
     "en": "Search plugins…"
@@ -1994,6 +1998,30 @@
   "3719652928283421279": {
     "fr": "Pas pour ce système",
     "en": "Not for this system"
+  },
+  "2676314591905647735": {
+    "fr": "Accepter les plugins du serveur",
+    "en": "Accept the server's plugins"
+  },
+  "2631690224703183281": {
+    "fr": " Les plugins installés sur ce serveur par son administrateur peuvent ajouter des pages et des panneaux à l'application. Ils s'exécutent isolés, comme les autres, avec les permissions affichées ; ils ne tournent que lorsque vous êtes connecté à ce serveur. ",
+    "en": " The plugins installed on this server by its administrator can add pages and panels to the app. Like the others, they run isolated, with the permissions shown; they only run while you are connected to this server. "
+  },
+  "4345420388003248727": {
+    "fr": "Lecture des plugins du serveur…",
+    "en": "Reading the server's plugins…"
+  },
+  "4862103889529947756": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Un plugin du même identifiant est déjà installé sur cet appareil : la partie du serveur n'est pas utilisée.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} A plugin with the same identifier is already installed on this device: the server's part is not used."
+  },
+  "161063471304496055": {
+    "fr": "Ce serveur n'envoie aucun plugin",
+    "en": "This server sends no plugin"
+  },
+  "7403593026312936691": {
+    "fr": "Son administrateur les installe dans Serveur › Plugins serveur.",
+    "en": "Its administrator installs them in Server › Server plugins."
   },
   "3942269186674557801": {
     "fr": "Ajouter un dépôt",
@@ -2078,6 +2106,10 @@
   "1055686627716339120": {
     "fr": "Archive",
     "en": "Archive"
+  },
+  "911466296565222117": {
+    "fr": "Plugin du serveur",
+    "en": "Server plugin"
   },
   "562933765708132211": {
     "fr": "Dépôt officiel",
@@ -3719,6 +3751,10 @@
     "fr": "Style",
     "en": "Style"
   },
+  "8864357312182094955": {
+    "fr": "Plugins serveur",
+    "en": "Server plugins"
+  },
   "2272120300351402791": {
     "fr": "Mots de passe",
     "en": "Passwords"
@@ -3967,6 +4003,34 @@
     "fr": "a changé son mot de passe",
     "en": "changed their password"
   },
+  "3125055551888958864": {
+    "fr": "a envoyé le plugin serveur",
+    "en": "uploaded the server plugin"
+  },
+  "8166923520610612443": {
+    "fr": "a approuvé le plugin serveur",
+    "en": "approved the server plugin"
+  },
+  "7029926866255200995": {
+    "fr": "a refusé la nouvelle archive du plugin serveur",
+    "en": "refused the new archive of the server plugin"
+  },
+  "2157221761365124227": {
+    "fr": "a désactivé le plugin serveur",
+    "en": "turned off the server plugin"
+  },
+  "8891368533810576747": {
+    "fr": "a activé le plugin serveur",
+    "en": "turned on the server plugin"
+  },
+  "911101278955387166": {
+    "fr": "a modifié les réglages du plugin serveur",
+    "en": "changed the settings of the server plugin"
+  },
+  "3830474642526978992": {
+    "fr": "a supprimé le plugin serveur",
+    "en": "removed the server plugin"
+  },
   "4807898345357738999": {
     "fr": "a réglé la conservation du journal à {$days} jours",
     "en": "set the log to be kept {$days} days"
@@ -4006,6 +4070,142 @@
   "3938396793871184620": {
     "fr": "date",
     "en": "date"
+  },
+  "8578471749416291805": {
+    "fr": "Lire les bâtiments, étages et salles",
+    "en": "Read the buildings, floors and rooms"
+  },
+  "761803017602919169": {
+    "fr": "Lire les températures et les consignes",
+    "en": "Read the temperatures and setpoints"
+  },
+  "8248819738996792263": {
+    "fr": "Garder des données dans ses propres tables",
+    "en": "Keep data in its own tables"
+  },
+  "6504651793979412621": {
+    "fr": "Aller sur Internet (les sites listés uniquement)",
+    "en": "Reach the Internet (the listed sites only)"
+  },
+  "3310628825415657476": {
+    "fr": "Lancer des tâches à intervalle régulier",
+    "en": "Run tasks at regular intervals"
+  },
+  "1377359933846921191": {
+    "fr": "Répondre aux clients (ses propres adresses de l'API)",
+    "en": "Answer the clients (its own API addresses)"
+  },
+  "3915712273645556889": {
+    "fr": "Envoyer une partie aux clients qui acceptent les plugins du serveur",
+    "en": "Send a part to the clients that accept the server's plugins"
+  },
+  "1409555137929694310": {
+    "fr": " Des fonctions ajoutées au serveur sans toucher à son code : chaque plugin tourne isolé, ne peut ni modifier ni supprimer les données de ThermoBox, et n'a que les permissions que vous approuvez. ",
+    "en": " Features added to the server without touching its code: each plugin runs isolated, can neither change nor delete ThermoBox's data, and only has the permissions you approve. "
+  },
+  "5849078836723044737": {
+    "fr": "Envoyer une archive…",
+    "en": "Upload an archive…"
+  },
+  "1944495390894973221": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Les plugins sont coupés sur ce serveur (THERMOBOX_PLUGINS=false) : ils restent installés mais ne tournent pas.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Plugins are off on this server (THERMOBOX_PLUGINS=false): they stay installed but do not run."
+  },
+  "5137183323920609969": {
+    "fr": "Aucun plugin sur ce serveur",
+    "en": "No plugin on this server"
+  },
+  "6727486131358462776": {
+    "fr": "Envoyez une archive .tbsplugin : rien ne tourne avant que vous ayez approuvé ce qu'elle demande.",
+    "en": "Upload a .tbsplugin archive: nothing runs before you have approved what it asks for."
+  },
+  "2453944834136795752": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En attente d'approbation",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Waiting for approval"
+  },
+  "7869040925700004830": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En marche",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Running"
+  },
+  "5514025713468404639": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Arrêté",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Stopped"
+  },
+  "1985432136642572755": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Désactivé",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Off"
+  },
+  "8439811056995355025": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Partie client",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Client part"
+  },
+  "1786323354419199473": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}Aucune permission : il ne fait que s'exécuter, isolé{$CLOSE_TAG_SPAN}",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}No permission: it only runs, isolated{$CLOSE_TAG_SPAN}"
+  },
+  "8043293759693864290": {
+    "fr": "Sites :",
+    "en": "Sites:"
+  },
+  "4900482749332076428": {
+    "fr": "Ses tables :",
+    "en": "Its tables:"
+  },
+  "5923913900578223532": {
+    "fr": "Refuser",
+    "en": "Refuse"
+  },
+  "6784201665668708548": {
+    "fr": " (enregistré, laissez vide pour le garder)",
+    "en": " (saved, leave empty to keep it)"
+  },
+  "4621979486509537466": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Enregistrer les réglages",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Save the settings"
+  },
+  "6758695252224197504": {
+    "fr": "Rien dans le journal.",
+    "en": "Nothing in the log."
+  },
+  "993290464693561266": {
+    "fr": "Supprimer le plugin serveur",
+    "en": "Remove the server plugin"
+  },
+  "6012535037829072337": {
+    "fr": "{$INTERPOLATION} sera arrêté et son archive supprimée du serveur.",
+    "en": "{$INTERPOLATION} will be stopped and its archive removed from the server."
+  },
+  "7971300335717412573": {
+    "fr": "Supprimer aussi ses données (ses {$INTERPOLATION} table(s))",
+    "en": "Remove its data too (its {$INTERPOLATION} table(s))"
+  },
+  "8237151640544154092": {
+    "fr": "Sans cela, ses tables restent dans la base : il les retrouve s'il est réinstallé. Rien d'autre de la base n'est touché.",
+    "en": "Otherwise its tables stay in the database: it finds them again if reinstalled. Nothing else in the database is touched."
+  },
+  "8928232018621265691": {
+    "fr": "{$PH} reçu : lisez ce qu'il demande, puis approuvez-le",
+    "en": "{$PH} received: read what it asks for, then approve it"
+  },
+  "1805348166027909905": {
+    "fr": "{$PH} approuvé",
+    "en": "{$PH} approved"
+  },
+  "1206041873021391015": {
+    "fr": "tous les {$n} j",
+    "en": "every {$n} d"
+  },
+  "4980183961808784650": {
+    "fr": "toutes les {$n} h",
+    "en": "every {$n} h"
+  },
+  "5045452945076912825": {
+    "fr": "toutes les {$n} min",
+    "en": "every {$n} min"
+  },
+  "7431306170276186269": {
+    "fr": "Réglages enregistrés : {$PH} redémarré",
+    "en": "Settings saved: {$PH} restarted"
   },
   "1446289478995114726": {
     "fr": "{$START_TAG_STRONG}Nom du serveur{$CLOSE_TAG_STRONG}",
@@ -4090,6 +4290,10 @@
   "6160442325773488793": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Journal ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Log "
+  },
+  "1836481753113225199": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Plugins ",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Plugins "
   },
   "3516245558682414066": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ressources ",
@@ -4539,6 +4743,22 @@
     "fr": "Plugins illisibles",
     "en": "Plugins unreadable"
   },
+  "6673204010776901023": {
+    "fr": "l'archive reçue n'est pas celle annoncée par le serveur",
+    "en": "the archive received is not the one announced by the server"
+  },
+  "1223568921484405925": {
+    "fr": "l'archive est celle d'un autre plugin",
+    "en": "the archive is another plugin's"
+  },
+  "9017538441570195468": {
+    "fr": "Partie client du plugin serveur non installée : {$PH}",
+    "en": "Client part of the server plugin not installed: {$PH}"
+  },
+  "4922165033351301275": {
+    "fr": "Plugins du serveur indisponibles",
+    "en": "Server plugins unavailable"
+  },
   "4233187384852917079": {
     "fr": "Le plugin s'est arrêté : {$PH}",
     "en": "The plugin stopped: {$PH}"
@@ -4638,6 +4858,10 @@
   "5042842691508318814": {
     "fr": "Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)",
     "en": "Unknown category in plugin.json (theme, feature, customization, accessibility)"
+  },
+  "6217862000855461129": {
+    "fr": "Client inconnu dans plugin.json (angular, native)",
+    "en": "Unknown client in plugin.json (angular, native)"
   },
   "8497608436101263264": {
     "fr": "Chemin de fichier invalide dans plugin.json",
@@ -5927,6 +6151,14 @@
     "fr": "Installer",
     "en": "Install"
   },
+  "4197638108481298257": {
+    "fr": "Fonctionne aussi dans le client natif (Thermobox-Client)",
+    "en": "Also works in the native client (Thermobox-Client)"
+  },
+  "1238969177765346829": {
+    "fr": "Angular et natif",
+    "en": "Angular and native"
+  },
   "8708284770841605607": {
     "fr": "Vérifié",
     "en": "Verified"
@@ -6154,6 +6386,26 @@
   "7216398619205393425": {
     "fr": "Masquer le détail",
     "en": "Hide the detail"
+  },
+  "5227129153752089494": {
+    "fr": "Ce plugin demande",
+    "en": "This plugin asks for"
+  },
+  "7679950712070251392": {
+    "fr": "Approuver la mise à jour",
+    "en": "Approve the update"
+  },
+  "8911279435991349609": {
+    "fr": "Approuver et démarrer",
+    "en": "Approve and start"
+  },
+  "1345692967798525009": {
+    "fr": "Masquer le journal",
+    "en": "Hide the log"
+  },
+  "342067533803453969": {
+    "fr": "Supprimer aussi ses données",
+    "en": "Remove its data too"
   },
   "7068936762750771567": {
     "fr": " minimale",

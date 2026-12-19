@@ -9,14 +9,16 @@ import {
   platformsText,
 } from '../../plugins/plugin-model';
 import { PluginPackage, dataUrl } from '../../plugins/plugin-package';
-import { PluginHostService } from '../../plugins/plugin-host';
+import { PluginHostService, isServerPart } from '../../plugins/plugin-host';
+import { isUniversal } from '../../plugins/plugin-components';
+import { ServerFeaturesService } from '../../services/server-features.service';
 import { OFFICIAL_REPOSITORY, PluginRepositoriesService } from '../../plugins/plugin-repos';
 import { TbPluginView } from '../../plugins/plugin-view';
 import { TbSwitch } from '../../ui/controls';
 import { TbSheet } from '../../ui/sheet';
 import { TrPipe } from '../../ui/tr.pipe';
 
-type Tab = 'installed' | 'browse' | 'repositories';
+type Tab = 'installed' | 'browse' | 'repositories' | 'server';
 
 /** What the lists are filtered on (Installés, Parcourir). */
 interface Filterable {
@@ -52,6 +54,9 @@ interface Pending {
 export class PluginsPage implements OnInit {
   protected readonly host = inject(PluginHostService);
   protected readonly repos = inject(PluginRepositoriesService);
+  protected readonly features = inject(ServerFeaturesService);
+  /** Runs in the native client too (Thermobox-Client), unchanged. */
+  protected readonly universal = isUniversal;
   private readonly toasts = inject(ToastService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -126,7 +131,7 @@ export class PluginsPage implements OnInit {
   }
 
   private tabOf(t: string | null): Tab {
-    return t === 'browse' || t === 'repositories' ? t : 'installed';
+    return t === 'browse' || t === 'repositories' || t === 'server' ? t : 'installed';
   }
 
   protected show(t: Tab): void {
@@ -277,8 +282,21 @@ export class PluginsPage implements OnInit {
     this.toasts.info($localize`${p.manifest.name} supprimé`);
   }
 
+  /** The parts of the server's plugins, with their state on this device. */
+  protected readonly serverParts = computed(() =>
+    (this.host.serverParts() ?? []).map((part) => {
+      const mine = this.host.installed()?.find((x) => x.manifest.id === part.id) ?? null;
+      return { part, mine: mine && isServerPart(mine) ? mine : null, other: mine && !isServerPart(mine) ? mine : null };
+    }),
+  );
+
+  protected acceptServer(on: boolean): void {
+    this.host.setServerAccepted(on);
+  }
+
   protected sourceLabel(source: string): string {
     if (source === 'archive') return $localize`Archive`;
+    if (source.startsWith('server:')) return $localize`Plugin du serveur`;
     const r = this.repos.repositories().find((x) => x.url === source);
     return r?.index?.name ?? (r?.official ? $localize`Dépôt officiel` : source);
   }

@@ -8,10 +8,12 @@ import { PanelSlot } from './plugin-model';
 import { TitleService } from '../core/title';
 import { PluginHostService } from './plugin-host';
 import { TrPipe } from '../ui/tr.pipe';
+import { TbPluginTree, TreeAction } from './plugin-tree';
 
 /**
- * One page or panel of a plugin: the HTML it renders (cleaned by PluginHostService), its buttons
- * and fields sending their actions back to it.
+ * One page or panel of a plugin: the components it shows (view.show, drawn by TbPluginTree, as
+ * the native client does), or the HTML it renders (view.render, this client only; cleaned by
+ * PluginHostService); its buttons and fields sending their actions back to it.
  *
  * In that HTML: data-action="name" on a button (or a form: on submit), data-change="name" on a
  * field (on change), data-route="/app/…" on a link of the app; the values of the named fields
@@ -27,7 +29,16 @@ import { TrPipe } from '../ui/tr.pipe';
     '(change)': 'change($event)',
     '(submit)': 'submit($event)',
   },
-  template: `<div class="tb-plugin-body" [innerHTML]="safe()"></div>`,
+  imports: [TbPluginTree],
+  template: `
+    @if (tree(); as t) {
+      <div class="tb-plugin-body tb-pt">
+        <tb-plugin-tree [nodes]="t" [values]="values" [assets]="asset" (act)="treeAction($event)" />
+      </div>
+    } @else {
+      <div class="tb-plugin-body" [innerHTML]="safe()"></div>
+    }
+  `,
 })
 export class TbPluginView {
   private readonly host = inject(PluginHostService);
@@ -40,7 +51,12 @@ export class TbPluginView {
   /** What the view is about (the room shown…), given to the plugin. */
   readonly context = input<unknown>(null);
 
-  private opened: { instance: string; html: ReturnType<PluginHostService['openView']>['html'] } | null = null;
+  private opened: ReturnType<PluginHostService['openView']> | null = null;
+  /** The components shown (view.show), null when the plugin renders HTML. */
+  protected readonly tree = computed(() => this.opened?.tree() ?? null);
+  /** The fields of the components, kept from one show() to the next while the view is open. */
+  protected readonly values: Record<string, unknown> = {};
+  protected readonly asset = (path: string) => this.host.asset(this.plugin(), path);
   /** Its HTML, cleaned already (PluginHostService.cleanHtml): trusted as it is. */
   protected readonly safe = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.opened?.html() ?? ''));
 
@@ -77,6 +93,10 @@ export class TbPluginView {
     e.preventDefault();
     const f = e.target as HTMLFormElement;
     if (f.dataset['action']) this.send(f.dataset['action'], f);
+  }
+
+  protected treeAction(a: TreeAction): void {
+    if (this.opened) this.host.action(this.opened.instance, a.action, a.values, a.data);
   }
 
   private send(action: string, from: HTMLElement): void {

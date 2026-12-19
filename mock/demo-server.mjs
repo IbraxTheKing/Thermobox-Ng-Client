@@ -25,6 +25,7 @@ import { gzipSync, inflateRawSync } from 'node:zlib';
 import os from 'node:os';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { serverPluginRoutes } from './server-plugins.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, def) => {
@@ -1329,9 +1330,10 @@ let logo = null;
 const logoVersion = () => (logo ? String(logo.version) : 'default');
 const serverInfo = () =>
   API === 'v2'
-    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name'], displayName: serverName }
+    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'server-plugins'], displayName: serverName }
     : { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1'] };
 route('GET', '/api/v2/server', 'public', () => ok(serverInfo()));
+serverPluginRoutes({ route, ok, empty, error, elements, canSee });
 route('GET', '/api/v2/server/logo', 'public', () => {
   const l = logo ?? (DEFAULT_LOGO && { data: DEFAULT_LOGO, type: 'image/png' });
   return l ? { status: 200, raw: l.data, type: l.type, headers: { 'Cache-Control': 'public, max-age=300', ETag: `"${logoVersion()}"` } } : empty(404);
