@@ -37,6 +37,9 @@ export interface ServerInfo {
   logo?: string | null;
   /** "custom" (given by an ADMIN), "site" (of the website the server belongs to), "default". */
   logoSource?: string | null;
+  /** Where its sources are (AGPL-3.0, « source-code »): GET /api/v2/server/source says more. */
+  source?: string | null;
+  license?: string | null;
   /** What the server can do beyond its API version: "user-import", "provisional-passwords"… */
   features?: string[];
   /** The name an ADMIN gave the server (« Siège social »), null without one (26.12, "server-name"). */

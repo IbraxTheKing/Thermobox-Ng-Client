@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 
 import { errorMessage } from '../../core/api.config';
 import { ToastService } from '../../core/messages';
 import { UnitService, parseNumber } from '../../core/unit';
 import { TemperatureLimits } from '../../models/models';
 import { ABSOLUTE_LIMITS, ServerFeaturesService } from '../../services/server-features.service';
+import { ServerSource, ServerSourceService } from '../../services/server-source.service';
 import { TrPipe } from '../../ui/tr.pipe';
 
 /**
- * The settings of the server itself (ADMIN, 26.12): its name, its logo, and the temperatures it accepts
- * (setpoints, measurements). A tab of the Serveur page.
+ * The settings of the server itself (ADMIN, 26.12): its name, its logo, where its sources are (a fork,
+ * 27.1), and the temperatures it accepts (setpoints, measurements). A tab of the Serveur page.
  */
 let next = 0;
 
@@ -52,6 +53,26 @@ let next = 0;
             </label>
           </div>
         </div>
+        <!-- AGPL-3.0: a server running a fork gives the address of that fork (ThermoBox 27.1) -->
+        @if (features.has('source-code')) {
+          <div class="tb-pref tb-setting">
+            <span class="tb-section-icon"><i class="pi pi-code"></i></span>
+            <div class="tb-pref-text">
+              <label i18n [for]="sourceId"><strong>Sources du serveur</strong></label>
+              <span i18n class="tb-muted">ThermoBox est sous licence AGPL 3.0 : chaque utilisateur peut obtenir les sources du serveur qu'il utilise. S'il fait tourner un fork, donnez son adresse et ce qu'il change. Vide : le dépôt d'où vient cette version.</span>
+              @if (source(); as src) {
+                <span class="tb-muted">{{ sourceOrigin(src.origin) }} <a [href]="src.url" target="_blank" rel="noopener">{{ src.url }}</a></span>
+              }
+              @if (sourceError(); as e) { <span class="tb-field-error">{{ e }}</span> }
+            </div>
+            <div class="tb-setting-control tb-setting-stack">
+              <input [id]="sourceId" class="tb-input" type="url" maxlength="300" autocomplete="off" placeholder="https://github.com/…/ThermoBox"
+                     [value]="sourceUrl()" (input)="sourceUrl.set($any($event.target).value)" />
+              <input class="tb-input" maxlength="500" autocomplete="off" i18n-placeholder placeholder="Ce que le fork change (facultatif)"
+                     i18n-aria-label aria-label="Ce que le fork change" [value]="sourceNote()" (input)="sourceNote.set($any($event.target).value)" />
+            </div>
+          </div>
+        }
         <div class="tb-pref tb-setting">
           <span class="tb-section-icon"><i class="pi pi-sliders-h"></i></span>
           <div class="tb-pref-text">
@@ -96,6 +117,32 @@ export class ServerSettings {
   protected readonly nameError = signal<string | null>(null);
   protected readonly nameChanged = computed(() => this.name().trim().replace(/\s+/g, ' ') !== (this.features.name() ?? ''));
 
+  // The sources (AGPL-3.0): what an ADMIN set, typed until saved
+  private readonly sources = inject(ServerSourceService);
+  protected readonly source = signal<ServerSource | null>(null);
+  protected readonly sourceId = `tb-server-source-${next}`;
+  protected readonly sourceUrl = linkedSignal(() => (this.source()?.origin === 'admin' ? this.source()!.url : ''));
+  protected readonly sourceNote = linkedSignal(() => (this.source()?.origin === 'admin' ? this.source()!.note ?? '' : ''));
+  protected readonly sourceError = signal<string | null>(null);
+  protected readonly sourceChanged = computed(() => {
+    const src = this.source();
+    if (!src) return false;
+    const url = src.origin === 'admin' ? src.url : '';
+    const note = src.origin === 'admin' ? src.note ?? '' : '';
+    return this.sourceUrl().trim().replace(/\/+$/, '') !== url || this.sourceNote().trim() !== note;
+  });
+
+  protected sourceOrigin(o: string): string {
+    return ({ admin: $localize`Donnée par un administrateur :`, environment: $localize`Donnée par THERMOBOX_SOURCE_URL :`, build: $localize`Celle de cette version :` } as Record<string, string>)[o] ?? '';
+  }
+
+  constructor() {
+    effect(() => {
+      if (!this.features.has('source-code')) return;
+      untracked(() => this.sources.read().then((x) => this.source.set(x), () => this.source.set(null)));
+    });
+  }
+
   protected readonly logoSource = computed(
     () => ({ custom: $localize`Choisi par un administrateur.`, site: $localize`Celui du site du serveur.`, default: $localize`Celui de ThermoBox.` })[this.features.info()?.logoSource ?? 'default'] ?? '',
   );
@@ -124,12 +171,14 @@ export class ServerSettings {
 
   protected readonly saving = signal(false);
   /** Something typed and not saved yet (the assistant of a new server saves it on « Suivant »). */
-  readonly changed = computed(() => (this.features.nameable() && this.nameChanged()) || this.limitsChanged());
+  readonly changed = computed(() => (this.features.nameable() && this.nameChanged()) || this.limitsChanged() || this.sourceChanged());
 
   /** The name and the temperatures typed, back to what the server has. */
   protected cancel(): void {
     this.name.set(this.features.name() ?? '');
     this.typed.set({});
+    this.source.set(this.source() ? { ...this.source()! } : null);
+    this.sourceError.set(null);
     this.nameError.set(null);
     this.limitsError.set(null);
   }
@@ -151,6 +200,15 @@ export class ServerSettings {
           await this.features.setName(this.name());
         } catch (err) {
           this.nameError.set(errorMessage(err));
+          return false;
+        }
+      }
+      if (this.sourceChanged()) {
+        try {
+          const url = this.sourceUrl().trim();
+          this.source.set(url ? await this.sources.set(url, this.sourceNote().trim() || null) : await this.sources.reset());
+        } catch (err) {
+          this.sourceError.set(errorMessage(err));
           return false;
         }
       }
