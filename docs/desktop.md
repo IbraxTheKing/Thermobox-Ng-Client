@@ -110,5 +110,5 @@ Without these, the apps are built as before: no updates from the app, the About 
 release. Versions published before this cannot update themselves either: the first one with the
 key is installed by hand.
 
-Version of the app: semver for Tauri, the month without its leading zero (`27.01.0` → `27.1.0`); the
+Version of the app: semver for Tauri, already without a leading zero in the month (`27.1.0`, since 27.1); the
 client shows the tag.

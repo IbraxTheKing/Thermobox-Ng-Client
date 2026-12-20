@@ -5,7 +5,7 @@ name: Beta / RC
 # candidate of the next version, built from the dev branch.
 #
 # Number (rolling release, scripts/next-version.sh): the version after the last stable, its patch
-# + 1 in the same month (26.12.0 -> 26.12.1), else YY.MM.0 of the new month; then -beta.N or
+# + 1 in the same month (26.12.0 -> 26.12.1), else YY.M.0 of the new month; then -beta.N or
 # -rc.N, N = the last of that type for this version + 1 (format of the README).
 # The version is written into the client (scripts/build.mjs) and the archive is attached to a
 # GitHub pre-release, which the About page of prerelease clients points out.
@@ -57,8 +57,8 @@ jobs:
           commit=$(git rev-parse "origin/$BRANCH")
 
           # Next version of the rolling release (scripts/next-version.sh): the patch after the last
-          # stable of the month (26.12.0 -> 26.12.1), or YY.MM.0 when a new month starts.
-          stable=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n1 || true)
+          # stable of the month (26.12.0 -> 26.12.1), or YY.M.0 when a new month starts.
+          stable=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+(\.[0-9]+)?$' | sed 's/^v//' | sort -V | tail -n1 || true)
           base=$(bash scripts/next-version.sh)
           pattern="^${base//./\\.}-${TYPE}[.-]([0-9]+)$"
 
