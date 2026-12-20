@@ -13,22 +13,23 @@ import { UpdatesPage } from '../updates/updates';
 import { ServerSettings } from './server-settings';
 import { TbAlertSettings } from './alert-settings';
 import { TbAuditLog } from './audit-log';
+import { TbServerPlugins } from './server-plugins';
 import { TbStyleSetting } from './style-setting';
 import { locale } from '../../core/i18n';
 import { TrPipe } from '../../ui/tr.pipe';
 
-type Tab = 'resources' | 'updates' | 'settings' | 'log';
+type Tab = 'resources' | 'updates' | 'settings' | 'log' | 'plugins';
 
 /**
  * Serveur (ADMIN): the ThermoBox server itself, in tabs: its settings (first, where the page
  * opens: temperatures accepted, logo, temperature alerts), its updates, the log of the changes
- * (Journal, 26.12: who changed what), and its resources
+ * (Journal, 26.12: who changed what), its plugins (27.1: Plugins serveur), and its resources
  * (processor, memory, threads, pauses of the garbage collector) over the last minutes. Resources and settings come with 26.12 (API v2); an older server has its
  * updates only.
  */
 @Component({
   selector: 'tb-server-page',
-  imports: [TrPipe, NgTemplateOutlet, TbChart, TbServerLogo, UpdatesPage, ServerSettings, TbStyleSetting, TbAlertSettings, TbAuditLog],
+  imports: [TrPipe, NgTemplateOutlet, TbChart, TbServerLogo, UpdatesPage, ServerSettings, TbStyleSetting, TbAlertSettings, TbAuditLog, TbServerPlugins],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './server.html',
 })
@@ -47,6 +48,7 @@ export class ServerPage implements OnDestroy {
     const t = this.tab();
     if (t === 'updates' || t === 'settings' || t === 'resources') return t;
     if (t === 'log' && this.features.v2()) return t;
+    if (t === 'plugins' && this.features.has('server-plugins')) return t;
     return 'settings';
   });
 

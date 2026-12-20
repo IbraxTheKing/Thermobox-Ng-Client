@@ -72,6 +72,8 @@ const RUNTIME = String.raw`(() => {
   const views = new Map();
   const viewOf = (id, instance, context) => Object.freeze({
     id, instance, context: context ?? null,
+    // Components both clients draw (plugin-components.ts); render: HTML, this client only
+    show: (tree) => call('ui.show', instance, tree),
     render: (html) => call('ui.render', instance, String(html)),
     close: () => call('ui.closeView', instance),
   });
@@ -123,9 +125,19 @@ const RUNTIME = String.raw`(() => {
     return call('ui.' + kind, def);
   };
   const method = (m) => (path, body, query) => call('server.request', m, path, body ?? null, query ?? null);
+  // The routes of its own server plugin (same id): /api/v2/plugin-api/<id>/<path>
+  const api = (m) => (path, body, query) => call('api.request', m, path, body ?? null, query ?? null);
 
   const thermobox = Object.freeze({
     plugin: META,
+    /** Which client runs it: « angular » here, « native » in Thermobox-Client. */
+    client: 'angular',
+    api: Object.freeze({
+      get: (path, query) => call('api.request', 'GET', path, null, query ?? null),
+      post: api('POST'),
+      put: api('PUT'),
+      delete: (path, query) => call('api.request', 'DELETE', path, null, query ?? null),
+    }),
     server: Object.freeze({
       get: (path, query) => call('server.request', 'GET', path, null, query ?? null),
       post: method('POST'),

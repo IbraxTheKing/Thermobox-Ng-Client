@@ -13,9 +13,10 @@ import { ToastService } from '../core/messages';
 import { PreferencesService } from '../core/preferences';
 import { ServerFeaturesService } from '../services/server-features.service';
 import { InstalledPlugin, PanelSlot, PluginManifest, PluginPage, PluginPanel, PluginPermission } from './plugin-model';
-import { dataUrl, text } from './plugin-package';
+import { dataUrl, readPackage, text } from './plugin-package';
 import { PluginTabsService } from './plugin-tabs';
 import { SANDBOX_PAGE, workerCode } from './plugin-runtime';
+import { IconName, PRIME, PluginNode, checkTree } from './plugin-components';
 import { PluginData, PluginStore } from './plugin-store';
 
 /** A plugin started: its sandbox, the port to its worker. */
@@ -30,8 +31,10 @@ interface OpenView {
   plugin: string;
   view: string;
   context: unknown;
-  /** Its HTML, cleaned: what the view shows. */
+  /** Its HTML, cleaned: what the view shows (view.render). */
   html: ReturnType<typeof signal<string>>;
+  /** Or its components (view.show), checked. */
+  tree: ReturnType<typeof signal<PluginNode[] | null>>;
 }
 
 const ICONS = /^pi-[a-z0-9-]{1,40}$/;
@@ -102,6 +105,17 @@ export class PluginHostService {
         if (key && list) list.filter((p) => p.enabled).forEach((p) => this.start(p));
       });
     });
+    // The client parts of the server's plugins, when this device accepts them for this server
+    effect(() => {
+      const key = this.auth.key();
+      const base = this.server.base();
+      const offered = this.features.has('server-plugins');
+      const accepted = this.serverAccepted();
+      untracked(() => {
+        if (key && offered && accepted) void this.syncServerParts(base);
+        else this.serverParts.set(offered ? [] : null);
+      });
+    });
     // The look changes: the plugins are told
     effect(() => {
       const theme = this.prefs.theme();
@@ -128,6 +142,8 @@ export class PluginHostService {
 
   private start(p: InstalledPlugin): void {
     if (this.running.has(p.manifest.id) || !this.runsHere(p.manifest)) return;
+    // The part of a server plugin: on its server only, and only while this device accepts them
+    if (isServerPart(p) && (p.source !== serverSource(this.server.base()) || !this.serverAccepted())) return;
     const code = text(p, p.manifest.main);
     if (code == null) return;
     const frame = this.doc.createElement('iframe');
@@ -167,7 +183,7 @@ export class PluginHostService {
     this.doc.head.querySelectorAll(`style[data-plugin="${CSS.escape(id)}"]`).forEach((s) => s.remove());
     this.allPages.update((l) => l.filter((x) => x.plugin !== id));
     this.allPanels.update((l) => l.filter((x) => x.plugin !== id));
-    for (const v of this.views.values()) if (v.plugin === id) v.html.set('');
+    for (const v of this.views.values()) if (v.plugin === id) (v.html.set(''), v.tree.set(null));
     // What it changed in the app goes back as it was
     if (this.modeOwner === id) {
       this.modeOwner = null;
@@ -216,15 +232,109 @@ export class PluginHostService {
     return this.running.has(id);
   }
 
+  // ---------------------------------------------------------------- server plugins
+
+  /** This device runs the client parts of the server's plugins (per server; off by default). */
+  readonly serverAccepted = computed(() => {
+    this.acceptedTick();
+    try {
+      return localStorage.getItem(`tb-server-plugins:${this.server.base()}`) === 'on';
+    } catch {
+      return false;
+    }
+  });
+  private readonly acceptedTick = signal(0);
+
+  /** What the server offers (null: it has no server plugins), with what is on this device. */
+  readonly serverParts = signal<{ id: string; name: string; version: string; sha256: string }[] | null>(null);
+  readonly serverSyncing = signal(false);
+
+  setServerAccepted(on: boolean): void {
+    try {
+      const k = `tb-server-plugins:${this.server.base()}`;
+      if (on) localStorage.setItem(k, 'on');
+      else localStorage.removeItem(k);
+    } catch {
+      /* private mode: for this session only */
+    }
+    this.acceptedTick.update((n) => n + 1);
+    if (!on) void this.dropServerParts(this.server.base());
+  }
+
+  /**
+   * The client parts of the plugins running on the server at [base]: those new or changed are
+   * downloaded (their SHA-256 checked) and started; those the server no longer has are removed.
+   * A part keeps the state the user gave it (off stays off). A plugin of the same id installed
+   * otherwise (archive, repository) is left alone.
+   */
+  async syncServerParts(base: string): Promise<void> {
+    if (this.serverSyncing()) return;
+    this.serverSyncing.set(true);
+    try {
+      const list = await firstValueFrom(this.http.get<{ plugins: { id: string; name: string; version: string; sha256: string; url: string }[] }>(this.server.url('/server-plugins/client')));
+      if (this.server.base() !== base) return;
+      const parts = (list?.plugins ?? []).filter((x) => /^[a-z0-9][a-z0-9.-]{1,62}[a-z0-9]$/.test(x.id) && /^[0-9a-f]{64}$/.test(x.sha256));
+      this.serverParts.set(parts.map(({ id, name, version, sha256 }) => ({ id, name, version, sha256 })));
+      const source = serverSource(base);
+      const installed = this.installed() ?? (await PluginStore.all());
+      let changed = false;
+      for (const part of parts) {
+        const mine = installed.find((x) => x.manifest.id === part.id);
+        if (mine && mine.source !== source) continue;
+        if (mine && mine.sha256 === part.sha256) continue;
+        try {
+          const bytes = await firstValueFrom(this.http.get(this.server.url(`/server-plugins/${part.id}/client.tbplugin`), { responseType: 'arraybuffer' }));
+          const pkg = await readPackage(new Uint8Array(bytes));
+          if (pkg.sha256 !== part.sha256) throw new Error($localize`l'archive reçue n'est pas celle annoncée par le serveur`);
+          if (pkg.manifest.id !== part.id) throw new Error($localize`l'archive est celle d'un autre plugin`);
+          await PluginStore.put({ manifest: pkg.manifest, files: pkg.files, sha256: pkg.sha256, source, enabled: mine?.enabled ?? true, installedAt: new Date().toISOString() });
+          changed = true;
+        } catch (e) {
+          this.fail(part.id, $localize`Partie client du plugin serveur non installée : ${errorMessage(e)}`);
+        }
+      }
+      for (const p of installed) {
+        if (p.source === source && !parts.some((x) => x.id === p.manifest.id)) {
+          this.stop(p.manifest.id);
+          await PluginStore.remove(p.manifest.id);
+          changed = true;
+        }
+      }
+      if (changed) await this.reload();
+    } catch (e) {
+      this.toasts.error($localize`Plugins du serveur indisponibles`, errorMessage(e));
+    } finally {
+      this.serverSyncing.set(false);
+    }
+  }
+
+  private async dropServerParts(base: string): Promise<void> {
+    const source = serverSource(base);
+    const mine = (this.installed() ?? []).filter((p) => p.source === source);
+    for (const p of mine) {
+      this.stop(p.manifest.id);
+      await PluginStore.remove(p.manifest.id);
+    }
+    this.serverParts.set([]);
+    if (mine.length) await this.reload();
+  }
+
   // ---------------------------------------------------------------- views
 
   /** A page or panel shown: the plugin is asked to fill it. Returns its instance and its HTML. */
-  openView(plugin: string, view: string, context: unknown): { instance: string; html: ReturnType<typeof signal<string>> } {
+  openView(plugin: string, view: string, context: unknown): { instance: string; html: OpenView['html']; tree: OpenView['tree'] } {
     const instance = `v${++this.seq}`;
     const html = signal('');
-    this.views.set(instance, { plugin, view, context, html });
+    const tree = signal<PluginNode[] | null>(null);
+    this.views.set(instance, { plugin, view, context, html, tree });
     this.send(plugin, 'view:open', { view, instance, context });
-    return { instance, html };
+    return { instance, html, tree };
+  }
+
+  /** An image of the archive of [plugin] (a data: URL), for its components. */
+  asset(plugin: string, path: string): string | null {
+    const p = this.installed()?.find((x) => x.manifest.id === plugin);
+    return p ? dataUrl(p, path) : null;
   }
 
   closeView(instance: string): void {
@@ -280,9 +390,20 @@ export class PluginHostService {
       case 'ui.render': {
         const v = this.views.get(String(a[0]));
         if (!v || v.plugin !== id) throw new Error('unknown view instance');
+        v.tree.set(null);
         v.html.set(this.cleanHtml(p, String(a[1] ?? '')));
         return null;
       }
+      case 'ui.show': {
+        const v = this.views.get(String(a[0]));
+        if (!v || v.plugin !== id) throw new Error('unknown view instance');
+        const tree = checkTree(a[1]);
+        v.html.set('');
+        v.tree.set(tree);
+        return null;
+      }
+      case 'api.request':
+        return this.ownApi(p, String(a[0]), a[1], a[2], a[3]);
       case 'ui.closeView':
         return null;
       case 'ui.css':
@@ -376,6 +497,27 @@ export class PluginHostService {
     }
     try {
       return await firstValueFrom(this.http.request(m, this.server.url(s), { body: body ?? undefined, params }));
+    } catch (e) {
+      throw new Error(errorMessage(e));
+    }
+  }
+
+  /**
+   * A call to the routes of its own server plugin (the same id), with the account's rights: no
+   * permission needed, it reaches nothing else (/api/v2/plugin-api/<its id>/…).
+   */
+  private async ownApi(p: InstalledPlugin, verb: string, path: unknown, body: unknown, query: unknown): Promise<unknown> {
+    const m = verb.toUpperCase();
+    if (!['GET', 'POST', 'PUT', 'DELETE'].includes(m)) throw new Error('method not allowed');
+    if (!this.features.has('server-plugins')) throw new Error('this server has no server plugins');
+    const s = String(path ?? '');
+    if (!/^\/[A-Za-z0-9/_.:%-]*$/.test(s) || s.includes('..') || s.startsWith('//')) throw new Error('invalid path');
+    let params = new HttpParams();
+    if (query && typeof query === 'object') {
+      for (const [k, v] of Object.entries(query as Record<string, unknown>)) if (v != null) params = params.set(k, String(v));
+    }
+    try {
+      return await firstValueFrom(this.http.request(m, this.server.url(`/plugin-api/${p.manifest.id}${s}`), { body: body ?? undefined, params }));
     } catch (e) {
       throw new Error(errorMessage(e));
     }
@@ -497,8 +639,19 @@ function label(v: unknown): string {
   return s.slice(0, 40);
 }
 
+/** A PrimeIcon (« pi-cloud »), or one of the icons both clients know (« cloud », plugin-components.ts). */
 function icon(v: unknown, fallback: string): string {
+  if (typeof v === 'string' && v in PRIME) return PRIME[v as IconName];
   return typeof v === 'string' && ICONS.test(v) ? v : fallback;
+}
+
+/** The source of the client parts of the plugins of the server at [base]. */
+export function serverSource(base: string): string {
+  return `server:${base}`;
+}
+
+export function isServerPart(p: Pick<InstalledPlugin, 'source'>): boolean {
+  return p.source.startsWith('server:');
 }
 
 export type { PluginManifest };

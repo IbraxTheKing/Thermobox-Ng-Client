@@ -166,6 +166,7 @@ export class TbAuditLog {
     { id: 'name', label: $localize`Nom du serveur` },
     { id: 'style', label: $localize`Style` },
     { id: 'update', label: $localize`Mises à jour` },
+    { id: 'plugin', label: $localize`Plugins serveur` },
     { id: 'account', label: $localize`Mots de passe` },
     { id: 'audit', label: $localize`Journal` },
   ];
@@ -382,6 +383,24 @@ export class TbAuditLog {
         verb = $localize`a changé son mot de passe`;
         target = null;
         break;
+      case 'plugin': {
+        icon = 'pi-box';
+        verb =
+          act === 'upload'
+            ? $localize`a envoyé le plugin serveur`
+            : act === 'approve'
+              ? $localize`a approuvé le plugin serveur`
+              : act === 'reject'
+                ? $localize`a refusé la nouvelle archive du plugin serveur`
+                : act === 'enable'
+                  ? c['enabled'] === false
+                    ? $localize`a désactivé le plugin serveur`
+                    : $localize`a activé le plugin serveur`
+                  : act === 'settings'
+                    ? $localize`a modifié les réglages du plugin serveur`
+                    : $localize`a supprimé le plugin serveur`;
+        break;
+      }
       case 'audit': {
         icon = 'pi-history';
         target = null;

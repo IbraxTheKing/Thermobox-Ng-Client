@@ -21,6 +21,11 @@
       <i class="pi pi-history"></i>Journal
     </button>
   }
+  @if (features.has('server-plugins')) {
+    <button i18n type="button" role="tab" [class.tb-seg-on]="current() === 'plugins'" [attr.aria-selected]="current() === 'plugins'" (click)="open('plugins')">
+      <i class="pi pi-box"></i>Plugins
+    </button>
+  }
   <button i18n type="button" role="tab" [class.tb-seg-on]="current() === 'resources'" [attr.aria-selected]="current() === 'resources'" (click)="open('resources')">
     <i class="pi pi-chart-line"></i>Ressources
   </button>
@@ -32,6 +37,9 @@
   }
   @case ('log') {
     <tb-audit-log />
+  }
+  @case ('plugins') {
+    <tb-server-plugins />
   }
   @case ('settings') {
     <div class="tb-setup-again">

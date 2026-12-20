@@ -1,0 +1,27 @@
+{
+  "id": "ax.ibr.weather",
+  "name": "Météo",
+  "version": "1.0.0",
+  "description": "La météo du site (Open-Meteo, sans clé) relevée par le serveur, gardée à côté des mesures : température dehors, ciel, vent ; dans l'Aperçu, sur chaque salle et sur une page de courbes.",
+  "author": "ThermoBox",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/IbraxTheKing/Thermobox-Plugins/tree/main/server/weather",
+  "minServer": "27.1",
+  "main": "server.js",
+  "permissions": ["climate.read", "rooms.read", "storage", "network", "tasks", "routes", "client"],
+  "network": ["api.open-meteo.com"],
+  "tables": {
+    "hourly": {
+      "columns": { "at": "datetime", "temperature": "number", "humidity": "number", "wind": "number", "code": "integer" },
+      "indexes": [["at"]]
+    }
+  },
+  "settings": [
+    { "key": "latitude", "label": "Latitude du site", "type": "number", "default": 49.2833, "description": "En degrés décimaux (Elbeuf : 49.2833)" },
+    { "key": "longitude", "label": "Longitude du site", "type": "number", "default": 1.0083, "description": "En degrés décimaux (Elbeuf : 1.0083)" },
+    { "key": "place", "label": "Nom du lieu", "type": "string", "default": "Elbeuf" },
+    { "key": "interval", "label": "Relevé toutes les (minutes)", "type": "integer", "default": 30 },
+    { "key": "keepDays", "label": "Garder l'historique (jours)", "type": "integer", "default": 400 }
+  ],
+  "client": "client"
+}

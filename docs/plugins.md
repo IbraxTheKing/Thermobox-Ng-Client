@@ -114,7 +114,7 @@ const handlers = {
     refresh: async (view, event) => { /* event.values: the named fields of the view; event.data: the data-* */ },
   },
 };
-// view: { id, instance, context, render(html), close() }
+// view: { id, instance, context, show(components), render(html), close() }
 
 thermobox.ui.css(':root { --md-primary: #1c6fb8; }');   // ui.theme: replaces its previous call
 thermobox.ui.toast('Enregistré', 'info');               // 'info' | 'warn' | 'error'
@@ -142,7 +142,90 @@ await thermobox.notify('Salle 101', 'Trop chaude');     // notifications
 
 thermobox.on('app:route', ({ url }) => {});             // the page shown changed
 thermobox.on('app:theme', ({ theme }) => {});           // 'light' | 'dark'
+
+thermobox.client                                        // 'angular' here, 'native' in Thermobox-Client
+
+// The routes of its own server plugin (the same id, ThermoBox 27.1): no permission needed, it
+// reaches /api/v2/plugin-api/<its id>/… only
+await thermobox.api.get('/now');
+await thermobox.api.get('/history', { hours: 24 });     // query
+await thermobox.api.post('/notes', { text: '…' });      // put, delete too
 ```
+
+## Universal plugins: this client and the native client
+
+A plugin that **adds a feature** works, unchanged, in this client and in the native client
+(Thermobox-Client: WinUI 3, GTK 4, AppKit) when it:
+
+- shows its views with **components** (`view.show(...)`), not HTML (`view.render` is this client's only);
+- asks only for `server.read`, `server.write`, `account`, `ui.pages`, `ui.panels`, `notifications`
+  (`ui.theme`, `ui.mode`, `ui.tabs` and a `theme` CSS are this client's look: Angular only);
+- gives its page icons by the names below (`"cloud"`), not `pi-…`;
+- navigates to the pages both clients have: `/app/overview`, `/app/rooms`, `/app/room/<id>`,
+  `/app/measurements`, `/app/plugins`, `/app/plugin/<id>/<page>`, `/app/profile`,
+  `/app/preferences`, `/app/about`, `/app/management`, `/app/server`.
+
+`"clients": ["angular", "native"]` in plugin.json says it (absent: guessed from the above); the
+list of plugins marks it « Angular et natif ». The same API (`thermobox.*`, asynchronous) runs in
+both: in a Web Worker here, in an embedded QuickJS there, with the same checks.
+
+### Components
+
+`view.show(node)` or `view.show([node, …])`: plain objects `{ type, … }`, checked by both clients
+the same way (`src/app/plugins/plugin-components.ts`; unknown properties are dropped, a mistake is
+an error saying where). 2000 components, 12 levels, 500 rows, 5000 points at most.
+
+| type | properties |
+| --- | --- |
+| `text` | `text`, `style` (`body`, `title`, `subtitle`, `caption`, `muted`, `mono`, `strong`), `tone`, `icon` |
+| `row`, `column` | `children`, `gap` (`none`, `small`, `medium`, `large`), `align` (`start`, `center`, `end`, `stretch`), `wrap` (row) |
+| `grid` | `children`, `columns` (1 to 4) |
+| `card` | `children`, `title`, `subtitle`, `icon` |
+| `stat` | `label`, `value` (number or text), `unit`, `icon`, `tone`, `hint`, `temperature: true` (°C given, shown in the user's unit) |
+| `badge` | `text`, `tone`, `icon` |
+| `notice` | `text`, `title`, `tone` |
+| `table` | `columns: [{ key, label, align }]`, `rows: [{ key: value }]`, `empty` |
+| `list` | `items: [{ title, subtitle, value, icon, action, data }]`, `empty` |
+| `chart` | `kind` (`line`, `bar`), `series: [{ name, points: [{ x, y }], tone }]` (x: ISO date, number or label), `unit`, `height`, `temperature` |
+| `button` | `label`, `action`, `style` (`primary`, `secondary`, `danger`, `text`), `icon`, `data`, `disabled` |
+| `field` | `name`, `label`, `kind` (`text`, `number`, `select`, `switch`, `date`, `textarea`), `value`, `options: [{ value, label }]`, `placeholder`, `min`, `max`, `step`, `hint`, `change` (an action sent when it changes) |
+| `form` | `children`, `action`, `submit` (its button) |
+| `image` | `src` (an image of the archive), `alt`, `height` |
+| `link` | `label`, `to` (a page of the app), `icon` |
+| `divider`, `spacer` | `size` (spacer) |
+| `progress` | `value` (0 to 1), `label`, `tone` |
+
+`tone`: `neutral`, `info`, `good`, `warn`, `bad`. Icons: `home`, `building`, `layers`, `room`,
+`thermometer`, `sun`, `moon`, `cloud`, `rain`, `snow`, `wind`, `drop`, `bolt`, `warning`, `info`,
+`check`, `close`, `clock`, `calendar`, `chart`, `bell`, `user`, `users`, `settings`, `refresh`,
+`plus`, `minus`, `edit`, `trash`, `search`, `star`, `heart`, `arrow-up`, `arrow-down`,
+`arrow-right`, `external`, `download`, `upload`, `lock`, `key`, `server`, `box`, `list`, `table`,
+`leaf`, `fire`.
+
+A button, a list item with an `action`, a form or a field with `change` call
+`handlers.actions[action](view, { action, values, data })`: `values` holds every field of the view
+by its `name` (kept from one `show()` to the next while the view is open).
+
+```js
+thermobox.ui.page({ id: 'notes', title: 'Notes', icon: 'edit' }, {
+  open: (view) => view.show([
+    { type: 'card', title: 'Nouvelle note', children: [
+      { type: 'form', action: 'add', submit: 'Ajouter', children: [{ type: 'field', name: 'text', label: 'Texte' }] },
+    ] },
+  ]),
+  actions: { add: async (view, e) => { await thermobox.storage.set('last', e.values.text); thermobox.ui.toast('Ajoutée'); } },
+});
+```
+
+The ids of the pages and panels of a plugin are one list: a page and a panel never share an id.
+
+## Server plugins
+
+A ThermoBox server (27.1) may run plugins of its own (wiki of the server: « Plugins serveur »).
+Those with a client part send it to the clients: a plugin of this format, run like the others,
+only while connected to that server and only once the user accepts them (Plugins › Du serveur).
+Its archive comes from the server (`/api/v2/server-plugins/client`), its SHA-256 checked; the user
+can turn each one off. Such a part calls its server plugin with `thermobox.api`.
 
 ### The HTML of a view
 
