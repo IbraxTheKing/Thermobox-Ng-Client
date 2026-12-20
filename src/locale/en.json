@@ -4031,6 +4031,22 @@
     "fr": "Automatique",
     "en": "Automatic"
   },
+  "2767405694196486510": {
+    "fr": "{$START_TAG_STRONG}Sources du serveur{$CLOSE_TAG_STRONG}",
+    "en": "{$START_TAG_STRONG}Server sources{$CLOSE_TAG_STRONG}"
+  },
+  "5446421679676944233": {
+    "fr": "ThermoBox est sous licence AGPL 3.0 : chaque utilisateur peut obtenir les sources du serveur qu'il utilise. S'il fait tourner un fork, donnez son adresse et ce qu'il change. Vide : le dépôt d'où vient cette version.",
+    "en": "ThermoBox is licensed under the AGPL 3.0: every user can get the sources of the server they use. If it runs a fork, give its address and what it changes. Empty: the repository this version comes from."
+  },
+  "8159585438923825277": {
+    "fr": "Ce que le fork change (facultatif)",
+    "en": "What the fork changes (optional)"
+  },
+  "2203399314392454948": {
+    "fr": "Ce que le fork change",
+    "en": "What the fork changes"
+  },
   "651512327928581508": {
     "fr": "Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée.",
     "en": "A setpoint outside these bounds is refused; a measurement outside them is taken for a sensor error and ignored."
@@ -4042,6 +4058,18 @@
   "1140877002957190551": {
     "fr": "Modifications non enregistrées",
     "en": "Unsaved changes"
+  },
+  "3177784398180436089": {
+    "fr": "Donnée par un administrateur :",
+    "en": "Given by an administrator:"
+  },
+  "2932454602476012812": {
+    "fr": "Donnée par THERMOBOX_SOURCE_URL :",
+    "en": "Given by THERMOBOX_SOURCE_URL:"
+  },
+  "9060103310168032997": {
+    "fr": "Celle de cette version :",
+    "en": "This version's:"
   },
   "1778597973847119963": {
     "fr": "Choisi par un administrateur.",
@@ -5610,6 +5638,14 @@
   "3783042854089147367": {
     "fr": "Dernière version publiée du client",
     "en": "Latest published client version"
+  },
+  "8209777500386312328": {
+    "fr": "Sources de ce serveur (version modifiée)",
+    "en": "Sources of this server (modified version)"
+  },
+  "605984162921441416": {
+    "fr": "Sources de ce serveur",
+    "en": "Sources of this server"
   },
   "3098115779394756108": {
     "fr": " sur ",

@@ -1160,3 +1160,6 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 .tb-plugin-here { display: flex; align-items: center; gap: 10px; color: var(--md-on-surface-variant); font-size: .9rem; }
 .tb-plugin-here > span { cursor: pointer; }
 .tb-plugin-platform.tb-plugin-elsewhere { color: var(--tb-heating, #a8701c); }
+
+/* Two fields on top of each other in a setting (Serveur › Sources) */
+.tb-setting-control.tb-setting-stack { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: min(320px, 100%); }
