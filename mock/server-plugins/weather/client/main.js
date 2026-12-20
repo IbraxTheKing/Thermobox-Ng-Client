@@ -2,7 +2,8 @@
 // Les données viennent du plugin serveur du même nom (thermobox.api).
 
 const one = (v) => (v == null ? null : Math.round(v * 10) / 10);
-const time = (iso) => new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+// HH:MM à la main : QuickJS (client natif) n'a pas Intl
+const time = (iso) => { const d = new Date(iso); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 
 function nowCard(w, extra) {
   if (!w) return { type: 'notice', tone: 'info', text: "Pas encore de relevé : le serveur interroge Open-Meteo toutes les quelques minutes." };
