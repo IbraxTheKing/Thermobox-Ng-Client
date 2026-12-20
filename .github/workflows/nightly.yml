@@ -2,7 +2,7 @@ name: Nightly pre-release
 
 # Thermobox client, same logic as the ThermoBox server (its nightly.yml).
 # Nightly of the next version, built from the dev/ branch. The client is a rolling release: after
-# the stable 26.12.0, in December, dev/ prepares 26.12.1 (26.12.1-nightly.<n>); in January, 27.01.0
+# the stable 26.12.0, in December, dev/ prepares 26.12.1 (26.12.1-nightly.<n>); in January, 27.1.0
 # (format of the README; the former nightlies in -nightly-<n> are still counted).
 #
 # Branch built: dev/<series> (e.g. dev/26.11) when it exists, else the "dev" branch, else the only
@@ -37,13 +37,13 @@ jobs:
           fetch-depth: 0   # every tag and every branch
 
       # Version: the next one of the rolling release (scripts/next-version.sh), 26.12.1 after
-      # 26.12.0 in December, 27.01.0 in January. Series: its YY.MM, for the dev/<series> branch.
+      # 26.12.0 in December, 27.1.0 in January. Series: its YY.M, for the dev/<series> branch.
       - name: dev/ branch and version
         id: version
         env:
           REQUESTED: ${{ inputs.branch }}
         run: |
-          stable=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n1 || true)
+          stable=$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+(\.[0-9]+)?$' | sed 's/^v//' | sort -V | tail -n1 || true)
           base=$(bash scripts/next-version.sh)
           series=${base%.*}
 
