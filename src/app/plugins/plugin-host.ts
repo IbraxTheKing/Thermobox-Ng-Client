@@ -128,6 +128,8 @@ export class PluginHostService {
     effect(() => {
       const key = this.auth.key();
       const list = this.installed();
+      // The engine of the server installed or removed: the parts of its plugins follow
+      this.features.has('server-plugins');
       untracked(() => {
         this.stopAll();
         if (key && list) list.filter((p) => p.enabled).forEach((p) => this.start(p));
@@ -180,7 +182,7 @@ export class PluginHostService {
   private start(p: InstalledPlugin): void {
     if (this.running.has(p.manifest.id) || !this.runsHere(p.manifest)) return;
     // The part of a server plugin: on its server only, and only while this device accepts them
-    if (isServerPart(p) && (p.source !== serverSource(this.server.base()) || !this.serverAccepted())) return;
+    if (isServerPart(p) && (!this.features.has('server-plugins') || p.source !== serverSource(this.server.base()) || !this.serverAccepted())) return;
     const code = text(p, p.manifest.main);
     if (code == null) return;
     const frame = this.doc.createElement('iframe');
