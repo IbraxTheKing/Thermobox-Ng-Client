@@ -1923,6 +1923,18 @@
     "fr": "Windows, macOS et Linux : installez l'application Thermobox pour en ajouter.",
     "en": "Windows, macOS and Linux: install the Thermobox app to add some."
   },
+  "1913861416866432031": {
+    "fr": "Le support des plugins est désactivé",
+    "en": "Plugin support is off"
+  },
+  "5829737537427751398": {
+    "fr": "Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Rien n'est chargé tant que vous ne l'activez pas.",
+    "en": "A plugin adds pages, panels or a style to Thermobox. Nothing is loaded until you turn it on."
+  },
+  "2743168877604136360": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Activer les plugins",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Turn plugins on"
+  },
   "5411875488374887353": {
     "fr": " Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Il s'exécute isolé, sans accès à Internet : il ne passe que par l'API du client, avec les permissions que vous acceptez. ",
     "en": " A plugin adds pages, panels or a look to Thermobox. It runs isolated, without Internet access: it only goes through the API of the client, with the permissions you accept. "
@@ -2258,6 +2270,14 @@
   "1859693947045353647": {
     "fr": "La liste des touches, par page ; aussi avec {$START_TAG_KBD}?{$CLOSE_TAG_KBD}",
     "en": "The list of keys, page by page; also with {$START_TAG_KBD}?{$CLOSE_TAG_KBD}"
+  },
+  "7332981217292291832": {
+    "fr": "Support des plugins",
+    "en": "Plugin support"
+  },
+  "4452858630217513752": {
+    "fr": "Sur cet appareil. Désactivé, rien des plugins n'est chargé ; ceux déjà installés sont gardés.",
+    "en": "On this device. When off, nothing of the plugins is loaded; those already installed are kept."
   },
   "8276660208901015052": {
     "fr": "Des pages, des panneaux ou un style en plus, installés depuis un dépôt ou une archive",
@@ -3755,6 +3775,10 @@
     "fr": "Plugins serveur",
     "en": "Server plugins"
   },
+  "9158005903795959306": {
+    "fr": "Moteur de plugins",
+    "en": "Plugin engine"
+  },
   "2272120300351402791": {
     "fr": "Mots de passe",
     "en": "Passwords"
@@ -4031,6 +4055,14 @@
     "fr": "a supprimé le plugin serveur",
     "en": "removed the server plugin"
   },
+  "4909420061369606515": {
+    "fr": "a installé PluginEngine, le moteur des plugins serveur",
+    "en": "installed PluginEngine, the engine of the server plugins"
+  },
+  "2551809445222794511": {
+    "fr": "a retiré PluginEngine, le moteur des plugins serveur",
+    "en": "removed PluginEngine, the engine of the server plugins"
+  },
   "4807898345357738999": {
     "fr": "a réglé la conservation du journal à {$days} jours",
     "en": "set the log to be kept {$days} days"
@@ -4099,6 +4131,38 @@
     "fr": "Envoyer une partie aux clients qui acceptent les plugins du serveur",
     "en": "Send a part to the clients that accept the server's plugins"
   },
+  "3296320371689870627": {
+    "fr": "Le support des plugins du serveur : un paquet à part, installé seulement si vous en voulez. Sans lui, le serveur reste plus léger et aucun plugin ne peut y tourner.",
+    "en": "Plugin support for the server: a separate package, installed only if you want it. Without it, the server stays lighter and no plugin can run on it."
+  },
+  "2847901615218759062": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retirer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Remove"
+  },
+  "6119413865533386947": {
+    "fr": "Installation de PluginEngine",
+    "en": "Installing PluginEngine"
+  },
+  "7869040925700004830": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En marche",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Running"
+  },
+  "2484774674968832067": {
+    "fr": "installé par {$INTERPOLATION}",
+    "en": "installed by {$INTERPOLATION}"
+  },
+  "5937012252254196951": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Les plugins sont coupés sur ce serveur (THERMOBOX_PLUGINS=false) : PluginEngine ne peut pas être installé d'ici.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Plugins are turned off on this server (THERMOBOX_PLUGINS=false): PluginEngine cannot be installed from here."
+  },
+  "5041468544908035668": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Le fichier PluginEngine.jar déposé sur le serveur sera utilisé.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} The PluginEngine.jar file put on the server will be used."
+  },
+  "6040224733108740754": {
+    "fr": "Téléchargé par le serveur depuis la release ThermoBox {$INTERPOLATION} (environ 40 Mo), vérifié puis essayé. Sans Internet : déposez PluginEngine.jar dans {$INTERPOLATION_1} sur le serveur.",
+    "en": "Downloaded by the server from the ThermoBox {$INTERPOLATION} release (about 40 MB), verified, then tried. Without Internet: put PluginEngine.jar in {$INTERPOLATION_1} on the server."
+  },
   "1409555137929694310": {
     "fr": " Des fonctions ajoutées au serveur sans toucher à son code : chaque plugin tourne isolé, ne peut ni modifier ni supprimer les données de ThermoBox, et n'a que les permissions que vous approuvez. ",
     "en": " Features added to the server without touching its code: each plugin runs isolated, can neither change nor delete ThermoBox's data, and only has the permissions you approve. "
@@ -4122,10 +4186,6 @@
   "2453944834136795752": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En attente d'approbation",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Waiting for approval"
-  },
-  "7869040925700004830": {
-    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En marche",
-    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Running"
   },
   "5514025713468404639": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Arrêté",
@@ -4167,6 +4227,14 @@
     "fr": "Rien dans le journal.",
     "en": "Nothing in the log."
   },
+  "3030494834412599483": {
+    "fr": "Retirer PluginEngine",
+    "en": "Remove PluginEngine"
+  },
+  "9107814406218924865": {
+    "fr": "Les plugins du serveur s'arrêtent et le moteur est supprimé. Les plugins, leurs réglages et leurs données sont gardés : ils repartent si vous le réinstallez.",
+    "en": "The server's plugins stop and the engine is deleted. The plugins, their settings and their data are kept: they start again if you reinstall it."
+  },
   "993290464693561266": {
     "fr": "Supprimer le plugin serveur",
     "en": "Remove the server plugin"
@@ -4182,6 +4250,26 @@
   "8237151640544154092": {
     "fr": "Sans cela, ses tables restent dans la base : il les retrouve s'il est réinstallé. Rien d'autre de la base n'est touché.",
     "en": "Otherwise its tables stay in the database: it finds them again if reinstalled. Nothing else in the database is touched."
+  },
+  "7417196831158766178": {
+    "fr": "{$n} Mo",
+    "en": "{$n} MB"
+  },
+  "4377188474996790530": {
+    "fr": "PluginEngine installé",
+    "en": "PluginEngine installed"
+  },
+  "3179113573863067846": {
+    "fr": "PluginEngine non installé",
+    "en": "PluginEngine not installed"
+  },
+  "5028121858697563084": {
+    "fr": "PluginEngine retiré : aucun plugin ne tourne plus sur le serveur",
+    "en": "PluginEngine removed: no plugin runs on the server any more"
+  },
+  "64716478991110373": {
+    "fr": "PluginEngine",
+    "en": "PluginEngine"
   },
   "8928232018621265691": {
     "fr": "{$PH} reçu : lisez ce qu'il demande, puis approuvez-le",
@@ -6422,6 +6510,14 @@
   "7216398619205393425": {
     "fr": "Masquer le détail",
     "en": "Hide the detail"
+  },
+  "3527710078111595939": {
+    "fr": "Installation…",
+    "en": "Installing…"
+  },
+  "2194613594928903827": {
+    "fr": "Installer PluginEngine",
+    "en": "Install PluginEngine"
   },
   "5227129153752089494": {
     "fr": "Ce plugin demande",

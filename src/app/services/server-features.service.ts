@@ -90,6 +90,13 @@ export class ServerFeaturesService {
     });
   }
 
+  /** What the server can do has changed (PluginEngine installed or removed): asked again. */
+  async refresh(): Promise<void> {
+    const base = this.server.base();
+    const info = await firstValueFrom(this.http.get<ServerInfo>(this.server.url('/server')));
+    if (this.server.base() === base) this.versions.update(base, info);
+  }
+
   async loadLimits(): Promise<void> {
     try {
       this.limits.set(await firstValueFrom(this.http.get<TemperatureLimits>(this.server.url('/server/limits'))));

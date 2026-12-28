@@ -167,6 +167,7 @@ export class TbAuditLog {
     { id: 'style', label: $localize`Style` },
     { id: 'update', label: $localize`Mises à jour` },
     { id: 'plugin', label: $localize`Plugins serveur` },
+    { id: 'engine', label: $localize`Moteur de plugins` },
     { id: 'account', label: $localize`Mots de passe` },
     { id: 'audit', label: $localize`Journal` },
   ];
@@ -399,6 +400,12 @@ export class TbAuditLog {
                   : act === 'settings'
                     ? $localize`a modifié les réglages du plugin serveur`
                     : $localize`a supprimé le plugin serveur`;
+        break;
+      }
+      case 'engine': {
+        icon = 'pi-box';
+        target = null;
+        verb = act === 'install' ? $localize`a installé PluginEngine, le moteur des plugins serveur` : $localize`a retiré PluginEngine, le moteur des plugins serveur`;
         break;
       }
       case 'audit': {

@@ -39,7 +39,37 @@ function tablesOf(m) {
   return Object.entries(m.tables ?? {}).map(([name, t]) => ({ name, physical: prefix(m.id) + name, columns: t.columns }));
 }
 
-export function serverPluginRoutes({ route, ok, empty, error, elements, canSee }) {
+// PluginEngine: installed at the start of the demo (PLUGIN_ENGINE=off: not yet), its download made up
+export const pluginEngine = { running: process.env.PLUGIN_ENGINE !== 'off', installing: false, downloaded: 0, by: 'admin', at: new Date().toISOString() };
+const ENGINE_SIZE = 36_908_023;
+
+export function serverPluginRoutes({ route: add, ok, empty, error, elements, canSee }) {
+  const engineDto = () => ({
+    allowed: true, installed: pluginEngine.running, version: pluginEngine.running ? '27.1.0' : null, running: pluginEngine.running, installing: pluginEngine.installing,
+    downloaded: pluginEngine.downloaded, total: pluginEngine.installing ? ENGINE_SIZE : 0, error: null, size: pluginEngine.running ? ENGINE_SIZE : null,
+    installedAt: pluginEngine.running ? pluginEngine.at : null, installedBy: pluginEngine.running ? pluginEngine.by : null, fileReady: false,
+    folder: '/var/lib/thermobox/engine', serverVersion: '27.1.0',
+  });
+  add('GET', '/api/v2/plugin-engine', 'ADMIN', () => ok(engineDto()));
+  add('POST', '/api/v2/plugin-engine/install', 'ADMIN', ({ user }) => {
+    if (pluginEngine.installing) return error(409, 'PluginEngine is being installed');
+    Object.assign(pluginEngine, { installing: true, downloaded: 0, by: user.username });
+    const t = setInterval(() => {
+      pluginEngine.downloaded = Math.min(ENGINE_SIZE, pluginEngine.downloaded + ENGINE_SIZE / 5);
+      if (pluginEngine.downloaded < ENGINE_SIZE) return;
+      clearInterval(t);
+      Object.assign(pluginEngine, { installing: false, running: true, at: new Date().toISOString() });
+    }, 600);
+    return ok(engineDto());
+  });
+  add('DELETE', '/api/v2/plugin-engine', 'ADMIN', () => ((pluginEngine.running = false), ok(engineDto())));
+  // Without the engine: no plugin runs, as on the real server
+  const route = (method, path, access, handler) =>
+    add(method, path, access, (c) => {
+      if (!pluginEngine.running && path.startsWith('/api/v2/plugin-api/')) return error(404, 'No server plugin running');
+      return handler(c);
+    });
+
   const weatherFiles = folder(new URL('weather/', DIR).pathname);
   const manifest = JSON.parse(new TextDecoder().decode(weatherFiles['plugin.json']));
   const client = Object.fromEntries(Object.entries(weatherFiles).filter(([k]) => k.startsWith('client/')).map(([k, v]) => [k.slice(7), v]));

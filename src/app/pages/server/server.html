@@ -21,7 +21,7 @@
       <i class="pi pi-history"></i>Journal
     </button>
   }
-  @if (features.has('server-plugins')) {
+  @if (features.has('plugin-engine') || features.has('server-plugins')) {
     <button i18n type="button" role="tab" [class.tb-seg-on]="current() === 'plugins'" [attr.aria-selected]="current() === 'plugins'" (click)="open('plugins')">
       <i class="pi pi-box"></i>Plugins
     </button>

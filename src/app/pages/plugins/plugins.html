@@ -4,7 +4,7 @@
       <span i18n class="tb-eyebrow">Application de bureau</span>
       <h1 i18n>Plugins</h1>
     </div>
-    @if (host.supported) {
+    @if (host.on()) {
       <div class="tb-head-actions">
         <label class="tb-btn" [class.tb-busy]="busy() === 'archive'">
           <i class="pi pi-upload"></i><ng-container i18n>Installer une archive…</ng-container>
@@ -19,6 +19,13 @@
       <span class="tb-empty-icon"><i class="pi pi-box"></i></span>
       <strong i18n>Les plugins sont réservés aux applications de bureau</strong>
       <span i18n>Windows, macOS et Linux : installez l'application Thermobox pour en ajouter.</span>
+    </div>
+  } @else if (!host.on()) {
+    <div class="tb-empty">
+      <span class="tb-empty-icon"><i class="pi pi-box"></i></span>
+      <strong i18n>Le support des plugins est désactivé</strong>
+      <span i18n>Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Rien n'est chargé tant que vous ne l'activez pas.</span>
+      <button i18n type="button" class="tb-btn" (click)="turnOn()"><i class="pi pi-check"></i>Activer les plugins</button>
     </div>
   } @else {
     <p i18n class="tb-muted tb-plugins-intro">

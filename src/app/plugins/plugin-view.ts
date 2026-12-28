@@ -141,7 +141,7 @@ export class TbPluginPanels {
   private readonly host = inject(PluginHostService);
   readonly slot = input.required<PanelSlot>();
   readonly context = input<unknown>(null);
-  protected readonly panels = computed(() => (this.host.supported ? this.host.panels().filter((p) => p.slot === this.slot()) : []));
+  protected readonly panels = computed(() => (this.host.on() ? this.host.panels().filter((p) => p.slot === this.slot()) : []));
   protected nameOf(id: string): string {
     return this.host.installed()?.find((x) => x.manifest.id === id)?.manifest.name ?? id;
   }

@@ -19,6 +19,16 @@ import { SANDBOX_PAGE, workerCode } from './plugin-runtime';
 import { IconName, PRIME, PluginNode, checkTree } from './plugin-components';
 import { PluginData, PluginStore } from './plugin-store';
 
+/** Préférences › Support des plugins, on this device: « on », « off », null before it was chosen. */
+const SUPPORT = 'tb-plugins-support';
+const readSupport = (): string | null => {
+  try {
+    return localStorage.getItem(SUPPORT);
+  } catch {
+    return 'off';
+  }
+};
+
 /** A plugin started: its sandbox, the port to its worker. */
 interface Running {
   plugin: InstalledPlugin;
@@ -68,6 +78,12 @@ export class PluginHostService {
 
   /** Plugins exist in the desktop apps only. */
   readonly supported = TARGET.desktopOs != null;
+  /**
+   * Préférences › Support des plugins, on this device: off unless the user turns it on. Off,
+   * nothing of the plugins exists here: none read, none started, no page, nothing asked to the
+   * server. Those installed stay, for the day it is turned on again.
+   */
+  readonly on = signal(this.supported && readSupport() === 'on');
   /** This system: a plugin made for others is not started here. */
   readonly os = TARGET.desktopOs;
 
@@ -95,7 +111,19 @@ export class PluginHostService {
 
   constructor() {
     if (!this.supported) return;
-    void this.reload();
+    // Before this setting, plugins were always there: a device that has some keeps them
+    if (readSupport() == null) {
+      void PluginStore.all()
+        .then((l) => this.setSupport(l.length > 0))
+        .catch(() => undefined);
+    }
+    effect(() => {
+      const on = this.on();
+      untracked(() => {
+        if (on) void this.reload();
+        else this.installed.set(null);
+      });
+    });
     // The account logged in: its plugins started; another account or none: stopped
     effect(() => {
       const key = this.auth.key();
@@ -109,7 +137,7 @@ export class PluginHostService {
     effect(() => {
       const key = this.auth.key();
       const base = this.server.base();
-      const offered = this.features.has('server-plugins');
+      const offered = this.on() && this.features.has('server-plugins');
       const accepted = this.serverAccepted();
       untracked(() => {
         if (key && offered && accepted) void this.syncServerParts(base);
@@ -121,6 +149,15 @@ export class PluginHostService {
       const theme = this.prefs.theme();
       untracked(() => this.broadcast('app:theme', { theme }));
     });
+  }
+
+  setSupport(on: boolean): void {
+    try {
+      localStorage.setItem(SUPPORT, on ? 'on' : 'off');
+    } catch {
+      /* private mode: for this session only */
+    }
+    this.on.set(on);
   }
 
   async reload(): Promise<void> {
