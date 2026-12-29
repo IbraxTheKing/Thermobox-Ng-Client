@@ -79,6 +79,23 @@ export interface PluginEngineStatus {
   serverVersion: string;
 }
 
+/** A version of PluginEngine the server can install (27.1, « plugin-engine-versions »). */
+export interface PluginEngineVersion {
+  version: string;
+  prerelease: boolean;
+  publishedAt: string | null;
+  size: number;
+  installed: boolean;
+  /** The version of the server itself. */
+  server: boolean;
+  /** Null: only known once downloaded. */
+  compatible: boolean | null;
+  /** Why this server cannot run it. */
+  reason: string | null;
+  /** The plugins in use it would not run: refused as long as there is one. */
+  blockers: { id: string; name: string; version: string; reason: string }[];
+}
+
 /**
  * Serveur › Plugins serveur (ADMIN, server with the « server-plugins » feature): the plugins of
  * the server, an archive sent, approved or refused, their settings, their log. /api/v2/server-plugins.
@@ -115,8 +132,14 @@ export class ServerPluginsService {
     }
   }
 
-  async installEngine(): Promise<void> {
-    this.engine.set(await firstValueFrom(this.http.post<PluginEngineStatus>(this.server.url('/plugin-engine/install'), {})));
+  engineVersions(): Promise<PluginEngineVersion[]> {
+    return firstValueFrom(this.http.get<PluginEngineVersion[]>(this.server.url('/plugin-engine/versions')));
+  }
+
+  /** [version]: that one, else the server's (or the file put on the server by hand). */
+  async installEngine(version?: string): Promise<void> {
+    const params: Record<string, string> = version ? { version } : {};
+    this.engine.set(await firstValueFrom(this.http.post<PluginEngineStatus>(this.server.url('/plugin-engine/install'), {}, { params })));
     await this.followEngine();
   }
 

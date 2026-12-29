@@ -4003,6 +4003,14 @@
     "fr": "mesures",
     "en": "measurements"
   },
+  "6818259265364725381": {
+    "fr": "a désactivé HTTPS",
+    "en": "turned HTTPS off"
+  },
+  "322411403539086050": {
+    "fr": "a activé HTTPS",
+    "en": "turned HTTPS on"
+  },
   "4164693804935139516": {
     "fr": "a retiré le nom du serveur",
     "en": "removed the name of the server"
@@ -4103,6 +4111,34 @@
     "fr": "date",
     "en": "date"
   },
+  "6378741667055694304": {
+    "fr": "HTTPS en plus de HTTP",
+    "en": "HTTPS as well as HTTP"
+  },
+  "2556114955287755142": {
+    "fr": "Chiffre les échanges, mots de passe compris. HTTP continue de répondre.",
+    "en": "Encrypts everything sent, passwords included. HTTP goes on answering."
+  },
+  "7934827956682725126": {
+    "fr": "Réglé sur la machine du serveur (THERMOBOX_HTTPS).",
+    "en": "Set on the machine of the server (THERMOBOX_HTTPS)."
+  },
+  "1908030454328516932": {
+    "fr": "Port {$INTERPOLATION}. Certificat valable jusqu'au {$INTERPOLATION_1}.",
+    "en": "Port {$INTERPOLATION}. Certificate valid until {$INTERPOLATION_1}."
+  },
+  "80793502620942529": {
+    "fr": "Le serveur a créé son certificat : les applications demandent une fois de comparer son empreinte SHA-256, un navigateur affiche un avertissement à accepter.",
+    "en": "The server made its own certificate: the apps ask once to compare its SHA-256 fingerprint, a browser shows a warning to accept."
+  },
+  "4580758691398581236": {
+    "fr": "HTTPS activé",
+    "en": "HTTPS turned on"
+  },
+  "3372203618792979545": {
+    "fr": "HTTPS désactivé",
+    "en": "HTTPS turned off"
+  },
   "8578471749416291805": {
     "fr": "Lire les bâtiments, étages et salles",
     "en": "Read the buildings, floors and rooms"
@@ -4162,6 +4198,30 @@
   "6040224733108740754": {
     "fr": "Téléchargé par le serveur depuis la release ThermoBox {$INTERPOLATION} (environ 40 Mo), vérifié puis essayé. Sans Internet : déposez PluginEngine.jar dans {$INTERPOLATION_1} sur le serveur.",
     "en": "Downloaded by the server from the ThermoBox {$INTERPOLATION} release (about 40 MB), verified, then tried. Without Internet: put PluginEngine.jar in {$INTERPOLATION_1} on the server."
+  },
+  "8169253418369810090": {
+    "fr": "Incompatible avec {$INTERPOLATION} : mettez ce plugin à jour ou désactivez-le d'abord.",
+    "en": "Not compatible with {$INTERPOLATION}: update or turn off this plugin first."
+  },
+  "6470717002109848621": {
+    "fr": "Demande un serveur ThermoBox plus récent.",
+    "en": "Needs a newer ThermoBox server."
+  },
+  "4594903262722959285": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installée",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installed"
+  },
+  "5309977433967237512": {
+    "fr": "Installer",
+    "en": "Install"
+  },
+  "1497686850628689081": {
+    "fr": "Aucune version publiée pour l'instant.",
+    "en": "No version published yet."
+  },
+  "3026315784762149339": {
+    "fr": "Choisir une version",
+    "en": "Choose a version"
   },
   "1409555137929694310": {
     "fr": " Des fonctions ajoutées au serveur sans toucher à son code : chaque plugin tourne isolé, ne peut ni modifier ni supprimer les données de ThermoBox, et n'a que les permissions que vous approuvez. ",
@@ -4254,6 +4314,26 @@
   "7417196831158766178": {
     "fr": "{$n} Mo",
     "en": "{$n} MB"
+  },
+  "4692062297732578457": {
+    "fr": "Versions indisponibles",
+    "en": "Versions unavailable"
+  },
+  "483830276447025037": {
+    "fr": "celle du serveur",
+    "en": "the server's"
+  },
+  "6609977305099183547": {
+    "fr": "préversion",
+    "en": "prerelease"
+  },
+  "9177390373860592251": {
+    "fr": "Installer PluginEngine {$version} ?",
+    "en": "Install PluginEngine {$version}?"
+  },
+  "7719372820472662270": {
+    "fr": "Les plugins redémarrent. Si l'un d'eux ne repart pas, la version actuelle est remise.",
+    "en": "The plugins restart. If one of them does not start again, the current version is put back."
   },
   "4377188474996790530": {
     "fr": "PluginEngine installé",
@@ -5267,6 +5347,22 @@
     "fr": "Afficher la suite",
     "en": "Show more"
   },
+  "3707822044418739854": {
+    "fr": "Sur ce réseau",
+    "en": "On this network"
+  },
+  "437291162738985948": {
+    "fr": "Aucun serveur ThermoBox trouvé. Vérifie que cet appareil est sur le même réseau que lui.",
+    "en": "No ThermoBox server found. Check that this device is on the same network."
+  },
+  "6953814659443054145": {
+    "fr": "Recherche sur le réseau…",
+    "en": "Searching the network…"
+  },
+  "379276525849536156": {
+    "fr": "Chercher sur le réseau",
+    "en": "Search the network"
+  },
   "1511129190715440835": {
     "fr": "Fermer le guide",
     "en": "Close the guide"
@@ -5695,14 +5791,6 @@
     "fr": "Couleurs du fond d'écran à partir d'Android 12.",
     "en": "Wallpaper colours from Android 12."
   },
-  "4288726053584380122": {
-    "fr": "iOS ne donne pas sa couleur d'accent aux applications.",
-    "en": "iOS does not share its accent colour with apps."
-  },
-  "8443718862707583046": {
-    "fr": "Ce système ne donne pas sa couleur d'accent à l'application.",
-    "en": "This system does not share its accent colour with the app."
-  },
   "8621294509929585236": {
     "fr": "Le certificat de {$host} a changé depuis que tu lui as fait confiance. Si le serveur n'a pas été réinstallé ni son certificat renouvelé, quelqu'un se fait peut-être passer pour lui.",
     "en": "The certificate of {$host} changed since you trusted it. If the server was not reinstalled and its certificate not renewed, someone may be impersonating it."
@@ -5715,9 +5803,9 @@
     "fr": "Ancienne :",
     "en": "Previous:"
   },
-  "3618524440679465915": {
-    "fr": "{$host} présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle que le serveur affiche au démarrage (« its SHA-256 fingerprint » dans son journal) avant de lui faire confiance :",
-    "en": "{$host} presents a certificate this computer does not know (self-signed). Compare its SHA-256 fingerprint with the one the server prints at startup (“its SHA-256 fingerprint” in its log) before trusting it:"
+  "5478078441031237968": {
+    "fr": "{$host} présente un certificat que ce téléphone ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle du serveur (Serveur › Réglages › HTTPS) avant de lui faire confiance :",
+    "en": "{$host} presents a certificate this phone does not know (self-signed). Compare its SHA-256 fingerprint with the server's (Server › Settings › HTTPS) before trusting it:"
   },
   "2045284836105030206": {
     "fr": "Le certificat du serveur a changé",
@@ -5730,6 +5818,18 @@
   "8616722075355005447": {
     "fr": "Faire confiance",
     "en": "Trust"
+  },
+  "4288726053584380122": {
+    "fr": "iOS ne donne pas sa couleur d'accent aux applications.",
+    "en": "iOS does not share its accent colour with apps."
+  },
+  "8443718862707583046": {
+    "fr": "Ce système ne donne pas sa couleur d'accent à l'application.",
+    "en": "This system does not share its accent colour with the app."
+  },
+  "3064520735963376143": {
+    "fr": "{$host} présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle du serveur (Serveur › Réglages › HTTPS, ou son journal au démarrage) avant de lui faire confiance :",
+    "en": "{$host} presents a certificate this computer does not know (self-signed). Compare its SHA-256 fingerprint with the server's (Server › Settings › HTTPS, or its log at startup) before trusting it:"
   },
   "5812983489899016496": {
     "fr": "certificat refusé",
@@ -6270,10 +6370,6 @@
   "3210778143496232113": {
     "fr": "Provenance",
     "en": "Source"
-  },
-  "5309977433967237512": {
-    "fr": "Installer",
-    "en": "Install"
   },
   "4197638108481298257": {
     "fr": "Fonctionne aussi dans le client natif (Thermobox-Client)",

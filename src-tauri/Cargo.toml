@@ -25,6 +25,9 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 rustls-native-certs = "0.8"
 webpki-roots = "1"
 sha2 = "0.10"
+# The servers of the local network (discovery.rs): the addresses of this computer, the card to ask from
+if-addrs = "0.13"
+socket2 = "0.6"
 base64 = "0.22"
 # Links of the page (GitHub, release notes) in the browser of the system
 tauri-plugin-opener = "2.7"

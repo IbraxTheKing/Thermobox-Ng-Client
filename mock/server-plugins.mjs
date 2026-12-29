@@ -45,20 +45,31 @@ const ENGINE_SIZE = 36_908_023;
 
 export function serverPluginRoutes({ route: add, ok, empty, error, elements, canSee }) {
   const engineDto = () => ({
-    allowed: true, installed: pluginEngine.running, version: pluginEngine.running ? '27.1.0' : null, running: pluginEngine.running, installing: pluginEngine.installing,
+    allowed: true, installed: pluginEngine.running, version: pluginEngine.running ? (pluginEngine.version ?? '27.1.0') : null, running: pluginEngine.running, installing: pluginEngine.installing,
     downloaded: pluginEngine.downloaded, total: pluginEngine.installing ? ENGINE_SIZE : 0, error: null, size: pluginEngine.running ? ENGINE_SIZE : null,
     installedAt: pluginEngine.running ? pluginEngine.at : null, installedBy: pluginEngine.running ? pluginEngine.by : null, fileReady: false,
     folder: '/var/lib/thermobox/engine', serverVersion: '27.1.0',
   });
   add('GET', '/api/v2/plugin-engine', 'ADMIN', () => ok(engineDto()));
-  add('POST', '/api/v2/plugin-engine/install', 'ADMIN', ({ user }) => {
+  // Three versions: a later one that runs everything, one the weather plugin does not accept
+  add('GET', '/api/v2/plugin-engine/versions', 'ADMIN', () => {
+    const now = pluginEngine.running ? (pluginEngine.version ?? '27.1.0') : null;
+    const v = (version, publishedAt, more = {}) => ({ version, prerelease: false, publishedAt, size: ENGINE_SIZE, installed: version === now, server: version === '27.1.0', compatible: true, reason: null, blockers: [], ...more });
+    return ok([
+      v('27.3.0', '2027-03-02T08:00:00Z', { compatible: false, blockers: [{ id: 'ax.ibr.weather', name: 'Météo', version: '1.0.0', reason: 'it is made for PluginEngine 27.2 at most' }] }),
+      v('27.2.0', '2027-02-02T08:00:00Z'),
+      v('27.1.0', '2027-01-05T08:00:00Z'),
+    ]);
+  });
+  add('POST', '/api/v2/plugin-engine/install', 'ADMIN', ({ user, q }) => {
     if (pluginEngine.installing) return error(409, 'PluginEngine is being installed');
     Object.assign(pluginEngine, { installing: true, downloaded: 0, by: user.username });
+    const version = q.get('version') ?? '27.1.0';
     const t = setInterval(() => {
       pluginEngine.downloaded = Math.min(ENGINE_SIZE, pluginEngine.downloaded + ENGINE_SIZE / 5);
       if (pluginEngine.downloaded < ENGINE_SIZE) return;
       clearInterval(t);
-      Object.assign(pluginEngine, { installing: false, running: true, at: new Date().toISOString() });
+      Object.assign(pluginEngine, { installing: false, running: true, version, at: new Date().toISOString() });
     }, 600);
     return ok(engineDto());
   });
