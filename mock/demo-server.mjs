@@ -1330,7 +1330,7 @@ let logo = null;
 const logoVersion = () => (logo ? String(logo.version) : 'default');
 const serverInfo = () =>
   API === 'v2'
-    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'source-code', 'plugin-engine', ...(pluginEngine.running ? ['server-plugins'] : [])], displayName: serverName, source: sourceInfo().url, license: 'AGPL-3.0' }
+    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'source-code', 'plugin-engine', 'plugin-engine-versions', 'https', ...(pluginEngine.running ? ['server-plugins'] : [])], displayName: serverName, source: sourceInfo().url, license: 'AGPL-3.0', httpsPort: null }
     : { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1'] };
 route('GET', '/api/v2/server', 'public', () => ok(serverInfo()));
 serverPluginRoutes({ route, ok, empty, error, elements, canSee });
@@ -1349,6 +1349,15 @@ route('PUT', '/api/v2/server/logo', 'ADMIN', ({ body, req }) => {
 route('DELETE', '/api/v2/server/logo', 'ADMIN', () => ((logo = null), ok(serverInfo())));
 /** The name an ADMIN gives the server (26.12), null without one. */
 let serverName = option('name', null);
+// HTTPS: turned on and off, but this demo has no HTTPS port (httpsPort stays null)
+let https = false;
+const httpsStatus = () => ({
+  enabled: https, running: https, locked: false, port: 8443, error: null, selfSigned: https ? true : null,
+  fingerprint: https ? '49:93:31:B9:B0:C5:44:F5:17:4A:38:1F:80:AE:CF:37:8A:3C:F3:47:2C:F0:FE:7A:9C:3D:9F:CC:E8:FE:BA:A7' : null,
+  validUntil: https ? '2029-04-02T13:34:20Z' : null, names: https ? ['localhost'] : [],
+});
+route('GET', '/api/v2/server/https', 'ADMIN', () => ok(httpsStatus()));
+route('PUT', '/api/v2/server/https', 'ADMIN', ({ body }) => ((https = !!json(body)?.enabled), ok(httpsStatus())));
 route('PUT', '/api/v2/server/name', 'ADMIN', ({ body }) => {
   const name = String(json(body)?.name ?? '').trim().replace(/\s+/g, ' ');
   if ([...name].length > 60) return error(400, 'The name must not exceed 60 characters.');

@@ -1,3 +1,5 @@
+import { LocalNetwork } from '../../app/core/nearby';
+import { DesktopNetwork } from '../desktop/nearby';
 import { SYSTEM_ACCENT } from '../../app/core/accent';
 import { DesktopService } from '../../app/core/desktop';
 import { PAGE_MOTION } from '../../app/core/page-motion';
@@ -31,6 +33,7 @@ export const TARGET: PlatformTarget = {
     await prepareTauri('windows', true);
   },
   providers: [
+    { provide: LocalNetwork, useClass: DesktopNetwork },
     { provide: DesktopService, useClass: WindowsDesktopService },
     { provide: PAGE_MOTION, useClass: WindowsMotion },
     { provide: SYSTEM_ACCENT, useValue: rustAccent },

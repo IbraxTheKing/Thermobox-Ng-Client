@@ -10,6 +10,7 @@ import { MetricsSample, ServerMetricsStore } from '../../services/server-metrics
 import { ChartSeries, TbChart } from '../../ui/chart';
 import { TbServerLogo } from '../../ui/server-logo';
 import { UpdatesPage } from '../updates/updates';
+import { ServerHttps } from './server-https';
 import { ServerSettings } from './server-settings';
 import { TbAlertSettings } from './alert-settings';
 import { TbAuditLog } from './audit-log';
@@ -29,7 +30,7 @@ type Tab = 'resources' | 'updates' | 'settings' | 'log' | 'plugins';
  */
 @Component({
   selector: 'tb-server-page',
-  imports: [TrPipe, NgTemplateOutlet, TbChart, TbServerLogo, UpdatesPage, ServerSettings, TbStyleSetting, TbAlertSettings, TbAuditLog, TbServerPlugins],
+  imports: [TrPipe, NgTemplateOutlet, TbChart, TbServerLogo, UpdatesPage, ServerSettings, ServerHttps, TbStyleSetting, TbAlertSettings, TbAuditLog, TbServerPlugins],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './server.html',
 })

@@ -44,6 +44,8 @@ export interface ServerInfo {
   features?: string[];
   /** The name an ADMIN gave the server (« Siège social »), null without one (26.12, "server-name"). */
   displayName?: string | null;
+  /** The port where it also answers in HTTPS (27.1, "https"); null while it is off. */
+  httpsPort?: number | null;
 }
 
 export interface ServerApi {

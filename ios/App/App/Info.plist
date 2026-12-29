@@ -38,6 +38,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_thermobox._tcp</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Thermobox utilise l'appareil photo pour ajouter la photo d'une salle ou d'un boîtier.</string>
 	<key>NSLocalNetworkUsageDescription</key>

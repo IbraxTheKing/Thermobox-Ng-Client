@@ -1,3 +1,5 @@
+import { LocalNetwork } from '../../app/core/nearby';
+import { DesktopNetwork } from '../desktop/nearby';
 import { SYSTEM_ACCENT } from '../../app/core/accent';
 import { usePalette } from '../../app/core/colors';
 import { DesktopService } from '../../app/core/desktop';
@@ -48,6 +50,7 @@ export const TARGET: PlatformTarget = {
     await prepareTauri('linux');
   },
   providers: [
+    { provide: LocalNetwork, useClass: DesktopNetwork },
     { provide: DesktopService, useClass: LinuxDesktopService },
     { provide: PAGE_MOTION, useClass: LinuxMotion },
     { provide: PAGE_DIALOGS, useClass: AdwPageDialogs },

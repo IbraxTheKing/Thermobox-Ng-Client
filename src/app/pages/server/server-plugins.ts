@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 
 import { errorMessage } from '../../core/api.config';
 import { clockTime, ddmmAtHHmm, parseDate } from '../../core/dates';
-import { ToastService } from '../../core/messages';
-import { ServerPlugin, ServerPluginLog, ServerPluginSetting, ServerPluginsService } from '../../services/server-plugins.service';
+import { locale } from '../../core/i18n';
+import { ConfirmService, ToastService } from '../../core/messages';
+import { PluginEngineVersion, ServerPlugin, ServerPluginLog, ServerPluginSetting, ServerPluginsService } from '../../services/server-plugins.service';
 import { TbSwitch } from '../../ui/controls';
 import { ServerFeaturesService } from '../../services/server-features.service';
 import { TbSheet } from '../../ui/sheet';
@@ -78,6 +79,36 @@ function permissionText(key: string): { label: string; icon: string; risky: bool
             <p i18n class="tb-muted">Téléchargé par le serveur depuis la release ThermoBox {{ e.serverVersion }} (environ 40 Mo), vérifié puis essayé. Sans Internet : déposez PluginEngine.jar dans {{ e.folder }} sur le serveur.</p>
           }
           @if (e.error && !e.installing) { <p class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> {{ e.error }}</p> }
+          @if (e.allowed && !e.installing && features.has('plugin-engine-versions')) {
+            @if (versions(); as list) {
+              <ul class="tb-engine-versions">
+                @for (v of list; track v.version) {
+                  <li>
+                    <div>
+                      <strong>{{ v.version }}</strong>
+                      <span class="tb-muted">{{ versionAbout(v) }}</span>
+                      @if (v.blockers.length) {
+                        <span i18n class="tb-field-error">Incompatible avec {{ blockers(v) }} : mettez ce plugin à jour ou désactivez-le d'abord.</span>
+                      } @else if (v.reason) {
+                        <span i18n class="tb-field-error">Demande un serveur ThermoBox plus récent.</span>
+                      }
+                    </div>
+                    @if (v.installed) {
+                      <span i18n class="tb-tag tb-tag-success"><i class="pi pi-check"></i>Installée</span>
+                    } @else {
+                      <button i18n type="button" class="tb-btn tb-tonal" [disabled]="v.compatible === false || busy() === 'engine'" (click)="installVersion(v)">Installer</button>
+                    }
+                  </li>
+                } @empty {
+                  <li i18n class="tb-muted">Aucune version publiée pour l'instant.</li>
+                }
+              </ul>
+            } @else {
+              <button type="button" class="tb-text-btn" [disabled]="busy() === 'versions'" (click)="loadVersions()">
+                <i class="pi" [class.pi-list]="busy() !== 'versions'" [class.pi-spinner]="busy() === 'versions'" [class.pi-spin]="busy() === 'versions'"></i><ng-container i18n>Choisir une version</ng-container>
+              </button>
+            }
+          }
         } @else {
           <p i18n class="tb-muted">Chargement…</p>
         }
@@ -273,6 +304,7 @@ export class TbServerPlugins implements OnInit {
   protected readonly store = inject(ServerPluginsService);
   protected readonly features = inject(ServerFeaturesService);
   private readonly toasts = inject(ToastService);
+  private readonly confirm = inject(ConfirmService);
 
   protected readonly busy = signal<string | null>(null);
   protected readonly logsOf = signal<string | null>(null);
@@ -296,12 +328,53 @@ export class TbServerPlugins implements OnInit {
     return $localize`${Math.max(1, Math.round(bytes / 1048576))}:n: Mo`;
   }
 
-  protected async installEngine(): Promise<void> {
+  /** The versions of PluginEngine that can be installed; null: not asked for. */
+  protected readonly versions = signal<PluginEngineVersion[] | null>(null);
+
+  protected async loadVersions(): Promise<void> {
+    this.busy.set('versions');
+    try {
+      this.versions.set(await this.store.engineVersions());
+    } catch (e) {
+      this.toasts.error($localize`Versions indisponibles`, errorMessage(e));
+    } finally {
+      this.busy.set(null);
+    }
+  }
+
+  protected versionAbout(v: PluginEngineVersion): string {
+    const date = v.publishedAt ? parseDate(v.publishedAt) : null;
+    return [
+      v.server ? $localize`celle du serveur` : '',
+      v.prerelease ? $localize`préversion` : '',
+      date ? date.toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+      this.mb(v.size),
+    ]
+      .filter((t) => t)
+      .join(', ');
+  }
+
+  protected blockers(v: PluginEngineVersion): string {
+    return v.blockers.map((b) => `${b.name} ${b.version}`).join(', ');
+  }
+
+  protected async installVersion(v: PluginEngineVersion): Promise<void> {
+    const ok = await this.confirm.ask(
+      $localize`Installer PluginEngine ${v.version}:version: ?`,
+      $localize`Les plugins redémarrent. Si l'un d'eux ne repart pas, la version actuelle est remise.`,
+      { confirm: $localize`Installer` },
+    );
+    if (!ok) return;
+    this.versions.set(null);
+    await this.installEngine(v.version);
+  }
+
+  protected async installEngine(version?: string): Promise<void> {
     this.busy.set('engine');
     try {
-      await this.store.installEngine();
+      await this.store.installEngine(version);
       const e = this.store.engine();
-      if (e?.running) {
+      if (e?.running && !e.error) {
         this.toasts.info($localize`PluginEngine installé`);
         await this.store.load();
       } else if (e?.error) this.toasts.error($localize`PluginEngine non installé`, e.error);

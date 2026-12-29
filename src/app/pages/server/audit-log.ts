@@ -163,6 +163,7 @@ export class TbAuditLog {
     { id: 'channel', label: $localize`Canaux d'alerte` },
     { id: 'limits', label: $localize`Températures acceptées` },
     { id: 'logo', label: $localize`Logo du serveur` },
+    { id: 'https', label: 'HTTPS' },
     { id: 'name', label: $localize`Nom du serveur` },
     { id: 'style', label: $localize`Style` },
     { id: 'update', label: $localize`Mises à jour` },
@@ -365,6 +366,11 @@ export class TbAuditLog {
         }
         break;
       }
+      case 'https':
+        icon = 'pi-lock';
+        target = null;
+        verb = c['enabled'] === false ? $localize`a désactivé HTTPS` : $localize`a activé HTTPS`;
+        break;
       case 'name':
         icon = 'pi-tag';
         target = null;

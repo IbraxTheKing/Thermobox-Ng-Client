@@ -23,6 +23,9 @@ public class ThermoboxNativePlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegat
         CAPPluginMethod(name: "menu", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "snackbar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "systemAccent", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "nearbyServers", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "serverCertificate", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trustCertificate", returnType: CAPPluginReturnPromise),
         // Android only: answered so that a shared call never fails
         CAPPluginMethod(name: "configureFab", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "expandFab", returnType: CAPPluginReturnPromise),
@@ -44,6 +47,51 @@ public class ThermoboxNativePlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegat
             self.bridge?.webView?.scrollView.contentInsetAdjustmentBehavior = .never
             self.bridge?.webView?.allowsBackForwardNavigationGestures = false
         }
+    }
+
+    // MARK: - Servers
+
+    private let certificates = ServerCertificates()
+
+    /** The servers of the local network: { servers: ["192.168.1.20:8080"] }; search: every address is tried. */
+    @objc func nearbyServers(_ call: CAPPluginCall) {
+        let done: (Set<String>) -> Void = { call.resolve(["servers": $0.sorted()]) }
+        if call.getBool("search") ?? false {
+            NearbyServers.search(done)
+        } else {
+            NearbyServers.announced(done)
+        }
+    }
+
+    /** The certificate of { host, port }: { accepted, fingerprint, previous }. */
+    @objc func serverCertificate(_ call: CAPPluginCall) {
+        let host = call.getString("host") ?? ""
+        certificates.look(host: host, port: call.getInt("port") ?? 443) { accepted, fingerprint in
+            guard let fingerprint = fingerprint else {
+                call.reject("No certificate")
+                return
+            }
+            let before = self.certificates.trusted(host)
+            var r: [String: Any] = ["accepted": accepted || fingerprint == before, "fingerprint": fingerprint]
+            if let before = before { r["previous"] = before }
+            call.resolve(r)
+        }
+    }
+
+    /** The user compared the fingerprint and trusts it. */
+    @objc func trustCertificate(_ call: CAPPluginCall) {
+        certificates.trust(call.getString("host") ?? "", call.getString("fingerprint") ?? "")
+        call.resolve()
+    }
+
+    /** The page's calls and images: a certificate iOS refuses passes if it is the trusted one. */
+    override public func handleWKWebViewURLAuthenticationChallenge(
+        _ challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) -> Bool {
+        guard let trust = certificates.accepted(challenge) else { return false }
+        completionHandler(.useCredential, URLCredential(trust: trust))
+        return true
     }
 
     // MARK: - Tab bar

@@ -373,6 +373,17 @@ a.tb-pref-link:hover strong { color: var(--md-primary); }
 /* The name of a server (26.12) above its address in the account lists */
 .tb-accounts-server small { flex: none; margin-left: auto; font-size: .75rem; font-weight: 500; opacity: .75; }
 /* Login page: the server reached at the address typed, or the one of this site */
+.tb-nearby { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
+.tb-nearby-server { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 1px solid var(--md-outline-variant); border-radius: 12px; background: transparent; color: var(--md-on-surface); font: inherit; text-align: start; cursor: pointer; }
+.tb-nearby-server:hover { background: color-mix(in srgb, var(--md-on-surface) 6%, transparent); }
+.tb-nearby-server > .pi { color: var(--md-primary); font-size: 1.1rem; }
+.tb-nearby-server > span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.tb-nearby-server .tb-muted { font-size: .82rem; }
+.tb-nearby-search { justify-self: start; }
+.tb-fingerprint { font-size: .78rem; overflow-wrap: anywhere; }
+.tb-engine-versions { list-style: none; margin: 8px 0 0; padding: 0; }
+.tb-engine-versions > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--md-outline-variant); }
+.tb-engine-versions > li > div { display: grid; min-width: 0; }
 .tb-login-server { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--md-on-surface); font-size: .9rem; font-weight: 600; }
 .tb-login-server .tb-server-logo { width: 22px; height: 22px; }
 .tb-login-server-here { margin: -4px 0 14px; }
@@ -601,7 +612,8 @@ button.tb-groups-link:hover .tb-access-edit, button.tb-groups-link:focus-visible
 .tb-accent:disabled { cursor: not-allowed; opacity: .35; filter: grayscale(1); }
 .tb-accents-sep { width: 1px; height: 22px; margin: 0 2px; background: var(--md-outline-variant); }
 :root[data-style="panel"] .tb-accent { border-radius: var(--tb-shape-sm); }
-tb-style-setting { display: block; margin-bottom: 16px; }
+tb-style-setting, tb-server-https { display: block; margin-bottom: 16px; }
+tb-server-https { margin-top: 16px; }
 .tb-toolbar .tb-group-filter { flex: 0 1 240px; min-width: 160px; }
 :root body .tb-access-table td.tb-col-actions { width: 96px; white-space: nowrap; text-align: right; }
 

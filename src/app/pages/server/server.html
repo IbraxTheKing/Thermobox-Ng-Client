@@ -48,6 +48,7 @@
     <tb-style-setting />
     @if (features.v2()) {
       <tb-server-settings />
+      <tb-server-https />
       <tb-alert-settings />
     } @else {
       <ng-container [ngTemplateOutlet]="older" />

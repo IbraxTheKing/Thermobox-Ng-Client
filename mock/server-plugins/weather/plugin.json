@@ -7,6 +7,7 @@
   "license": "AGPL-3.0",
   "homepage": "https://github.com/IbraxTheKing/Thermobox-Plugins/tree/main/server/weather",
   "minServer": "27.1",
+  "engine": "27.1",
   "main": "server.js",
   "permissions": ["climate.read", "rooms.read", "storage", "network", "tasks", "routes", "client"],
   "network": ["api.open-meteo.com"],

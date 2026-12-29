@@ -123,6 +123,57 @@ public class ThermoboxNativePlugin extends Plugin {
     private boolean dark = false;
     private int lastHeight = -1;
 
+    // ------------------------------------------------------------------ servers
+
+    private ServerCertificates certificates;
+
+    @Override
+    public void load() {
+        certificates = new ServerCertificates(getContext());
+        getBridge().setWebViewClient(new ServerCertificates.Client(getBridge(), certificates));
+    }
+
+    /** The servers of the local network: { servers: ["192.168.1.20:8080"] }; search: every address is tried. */
+    @PluginMethod
+    public void nearbyServers(PluginCall call) {
+        boolean search = Boolean.TRUE.equals(call.getBoolean("search", false));
+        new Thread(() -> {
+            JSObject r = new JSObject();
+            r.put("servers", new JSArray(search ? NearbyServers.search() : NearbyServers.announced(1200)));
+            call.resolve(r);
+        }, "nearby-servers").start();
+    }
+
+    /**
+     * The certificate of { host, port }: { accepted, fingerprint, previous }. accepted: Android knows
+     * it, or the user trusted this very one; previous: the one trusted before, when it changed.
+     */
+    @PluginMethod
+    public void serverCertificate(PluginCall call) {
+        String host = call.getString("host", "");
+        int port = call.getInt("port", 443);
+        new Thread(() -> {
+            try {
+                ServerCertificates.Seen seen = ServerCertificates.look(host, port);
+                String before = certificates.trusted(host);
+                JSObject r = new JSObject();
+                r.put("accepted", seen.accepted || (seen.fingerprint != null && seen.fingerprint.equals(before)));
+                r.put("fingerprint", seen.fingerprint);
+                r.put("previous", before);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+            }
+        }, "server-certificate").start();
+    }
+
+    /** The user compared the fingerprint and trusts it. */
+    @PluginMethod
+    public void trustCertificate(PluginCall call) {
+        certificates.trust(call.getString("host", ""), call.getString("fingerprint", ""));
+        call.resolve();
+    }
+
     // ------------------------------------------------------------------ helpers
 
     /** Material 3 context (the app is AppCompat), light or dark as the page. */

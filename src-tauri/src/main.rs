@@ -24,6 +24,7 @@
 //! API calls go through tauri-plugin-http (see src/app/core/desktop.ts). Updates of the app
 //! itself: updater.rs.
 
+mod discovery;
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(target_os = "macos")]
@@ -368,7 +369,7 @@ fn main() {
             let _ = app;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![settings_window, snap_layouts, system_accent, page_ready, window_acrylic, window_theme, app_language, decoration_layout, clipboard_text, linux_options, set_linux_options, native_chrome, mac_style, settings_height, about_window, tls::tls_pins, tls::tls_probe, tls::tls_fetch, updater::updater_support, updater::updater_check, updater::updater_install]);
+        .invoke_handler(tauri::generate_handler![discovery::nearby_servers, settings_window, snap_layouts, system_accent, page_ready, window_acrylic, window_theme, app_language, decoration_layout, clipboard_text, linux_options, set_linux_options, native_chrome, mac_style, settings_height, about_window, tls::tls_pins, tls::tls_probe, tls::tls_fetch, updater::updater_support, updater::updater_check, updater::updater_install]);
     let builder = if updates { builder.plugin(tauri_plugin_updater::Builder::new().build()) } else { builder };
     #[cfg(target_os = "macos")]
     let builder = builder
