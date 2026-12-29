@@ -97,7 +97,12 @@ export class PluginsPage implements OnInit {
   protected readonly platforms = platformsText;
 
   ngOnInit(): void {
-    if (this.host.supported) void this.repos.readAll();
+    if (this.host.on()) void this.repos.readAll();
+  }
+
+  protected turnOn(): void {
+    this.host.setSupport(true);
+    void this.repos.readAll();
   }
 
   private matches(m: Filterable): boolean {

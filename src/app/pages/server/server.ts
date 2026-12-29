@@ -48,7 +48,7 @@ export class ServerPage implements OnDestroy {
     const t = this.tab();
     if (t === 'updates' || t === 'settings' || t === 'resources') return t;
     if (t === 'log' && this.features.v2()) return t;
-    if (t === 'plugins' && this.features.has('server-plugins')) return t;
+    if (t === 'plugins' && (this.features.has('plugin-engine') || this.features.has('server-plugins'))) return t;
     return 'settings';
   });
 

@@ -4,6 +4,13 @@ The desktop apps (Windows, macOS, Linux: Tauri) take plugins: pages of their own
 navigation, panels in the Overview and in the rooms, a look for the whole app, all through the
 API of the client. The web client and the mobile apps have none.
 
+They are off until the user turns them on (Préférences › Support des plugins, or the Plugins
+page), on each device: off, nothing is read, started or asked to the server, and the navigation has
+no Plugins entry. A device that already had plugins before this setting keeps them on.
+
+The plugins of a **server** need its own package, PluginEngine, which an administrator installs or
+removes from any client (Serveur › Plugins; features `plugin-engine` and `server-plugins`).
+
 A plugin never reaches the network. Its code runs in a Web Worker started in a sandboxed iframe
 (`sandbox="allow-scripts"`: an opaque origin, nothing of the app reachable) whose
 Content-Security-Policy forbids every connection; the worker inherits it, and its first lines

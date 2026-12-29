@@ -5,6 +5,7 @@ import { clockTime, ddmmAtHHmm, parseDate } from '../../core/dates';
 import { ToastService } from '../../core/messages';
 import { ServerPlugin, ServerPluginLog, ServerPluginSetting, ServerPluginsService } from '../../services/server-plugins.service';
 import { TbSwitch } from '../../ui/controls';
+import { ServerFeaturesService } from '../../services/server-features.service';
 import { TbSheet } from '../../ui/sheet';
 import { TrPipe } from '../../ui/tr.pipe';
 
@@ -41,6 +42,49 @@ function permissionText(key: string): { label: string; icon: string; risky: bool
   imports: [TrPipe, TbSwitch, TbSheet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (features.has('plugin-engine')) {
+      <section class="tb-panel tb-splugins" aria-labelledby="tb-engine-title">
+        <div class="tb-splugins-head">
+          <div>
+            <h2 class="tb-pref-heading" id="tb-engine-title">PluginEngine</h2>
+            <p i18n class="tb-muted">Le support des plugins du serveur : un paquet à part, installé seulement si vous en voulez. Sans lui, le serveur reste plus léger et aucun plugin ne peut y tourner.</p>
+          </div>
+          @if (store.engine(); as e) {
+            @if (e.installing) {
+              <button type="button" class="tb-btn tb-busy" disabled>{{ 'Installation…' | tr }}</button>
+            } @else if (e.running) {
+              <button i18n type="button" class="tb-btn tb-flat tb-danger" (click)="engineOpen.set(true)"><i class="pi pi-trash"></i>Retirer</button>
+            } @else if (e.allowed) {
+              <button type="button" class="tb-btn" [class.tb-busy]="busy() === 'engine'" [disabled]="busy() === 'engine'" (click)="installEngine()">
+                <i class="pi pi-download"></i>{{ 'Installer PluginEngine' | tr }}
+              </button>
+            }
+          }
+        </div>
+        @if (store.engine(); as e) {
+          @if (e.installing) {
+            <progress class="tb-engine-progress" [attr.value]="e.total ? e.downloaded : null" [attr.max]="e.total || null" i18n-aria-label aria-label="Installation de PluginEngine"></progress>
+            @if (e.total) { <p class="tb-muted">{{ mb(e.downloaded) }} / {{ mb(e.total) }}</p> }
+          } @else if (e.running) {
+            <p class="tb-splugin-line">
+              <span i18n class="tb-tag tb-tag-success"><i class="pi pi-play"></i>En marche</span>
+              <span class="tb-muted">{{ e.version }}@if (e.size) { · {{ mb(e.size) }} }@if (e.installedBy) { · <ng-container i18n>installé par {{ e.installedBy }}</ng-container> }</span>
+            </p>
+          } @else if (!e.allowed) {
+            <p i18n class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> Les plugins sont coupés sur ce serveur (THERMOBOX_PLUGINS=false) : PluginEngine ne peut pas être installé d'ici.</p>
+          } @else if (e.fileReady) {
+            <p i18n class="tb-muted"><i class="pi pi-file"></i> Le fichier PluginEngine.jar déposé sur le serveur sera utilisé.</p>
+          } @else {
+            <p i18n class="tb-muted">Téléchargé par le serveur depuis la release ThermoBox {{ e.serverVersion }} (environ 40 Mo), vérifié puis essayé. Sans Internet : déposez PluginEngine.jar dans {{ e.folder }} sur le serveur.</p>
+          }
+          @if (e.error && !e.installing) { <p class="tb-plugin-error"><i class="pi pi-exclamation-triangle"></i> {{ e.error }}</p> }
+        } @else {
+          <p i18n class="tb-muted">Chargement…</p>
+        }
+      </section>
+    }
+
+    @if (features.has('server-plugins')) {
     <section class="tb-panel tb-splugins" aria-labelledby="tb-splugins-title">
       <div class="tb-splugins-head">
         <div>
@@ -197,6 +241,16 @@ function permissionText(key: string): { label: string; icon: string; risky: bool
       </article>
     }
 
+    }
+
+    <tb-sheet [(open)]="engineOpen" i18n-title title="Retirer PluginEngine" [width]="440">
+      <p i18n>Les plugins du serveur s'arrêtent et le moteur est supprimé. Les plugins, leurs réglages et leurs données sont gardés : ils repartent si vous le réinstallez.</p>
+      <div class="tb-actions">
+        <button i18n type="button" class="tb-btn tb-flat" (click)="engineOpen.set(false)">Annuler</button>
+        <button i18n type="button" class="tb-btn tb-danger" [disabled]="busy() === 'engine'" (click)="removeEngine()"><i class="pi pi-trash"></i>Retirer</button>
+      </div>
+    </tb-sheet>
+
     <tb-sheet [(open)]="removeOpen" i18n-title title="Supprimer le plugin serveur" [width]="440">
       @if (removing(); as p) {
         <p i18n>{{ p.name }} sera arrêté et son archive supprimée du serveur.</p>
@@ -217,6 +271,7 @@ function permissionText(key: string): { label: string; icon: string; risky: bool
 })
 export class TbServerPlugins implements OnInit {
   protected readonly store = inject(ServerPluginsService);
+  protected readonly features = inject(ServerFeaturesService);
   private readonly toasts = inject(ToastService);
 
   protected readonly busy = signal<string | null>(null);
@@ -230,8 +285,44 @@ export class TbServerPlugins implements OnInit {
 
   protected readonly text = permissionText;
 
+  protected readonly engineOpen = signal(false);
+
   ngOnInit(): void {
-    void this.store.load();
+    void this.store.loadEngine();
+    if (this.features.has('server-plugins')) void this.store.load();
+  }
+
+  protected mb(bytes: number): string {
+    return $localize`${Math.max(1, Math.round(bytes / 1048576))}:n: Mo`;
+  }
+
+  protected async installEngine(): Promise<void> {
+    this.busy.set('engine');
+    try {
+      await this.store.installEngine();
+      const e = this.store.engine();
+      if (e?.running) {
+        this.toasts.info($localize`PluginEngine installé`);
+        await this.store.load();
+      } else if (e?.error) this.toasts.error($localize`PluginEngine non installé`, e.error);
+    } catch (e) {
+      this.toasts.error($localize`PluginEngine non installé`, errorMessage(e));
+    } finally {
+      this.busy.set(null);
+    }
+  }
+
+  protected async removeEngine(): Promise<void> {
+    this.busy.set('engine');
+    try {
+      await this.store.removeEngine();
+      this.toasts.info($localize`PluginEngine retiré : aucun plugin ne tourne plus sur le serveur`);
+    } catch (e) {
+      this.toasts.error($localize`PluginEngine`, errorMessage(e));
+    } finally {
+      this.busy.set(null);
+      this.engineOpen.set(false);
+    }
   }
 
   protected async upload(input: HTMLInputElement): Promise<void> {

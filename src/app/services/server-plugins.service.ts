@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { ServerService, errorMessage } from '../core/api.config';
 import { onAccountChange } from '../core/auth';
+import { ServerFeaturesService } from './server-features.service';
 
 export interface ServerPluginPermission { key: string; label: string; new: boolean }
 export interface ServerPluginTable { name: string; physical: string; columns: Record<string, string> }
@@ -58,6 +59,26 @@ export interface ServerPlugin {
 }
 export interface ServerPluginLog { at: string; level: 'debug' | 'info' | 'warn' | 'error'; text: string }
 
+/** PluginEngine, the package that runs the plugins of a server: installed apart, or not at all. */
+export interface PluginEngineStatus {
+  /** False: THERMOBOX_PLUGINS=false on the machine. */
+  allowed: boolean;
+  installed: boolean;
+  version: string | null;
+  running: boolean;
+  installing: boolean;
+  downloaded: number;
+  total: number;
+  error: string | null;
+  size: number | null;
+  installedAt: string | null;
+  installedBy: string | null;
+  /** A PluginEngine.jar was put in [folder] by hand (server without Internet). */
+  fileReady: boolean;
+  folder: string;
+  serverVersion: string;
+}
+
 /**
  * Serveur › Plugins serveur (ADMIN, server with the « server-plugins » feature): the plugins of
  * the server, an archive sent, approved or refused, their settings, their log. /api/v2/server-plugins.
@@ -66,18 +87,53 @@ export interface ServerPluginLog { at: string; level: 'debug' | 'info' | 'warn' 
 export class ServerPluginsService {
   private readonly http = inject(HttpClient);
   private readonly server = inject(ServerService);
+  private readonly features = inject(ServerFeaturesService);
 
   readonly plugins = signal<ServerPlugin[] | null>(null);
   /** False: THERMOBOX_PLUGINS=false, none runs on this server. */
   readonly active = signal(true);
   readonly error = signal<string | null>(null);
 
+  /** Null: not read yet, or a server of before PluginEngine (its plugins are always there). */
+  readonly engine = signal<PluginEngineStatus | null>(null);
+
   constructor() {
-    onAccountChange(() => this.plugins.set(null));
+    onAccountChange(() => (this.plugins.set(null), this.engine.set(null)));
   }
 
   private url(path = ''): string {
     return this.server.url(`/server-plugins${path}`);
+  }
+
+  async loadEngine(): Promise<void> {
+    if (!this.features.has('plugin-engine')) return;
+    try {
+      this.engine.set(await firstValueFrom(this.http.get<PluginEngineStatus>(this.server.url('/plugin-engine'))));
+      if (this.engine()?.installing) await this.followEngine();
+    } catch (e) {
+      this.error.set(errorMessage(e));
+    }
+  }
+
+  async installEngine(): Promise<void> {
+    this.engine.set(await firstValueFrom(this.http.post<PluginEngineStatus>(this.server.url('/plugin-engine/install'), {})));
+    await this.followEngine();
+  }
+
+  async removeEngine(): Promise<void> {
+    this.engine.set(await firstValueFrom(this.http.delete<PluginEngineStatus>(this.server.url('/plugin-engine'))));
+    await this.features.refresh();
+  }
+
+  /** The server downloads and tries it by itself: asked where it is until it is done. */
+  private async followEngine(): Promise<void> {
+    const base = this.server.base();
+    while (this.engine()?.installing) {
+      await new Promise((r) => setTimeout(r, 700));
+      if (this.server.base() !== base) return;
+      this.engine.set(await firstValueFrom(this.http.get<PluginEngineStatus>(this.server.url('/plugin-engine'))));
+    }
+    await this.features.refresh();
   }
 
   async load(): Promise<void> {

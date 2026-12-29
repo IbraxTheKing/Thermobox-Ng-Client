@@ -1184,6 +1184,8 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 
 /* Serveur › Plugins serveur */
 .tb-splugins { margin: 0 0 16px; }
+.tb-engine-progress { width: 100%; height: 6px; margin-top: 12px; accent-color: var(--tb-accent); }
+.tb-splugins-head + p { margin: 10px 0 0; }
 .tb-splugins-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .tb-splugins-head p { margin: 4px 0 0; max-width: 60ch; }
 .tb-splugin-pending { display: grid; gap: 8px; padding: 12px; border-radius: var(--tb-shape-sm); background: color-mix(in srgb, var(--tb-heating, #e67e22) 8%, var(--md-surface-container, transparent)); }
