@@ -8,6 +8,7 @@ import { PlatformService } from '../../core/platform';
 import { ColorBlind, PageBackground, ThemeChoice, PreferencesService } from '../../core/preferences';
 import { STATE_PRESETS, StateColorService, THERMOBOX_STATES } from '../../core/state-colors';
 import { StateColors } from '../../core/colors';
+import { PluginHostService } from '../../plugins/plugin-host';
 import { ServerFeaturesService } from '../../services/server-features.service';
 import { TbSwitch } from '../../ui/controls';
 import { DesktopService } from '../../core/desktop';
@@ -56,6 +57,7 @@ export class PreferencesPage {
   protected readonly accent = inject(AccentService);
   protected readonly features = inject(ServerFeaturesService);
   protected readonly desktop = inject(DesktopService);
+  protected readonly plugins = inject(PluginHostService);
   protected readonly appUpdate = inject(AppUpdateService);
   protected readonly updates = inject(ClientUpdateService);
   /** What this platform adds (platforms/<name>/: TARGET). */

@@ -7,6 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ServerService, readableAddress, errorMessage, toBase } from '../../core/api.config';
 import { ApiVersionService } from '../../core/api-version';
 import { AuthService, Account, openable, byServer } from '../../core/auth';
+import { TbNearbyServers } from '../../ui/nearby-servers';
 import { TbServerLogo } from '../../ui/server-logo';
 import { PlatformService } from '../../core/platform';
 import { PreferencesService } from '../../core/preferences';
@@ -23,7 +24,7 @@ import { TrPipe } from '../../ui/tr.pipe';
  */
 @Component({
   selector: 'tb-login',
-  imports: [TrPipe, RouterLink, TbPassword, TbServerLogo],
+  imports: [TrPipe, RouterLink, TbPassword, TbNearbyServers, TbServerLogo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login.html',
 })

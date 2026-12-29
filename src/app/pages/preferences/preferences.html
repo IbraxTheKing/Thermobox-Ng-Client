@@ -249,8 +249,20 @@
         </button>
       </div>
     }
-    <!-- Desktop apps: their plugins, in a page of their own -->
-    @if (desktop.active && !standalone()) {
+    <!-- Desktop apps: the plugins, off unless asked for; on, a page of their own -->
+    @if (plugins.supported) {
+      <div class="tb-prefs tb-prefs-more">
+        <div class="tb-pref">
+          <span class="tb-section-icon"><i class="pi pi-box"></i></span>
+          <div class="tb-pref-text">
+            <strong i18n>Support des plugins</strong>
+            <span i18n class="tb-muted">Sur cet appareil. Désactivé, rien des plugins n'est chargé ; ceux déjà installés sont gardés.</span>
+          </div>
+          <tb-switch [checked]="plugins.on()" (checkedChange)="plugins.setSupport($event)" i18n-label label="Support des plugins" />
+        </div>
+      </div>
+    }
+    @if (plugins.on() && !standalone()) {
       <div class="tb-prefs tb-prefs-more">
         <a routerLink="/app/plugins" class="tb-pref tb-pref-link tb-pref-plugins">
           <span class="tb-section-icon"><i class="pi pi-box"></i></span>

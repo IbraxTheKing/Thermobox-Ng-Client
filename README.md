@@ -153,19 +153,19 @@ after a failure.
 ## Versions
 
 The client is a **rolling release**: one line of versions, each one replacing the previous. The
-numbers look like the server's, `YY.MM.PATCH` maybe followed by a prerelease, but they do not mean
+numbers look like the server's, `YY.M.PATCH` maybe followed by a prerelease (the month without a leading zero since 27.1: `27.1.0`, not `27.01.0`), but they do not mean
 the same thing:
 
-- `YY.MM` is the month the version came out in, not a series kept compatible with a server;
+- `YY.M` is the month the version came out in, not a series kept compatible with a server;
 - `PATCH` counts the updates of that month, **fixes and new features alike**: there are no more
   corrective and feature updates for the client, only the next version;
-- the first version of a month is `YY.MM.0`, even when the month before had no version.
+- the first version of a month is `YY.M.0`, even when the month before had no version.
 
 | Version             | What it is                                                                  |
 | ------------------- | --------------------------------------------------------------------------- |
 | `26.12.0`           | stable, first version of December 2026                                      |
 | `26.12.1`           | next version of December, with fixes and/or features                        |
-| `27.01.0`           | first version of January 2027                                               |
+| `27.1.0`            | first version of January 2027                                               |
 | `26.12.1-beta.1`    | beta of the next version, then `-rc.1`…                                     |
 | `26.12.1-nightly.3` | built every night from the `dev` branch                                     |
 
@@ -193,12 +193,12 @@ Same workflows as the server (`.github/workflows`):
   attaches `thermobox-ng-client-<version>.zip`, the client built from that tag with its version
 - **Beta / RC** (`prerelease.yml`): started by hand (Actions tab); numbers the next version
   (`26.12.1-beta.N`, `-rc.N`) from the last stable, builds the chosen branch, creates the pre-release
-- **Nightly** (`nightly.yml`): every night, builds `dev/<YY.MM>`, else `dev`, and publishes
+- **Nightly** (`nightly.yml`): every night, builds `dev/<YY.M>`, else `dev`, and publishes
   `<next version>-nightly.N` when there are new commits. The cron only reads the file on the default
   branch (`main`)
 
 The next version is given by `scripts/next-version.sh`: the patch after the last stable when it is
-of the current month (`26.12.0` → `26.12.1`), else `YY.MM.0` of the current month (`27.01.0`).
+of the current month (`26.12.0` → `26.12.1`), else `YY.M.0` of the current month (`27.1.0`).
 - **Desktop apps** (`desktop.yml`): the Windows, macOS and Linux apps, added to each of these
   releases (and built on each change of `src-tauri/`); see [docs/desktop.md](docs/desktop.md). They
   update themselves from these releases (signed files and `latest.json`, once the signing key is

@@ -11,12 +11,12 @@ const RANKS: Record<string, number> = { nightly: 0, alpha: 1, beta: 2, rc: 3 };
 
 /**
  * Version number, of the client and of the ThermoBox server (common/update/Version.kt):
- * `YY.MM.PATCH`, maybe followed by a prerelease (`-nightly.N`, `-beta.N`, `-rc.N`, or
+ * `YY.M.PATCH` (no leading zero in the month since 27.1), maybe followed by a prerelease (`-nightly.N`, `-beta.N`, `-rc.N`, or
  * `-nightly-N`), `v` prefix accepted.
  * - The server: a monthly series (`26.11`) whose versions are compatible with each other, the
  *   update from one to another is a patch (corrective), a new series a feature update.
  * - The client is a rolling release: PATCH counts every update of the month, fixes and features
- *   alike (26.12.0, 26.12.1… then 27.01.0); its updates have no type.
+ *   alike (26.12.0, 26.12.1… then 27.1.0); its updates have no type.
  * - `-lts`: a long-term support version of the server (26.10.8-lts), stable, not a prerelease: a
  *   server on an LTS only goes to a newer LTS.
  */
@@ -32,9 +32,11 @@ export class Version {
   ) {}
 
   static read(tag: string | null | undefined): Version | null {
-    const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)[.-]?(\d+)?)?$/.exec(tag?.trim() ?? '');
-    if (!m) return null;
-    return new Version(tag!.trim(), +m[1], +m[2], +m[3], m[4]?.toLowerCase() ?? null, m[5] ? +m[5] : 0);
+    // YY.M.PATCH, the month without a leading zero since 27.1 (27.01.0 still read: the same
+    // version); without a patch, 27.1 and 27.1-alpha.1 are 27.1.0 and 27.1.0-alpha.1
+    const m = /^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-([A-Za-z]+)[.-]?(\d+)?)?$/.exec(tag?.trim() ?? '');
+    if (!m || +m[2] < 1 || +m[2] > 12) return null;
+    return new Version(tag!.trim(), +m[1], +m[2], m[3] ? +m[3] : 0, m[4]?.toLowerCase() ?? null, m[5] ? +m[5] : 0);
   }
 
   /** Long-term support (`-lts`). */
@@ -52,9 +54,9 @@ export class Version {
     return this.prerelease ?? 'stable';
   }
 
-  /** « 26.11 » */
+  /** « 26.11 », « 27.1 » */
   get series(): string {
-    return `${this.year}.${String(this.month).padStart(2, '0')}`;
+    return `${this.year}.${this.month}`;
   }
 
   sameSeries(other: Version): boolean {

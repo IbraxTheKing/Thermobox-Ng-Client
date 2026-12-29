@@ -24,7 +24,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 function version() {
   const v = clientVersion();
   const m = FORMAT.exec(v);
-  const marketing = m ? `${+m[1]}.${+m[2]}.${+m[3]}` : '0.0.1';
+  const marketing = m ? `${+m[1]}.${+m[2]}.${+(m[3] ?? 0)}` : '0.0.1';
   console.log(`marketing=${marketing}`);
   console.log(`build=${androidVersionCode(v)}`);
 }

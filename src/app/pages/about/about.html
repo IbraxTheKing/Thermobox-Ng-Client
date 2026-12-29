@@ -104,6 +104,18 @@
   <!-- Repositories -->
   <h2 i18n class="tb-list-title">Code source</h2>
   <nav class="tb-list-group" i18n-aria-label aria-label="Dépôts GitHub">
+    <!-- AGPL-3.0: the sources of the server this client talks to, a fork's when it runs one -->
+    @if (source(); as src) {
+      <a class="tb-list-row" [href]="src.commitUrl && !src.modified ? src.commitUrl : src.url" target="_blank" rel="noopener">
+        <span class="tb-list-icon"><i class="pi" [class.pi-code]="src.modified" [class.pi-github]="!src.modified"></i></span>
+        <span class="tb-list-text">
+          <strong>{{ src.modified ? ('Sources de ce serveur (version modifiée)' | tr) : ('Sources de ce serveur' | tr) }}</strong>
+          <span class="tb-muted">{{ src.url }} · {{ src.license }}@if (src.commit) { · {{ src.commit.slice(0, 7) }} }</span>
+          @if (src.note) { <span class="tb-muted">{{ src.note }}</span> }
+        </span>
+        <i class="pi pi-external-link tb-list-continuation"></i>
+      </a>
+    }
     @for (d of repositories(); track d.url) {
       <a class="tb-list-row" [href]="d.url" target="_blank" rel="noopener">
         <span class="tb-list-icon"><i class="pi pi-github"></i></span>

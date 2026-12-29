@@ -1,3 +1,5 @@
+import { LocalNetwork } from '../../app/core/nearby';
+import { DesktopNetwork } from '../desktop/nearby';
 import { SYSTEM_ACCENT, browserAccent } from '../../app/core/accent';
 import { DesktopService } from '../../app/core/desktop';
 import { DESKTOP_ACCENT_WHY } from '../desktop/accent';
@@ -37,6 +39,7 @@ export const TARGET: PlatformTarget = {
     await prepareTauri('macos');
   },
   providers: [
+    { provide: LocalNetwork, useClass: DesktopNetwork },
     { provide: DesktopService, useClass: MacDesktopService },
     // The WebKit of macOS gives AccentColor
     { provide: SYSTEM_ACCENT, useValue: { read: browserAccent, why: DESKTOP_ACCENT_WHY } },

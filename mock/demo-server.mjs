@@ -25,6 +25,7 @@ import { gzipSync, inflateRawSync } from 'node:zlib';
 import os from 'node:os';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { pluginEngine, serverPluginRoutes } from './server-plugins.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, def) => {
@@ -1329,9 +1330,10 @@ let logo = null;
 const logoVersion = () => (logo ? String(logo.version) : 'default');
 const serverInfo = () =>
   API === 'v2'
-    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name'], displayName: serverName }
+    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'source-code', 'plugin-engine', 'plugin-engine-versions', 'https', ...(pluginEngine.running ? ['server-plugins'] : [])], displayName: serverName, source: sourceInfo().url, license: 'AGPL-3.0', httpsPort: null }
     : { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1'] };
 route('GET', '/api/v2/server', 'public', () => ok(serverInfo()));
+serverPluginRoutes({ route, ok, empty, error, elements, canSee });
 route('GET', '/api/v2/server/logo', 'public', () => {
   const l = logo ?? (DEFAULT_LOGO && { data: DEFAULT_LOGO, type: 'image/png' });
   return l ? { status: 200, raw: l.data, type: l.type, headers: { 'Cache-Control': 'public, max-age=300', ETag: `"${logoVersion()}"` } } : empty(404);
@@ -1347,6 +1349,15 @@ route('PUT', '/api/v2/server/logo', 'ADMIN', ({ body, req }) => {
 route('DELETE', '/api/v2/server/logo', 'ADMIN', () => ((logo = null), ok(serverInfo())));
 /** The name an ADMIN gives the server (26.12), null without one. */
 let serverName = option('name', null);
+// HTTPS: turned on and off, but this demo has no HTTPS port (httpsPort stays null)
+let https = false;
+const httpsStatus = () => ({
+  enabled: https, running: https, locked: false, port: 8443, error: null, selfSigned: https ? true : null,
+  fingerprint: https ? '49:93:31:B9:B0:C5:44:F5:17:4A:38:1F:80:AE:CF:37:8A:3C:F3:47:2C:F0:FE:7A:9C:3D:9F:CC:E8:FE:BA:A7' : null,
+  validUntil: https ? '2029-04-02T13:34:20Z' : null, names: https ? ['localhost'] : [],
+});
+route('GET', '/api/v2/server/https', 'ADMIN', () => ok(httpsStatus()));
+route('PUT', '/api/v2/server/https', 'ADMIN', ({ body }) => ((https = !!json(body)?.enabled), ok(httpsStatus())));
 route('PUT', '/api/v2/server/name', 'ADMIN', ({ body }) => {
   const name = String(json(body)?.name ?? '').trim().replace(/\s+/g, ' ');
   if ([...name].length > 60) return error(400, 'The name must not exceed 60 characters.');
@@ -1354,6 +1365,26 @@ route('PUT', '/api/v2/server/name', 'ADMIN', ({ body }) => {
   return ok(serverInfo());
 });
 route('DELETE', '/api/v2/server/name', 'ADMIN', () => ((serverName = null), ok(serverInfo())));
+// Where the sources are (27.1, AGPL-3.0): the official repository, or a fork an ADMIN gives
+const OFFICIAL_SOURCE = 'https://github.com/IbraxTheKing/ThermoBox';
+let sourceFork = null;
+function sourceInfo() {
+  const url = sourceFork?.url ?? OFFICIAL_SOURCE;
+  return { license: 'AGPL-3.0', url, official: OFFICIAL_SOURCE, modified: url !== OFFICIAL_SOURCE, origin: sourceFork ? 'admin' : 'build', note: sourceFork?.note ?? null,
+    version: SERVER_VERSION, commit: '1c140ea4f2b1d6a7c3e5b8a9d0f1e2c3b4a5d6e7', commitUrl: `${OFFICIAL_SOURCE}/tree/1c140ea4f2b1d6a7c3e5b8a9d0f1e2c3b4a5d6e7`, buildSource: OFFICIAL_SOURCE };
+}
+route('GET', '/api/v2/server/source', 'public', () => ok(sourceInfo()));
+route('PUT', '/api/v2/server/source', 'ADMIN', ({ body }) => {
+  const b = json(body) ?? {};
+  const url = String(b.url ?? '').trim().replace(/\/+$/, '');
+  if (!url) return ((sourceFork = null), ok(sourceInfo()));
+  if (!/^https?:\/\/[^/@\s]+/i.test(url) || url.length > 300) return error(400, 'The address of the sources must be an http(s) address, such as https://github.com/you/ThermoBox.');
+  const note = String(b.note ?? '').trim();
+  if ([...note].length > 500) return error(400, 'The note must not exceed 500 characters.');
+  sourceFork = { url, note: note || null };
+  return ok(sourceInfo());
+});
+route('DELETE', '/api/v2/server/source', 'ADMIN', () => ((sourceFork = null), ok(sourceInfo())));
 route('GET', '/api/v2/server/limits', 'auth', () => ok(limits));
 // What this process uses (26.12, ADMIN): the figures of Node, as the server gives those of its JVM
 let cpuBefore = { usage: process.cpuUsage(), at: process.hrtime.bigint() };

@@ -1,5 +1,6 @@
 /*
- * Version of the client, same logic as the ThermoBox server: YY.MM.PATCH, maybe followed by
+ * Version of the client, same logic as the ThermoBox server: YY.M.PATCH (no leading zero in the
+ * month since 27.1; the patch may be left out: 27.1 = 27.1.0), maybe followed by
  * -nightly.N, -beta.N, -rc.N (or -nightly-N), "v" prefix accepted.
  *   1. THERMOBOX_VERSION (GitHub workflows, Docker argument),
  *   2. else the Git tag on the commit (the stable one first),
@@ -7,7 +8,7 @@
  */
 import { execFileSync } from 'node:child_process';
 
-export const FORMAT = /^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)[.-]?(\d+)?)?$/;
+export const FORMAT = /^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-([A-Za-z]+)[.-]?(\d+)?)?$/;
 
 function git(...args) {
   try {
@@ -38,7 +39,7 @@ export function androidVersionCode(version) {
   const m = FORMAT.exec(version);
   if (!m) return 1;
   const [, yy, mm, patch, pre, n] = m;
-  const base = ((+yy * 100 + +mm) * 100 + +patch) * 1000;
+  const base = ((+yy * 100 + +mm) * 100 + +(patch ?? 0)) * 1000;
   if (!pre) return base + 999;
   const num = Math.min(n ? +n : 0, 199);
   const offset = { nightly: 0, alpha: 200, beta: 400, rc: 600 }[pre.toLowerCase()] ?? 0;

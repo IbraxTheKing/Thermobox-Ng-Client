@@ -1923,6 +1923,18 @@
     "fr": "Windows, macOS et Linux : installez l'application Thermobox pour en ajouter.",
     "en": "Windows, macOS and Linux: install the Thermobox app to add some."
   },
+  "1913861416866432031": {
+    "fr": "Le support des plugins est désactivé",
+    "en": "Plugin support is off"
+  },
+  "5829737537427751398": {
+    "fr": "Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Rien n'est chargé tant que vous ne l'activez pas.",
+    "en": "A plugin adds pages, panels or a style to Thermobox. Nothing is loaded until you turn it on."
+  },
+  "2743168877604136360": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Activer les plugins",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Turn plugins on"
+  },
   "5411875488374887353": {
     "fr": " Un plugin ajoute des pages, des panneaux ou un style à Thermobox. Il s'exécute isolé, sans accès à Internet : il ne passe que par l'API du client, avec les permissions que vous acceptez. ",
     "en": " A plugin adds pages, panels or a look to Thermobox. It runs isolated, without Internet access: it only goes through the API of the client, with the permissions you accept. "
@@ -1938,6 +1950,10 @@
   "7022289836969540868": {
     "fr": "Dépôts",
     "en": "Repositories"
+  },
+  "6649841327843301834": {
+    "fr": "Du serveur",
+    "en": "From the server"
   },
   "8218570767179546246": {
     "fr": "Rechercher un plugin…",
@@ -1994,6 +2010,30 @@
   "3719652928283421279": {
     "fr": "Pas pour ce système",
     "en": "Not for this system"
+  },
+  "2676314591905647735": {
+    "fr": "Accepter les plugins du serveur",
+    "en": "Accept the server's plugins"
+  },
+  "2631690224703183281": {
+    "fr": " Les plugins installés sur ce serveur par son administrateur peuvent ajouter des pages et des panneaux à l'application. Ils s'exécutent isolés, comme les autres, avec les permissions affichées ; ils ne tournent que lorsque vous êtes connecté à ce serveur. ",
+    "en": " The plugins installed on this server by its administrator can add pages and panels to the app. Like the others, they run isolated, with the permissions shown; they only run while you are connected to this server. "
+  },
+  "4345420388003248727": {
+    "fr": "Lecture des plugins du serveur…",
+    "en": "Reading the server's plugins…"
+  },
+  "4862103889529947756": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Un plugin du même identifiant est déjà installé sur cet appareil : la partie du serveur n'est pas utilisée.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} A plugin with the same identifier is already installed on this device: the server's part is not used."
+  },
+  "161063471304496055": {
+    "fr": "Ce serveur n'envoie aucun plugin",
+    "en": "This server sends no plugin"
+  },
+  "7403593026312936691": {
+    "fr": "Son administrateur les installe dans Serveur › Plugins serveur.",
+    "en": "Its administrator installs them in Server › Server plugins."
   },
   "3942269186674557801": {
     "fr": "Ajouter un dépôt",
@@ -2078,6 +2118,10 @@
   "1055686627716339120": {
     "fr": "Archive",
     "en": "Archive"
+  },
+  "911466296565222117": {
+    "fr": "Plugin du serveur",
+    "en": "Server plugin"
   },
   "562933765708132211": {
     "fr": "Dépôt officiel",
@@ -2226,6 +2270,14 @@
   "1859693947045353647": {
     "fr": "La liste des touches, par page ; aussi avec {$START_TAG_KBD}?{$CLOSE_TAG_KBD}",
     "en": "The list of keys, page by page; also with {$START_TAG_KBD}?{$CLOSE_TAG_KBD}"
+  },
+  "7332981217292291832": {
+    "fr": "Support des plugins",
+    "en": "Plugin support"
+  },
+  "4452858630217513752": {
+    "fr": "Sur cet appareil. Désactivé, rien des plugins n'est chargé ; ceux déjà installés sont gardés.",
+    "en": "On this device. When off, nothing of the plugins is loaded; those already installed are kept."
   },
   "8276660208901015052": {
     "fr": "Des pages, des panneaux ou un style en plus, installés depuis un dépôt ou une archive",
@@ -3719,6 +3771,14 @@
     "fr": "Style",
     "en": "Style"
   },
+  "8864357312182094955": {
+    "fr": "Plugins serveur",
+    "en": "Server plugins"
+  },
+  "9158005903795959306": {
+    "fr": "Moteur de plugins",
+    "en": "Plugin engine"
+  },
   "2272120300351402791": {
     "fr": "Mots de passe",
     "en": "Passwords"
@@ -3943,6 +4003,14 @@
     "fr": "mesures",
     "en": "measurements"
   },
+  "6818259265364725381": {
+    "fr": "a désactivé HTTPS",
+    "en": "turned HTTPS off"
+  },
+  "322411403539086050": {
+    "fr": "a activé HTTPS",
+    "en": "turned HTTPS on"
+  },
   "4164693804935139516": {
     "fr": "a retiré le nom du serveur",
     "en": "removed the name of the server"
@@ -3966,6 +4034,42 @@
   "8361868665425164886": {
     "fr": "a changé son mot de passe",
     "en": "changed their password"
+  },
+  "3125055551888958864": {
+    "fr": "a envoyé le plugin serveur",
+    "en": "uploaded the server plugin"
+  },
+  "8166923520610612443": {
+    "fr": "a approuvé le plugin serveur",
+    "en": "approved the server plugin"
+  },
+  "7029926866255200995": {
+    "fr": "a refusé la nouvelle archive du plugin serveur",
+    "en": "refused the new archive of the server plugin"
+  },
+  "2157221761365124227": {
+    "fr": "a désactivé le plugin serveur",
+    "en": "turned off the server plugin"
+  },
+  "8891368533810576747": {
+    "fr": "a activé le plugin serveur",
+    "en": "turned on the server plugin"
+  },
+  "911101278955387166": {
+    "fr": "a modifié les réglages du plugin serveur",
+    "en": "changed the settings of the server plugin"
+  },
+  "3830474642526978992": {
+    "fr": "a supprimé le plugin serveur",
+    "en": "removed the server plugin"
+  },
+  "4909420061369606515": {
+    "fr": "a installé PluginEngine, le moteur des plugins serveur",
+    "en": "installed PluginEngine, the engine of the server plugins"
+  },
+  "2551809445222794511": {
+    "fr": "a retiré PluginEngine, le moteur des plugins serveur",
+    "en": "removed PluginEngine, the engine of the server plugins"
   },
   "4807898345357738999": {
     "fr": "a réglé la conservation du journal à {$days} jours",
@@ -4007,6 +4111,270 @@
     "fr": "date",
     "en": "date"
   },
+  "6378741667055694304": {
+    "fr": "HTTPS en plus de HTTP",
+    "en": "HTTPS as well as HTTP"
+  },
+  "2556114955287755142": {
+    "fr": "Chiffre les échanges, mots de passe compris. HTTP continue de répondre.",
+    "en": "Encrypts everything sent, passwords included. HTTP goes on answering."
+  },
+  "7934827956682725126": {
+    "fr": "Réglé sur la machine du serveur (THERMOBOX_HTTPS).",
+    "en": "Set on the machine of the server (THERMOBOX_HTTPS)."
+  },
+  "1908030454328516932": {
+    "fr": "Port {$INTERPOLATION}. Certificat valable jusqu'au {$INTERPOLATION_1}.",
+    "en": "Port {$INTERPOLATION}. Certificate valid until {$INTERPOLATION_1}."
+  },
+  "80793502620942529": {
+    "fr": "Le serveur a créé son certificat : les applications demandent une fois de comparer son empreinte SHA-256, un navigateur affiche un avertissement à accepter.",
+    "en": "The server made its own certificate: the apps ask once to compare its SHA-256 fingerprint, a browser shows a warning to accept."
+  },
+  "4580758691398581236": {
+    "fr": "HTTPS activé",
+    "en": "HTTPS turned on"
+  },
+  "3372203618792979545": {
+    "fr": "HTTPS désactivé",
+    "en": "HTTPS turned off"
+  },
+  "8578471749416291805": {
+    "fr": "Lire les bâtiments, étages et salles",
+    "en": "Read the buildings, floors and rooms"
+  },
+  "761803017602919169": {
+    "fr": "Lire les températures et les consignes",
+    "en": "Read the temperatures and setpoints"
+  },
+  "8248819738996792263": {
+    "fr": "Garder des données dans ses propres tables",
+    "en": "Keep data in its own tables"
+  },
+  "6504651793979412621": {
+    "fr": "Aller sur Internet (les sites listés uniquement)",
+    "en": "Reach the Internet (the listed sites only)"
+  },
+  "3310628825415657476": {
+    "fr": "Lancer des tâches à intervalle régulier",
+    "en": "Run tasks at regular intervals"
+  },
+  "1377359933846921191": {
+    "fr": "Répondre aux clients (ses propres adresses de l'API)",
+    "en": "Answer the clients (its own API addresses)"
+  },
+  "3915712273645556889": {
+    "fr": "Envoyer une partie aux clients qui acceptent les plugins du serveur",
+    "en": "Send a part to the clients that accept the server's plugins"
+  },
+  "3296320371689870627": {
+    "fr": "Le support des plugins du serveur : un paquet à part, installé seulement si vous en voulez. Sans lui, le serveur reste plus léger et aucun plugin ne peut y tourner.",
+    "en": "Plugin support for the server: a separate package, installed only if you want it. Without it, the server stays lighter and no plugin can run on it."
+  },
+  "2847901615218759062": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Retirer",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Remove"
+  },
+  "6119413865533386947": {
+    "fr": "Installation de PluginEngine",
+    "en": "Installing PluginEngine"
+  },
+  "7869040925700004830": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En marche",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Running"
+  },
+  "2484774674968832067": {
+    "fr": "installé par {$INTERPOLATION}",
+    "en": "installed by {$INTERPOLATION}"
+  },
+  "5937012252254196951": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Les plugins sont coupés sur ce serveur (THERMOBOX_PLUGINS=false) : PluginEngine ne peut pas être installé d'ici.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Plugins are turned off on this server (THERMOBOX_PLUGINS=false): PluginEngine cannot be installed from here."
+  },
+  "5041468544908035668": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Le fichier PluginEngine.jar déposé sur le serveur sera utilisé.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} The PluginEngine.jar file put on the server will be used."
+  },
+  "6040224733108740754": {
+    "fr": "Téléchargé par le serveur depuis la release ThermoBox {$INTERPOLATION} (environ 40 Mo), vérifié puis essayé. Sans Internet : déposez PluginEngine.jar dans {$INTERPOLATION_1} sur le serveur.",
+    "en": "Downloaded by the server from the ThermoBox {$INTERPOLATION} release (about 40 MB), verified, then tried. Without Internet: put PluginEngine.jar in {$INTERPOLATION_1} on the server."
+  },
+  "8169253418369810090": {
+    "fr": "Incompatible avec {$INTERPOLATION} : mettez ce plugin à jour ou désactivez-le d'abord.",
+    "en": "Not compatible with {$INTERPOLATION}: update or turn off this plugin first."
+  },
+  "6470717002109848621": {
+    "fr": "Demande un serveur ThermoBox plus récent.",
+    "en": "Needs a newer ThermoBox server."
+  },
+  "4594903262722959285": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installée",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Installed"
+  },
+  "5309977433967237512": {
+    "fr": "Installer",
+    "en": "Install"
+  },
+  "1497686850628689081": {
+    "fr": "Aucune version publiée pour l'instant.",
+    "en": "No version published yet."
+  },
+  "3026315784762149339": {
+    "fr": "Choisir une version",
+    "en": "Choose a version"
+  },
+  "1409555137929694310": {
+    "fr": " Des fonctions ajoutées au serveur sans toucher à son code : chaque plugin tourne isolé, ne peut ni modifier ni supprimer les données de ThermoBox, et n'a que les permissions que vous approuvez. ",
+    "en": " Features added to the server without touching its code: each plugin runs isolated, can neither change nor delete ThermoBox's data, and only has the permissions you approve. "
+  },
+  "5849078836723044737": {
+    "fr": "Envoyer une archive…",
+    "en": "Upload an archive…"
+  },
+  "1944495390894973221": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Les plugins sont coupés sur ce serveur (THERMOBOX_PLUGINS=false) : ils restent installés mais ne tournent pas.",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Plugins are off on this server (THERMOBOX_PLUGINS=false): they stay installed but do not run."
+  },
+  "5137183323920609969": {
+    "fr": "Aucun plugin sur ce serveur",
+    "en": "No plugin on this server"
+  },
+  "6727486131358462776": {
+    "fr": "Envoyez une archive .tbsplugin : rien ne tourne avant que vous ayez approuvé ce qu'elle demande.",
+    "en": "Upload a .tbsplugin archive: nothing runs before you have approved what it asks for."
+  },
+  "2453944834136795752": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}En attente d'approbation",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Waiting for approval"
+  },
+  "5514025713468404639": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Arrêté",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Stopped"
+  },
+  "1985432136642572755": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Désactivé",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Off"
+  },
+  "8439811056995355025": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Partie client",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Client part"
+  },
+  "1786323354419199473": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}Aucune permission : il ne fait que s'exécuter, isolé{$CLOSE_TAG_SPAN}",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$START_TAG_SPAN}No permission: it only runs, isolated{$CLOSE_TAG_SPAN}"
+  },
+  "8043293759693864290": {
+    "fr": "Sites :",
+    "en": "Sites:"
+  },
+  "4900482749332076428": {
+    "fr": "Ses tables :",
+    "en": "Its tables:"
+  },
+  "5923913900578223532": {
+    "fr": "Refuser",
+    "en": "Refuse"
+  },
+  "6784201665668708548": {
+    "fr": " (enregistré, laissez vide pour le garder)",
+    "en": " (saved, leave empty to keep it)"
+  },
+  "4621979486509537466": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Enregistrer les réglages",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Save the settings"
+  },
+  "6758695252224197504": {
+    "fr": "Rien dans le journal.",
+    "en": "Nothing in the log."
+  },
+  "3030494834412599483": {
+    "fr": "Retirer PluginEngine",
+    "en": "Remove PluginEngine"
+  },
+  "9107814406218924865": {
+    "fr": "Les plugins du serveur s'arrêtent et le moteur est supprimé. Les plugins, leurs réglages et leurs données sont gardés : ils repartent si vous le réinstallez.",
+    "en": "The server's plugins stop and the engine is deleted. The plugins, their settings and their data are kept: they start again if you reinstall it."
+  },
+  "993290464693561266": {
+    "fr": "Supprimer le plugin serveur",
+    "en": "Remove the server plugin"
+  },
+  "6012535037829072337": {
+    "fr": "{$INTERPOLATION} sera arrêté et son archive supprimée du serveur.",
+    "en": "{$INTERPOLATION} will be stopped and its archive removed from the server."
+  },
+  "7971300335717412573": {
+    "fr": "Supprimer aussi ses données (ses {$INTERPOLATION} table(s))",
+    "en": "Remove its data too (its {$INTERPOLATION} table(s))"
+  },
+  "8237151640544154092": {
+    "fr": "Sans cela, ses tables restent dans la base : il les retrouve s'il est réinstallé. Rien d'autre de la base n'est touché.",
+    "en": "Otherwise its tables stay in the database: it finds them again if reinstalled. Nothing else in the database is touched."
+  },
+  "7417196831158766178": {
+    "fr": "{$n} Mo",
+    "en": "{$n} MB"
+  },
+  "4692062297732578457": {
+    "fr": "Versions indisponibles",
+    "en": "Versions unavailable"
+  },
+  "483830276447025037": {
+    "fr": "celle du serveur",
+    "en": "the server's"
+  },
+  "6609977305099183547": {
+    "fr": "préversion",
+    "en": "prerelease"
+  },
+  "9177390373860592251": {
+    "fr": "Installer PluginEngine {$version} ?",
+    "en": "Install PluginEngine {$version}?"
+  },
+  "7719372820472662270": {
+    "fr": "Les plugins redémarrent. Si l'un d'eux ne repart pas, la version actuelle est remise.",
+    "en": "The plugins restart. If one of them does not start again, the current version is put back."
+  },
+  "4377188474996790530": {
+    "fr": "PluginEngine installé",
+    "en": "PluginEngine installed"
+  },
+  "3179113573863067846": {
+    "fr": "PluginEngine non installé",
+    "en": "PluginEngine not installed"
+  },
+  "5028121858697563084": {
+    "fr": "PluginEngine retiré : aucun plugin ne tourne plus sur le serveur",
+    "en": "PluginEngine removed: no plugin runs on the server any more"
+  },
+  "64716478991110373": {
+    "fr": "PluginEngine",
+    "en": "PluginEngine"
+  },
+  "8928232018621265691": {
+    "fr": "{$PH} reçu : lisez ce qu'il demande, puis approuvez-le",
+    "en": "{$PH} received: read what it asks for, then approve it"
+  },
+  "1805348166027909905": {
+    "fr": "{$PH} approuvé",
+    "en": "{$PH} approved"
+  },
+  "1206041873021391015": {
+    "fr": "tous les {$n} j",
+    "en": "every {$n} d"
+  },
+  "4980183961808784650": {
+    "fr": "toutes les {$n} h",
+    "en": "every {$n} h"
+  },
+  "5045452945076912825": {
+    "fr": "toutes les {$n} min",
+    "en": "every {$n} min"
+  },
+  "7431306170276186269": {
+    "fr": "Réglages enregistrés : {$PH} redémarré",
+    "en": "Settings saved: {$PH} restarted"
+  },
   "1446289478995114726": {
     "fr": "{$START_TAG_STRONG}Nom du serveur{$CLOSE_TAG_STRONG}",
     "en": "{$START_TAG_STRONG}Server name{$CLOSE_TAG_STRONG}"
@@ -4031,6 +4399,22 @@
     "fr": "Automatique",
     "en": "Automatic"
   },
+  "2767405694196486510": {
+    "fr": "{$START_TAG_STRONG}Sources du serveur{$CLOSE_TAG_STRONG}",
+    "en": "{$START_TAG_STRONG}Server sources{$CLOSE_TAG_STRONG}"
+  },
+  "5446421679676944233": {
+    "fr": "ThermoBox est sous licence AGPL 3.0 : chaque utilisateur peut obtenir les sources du serveur qu'il utilise. S'il fait tourner un fork, donnez son adresse et ce qu'il change. Vide : le dépôt d'où vient cette version.",
+    "en": "ThermoBox is licensed under the AGPL 3.0: every user can get the sources of the server they use. If it runs a fork, give its address and what it changes. Empty: the repository this version comes from."
+  },
+  "8159585438923825277": {
+    "fr": "Ce que le fork change (facultatif)",
+    "en": "What the fork changes (optional)"
+  },
+  "2203399314392454948": {
+    "fr": "Ce que le fork change",
+    "en": "What the fork changes"
+  },
   "651512327928581508": {
     "fr": "Une consigne hors de ces bornes est refusée ; une mesure hors bornes est prise pour une erreur de capteur et ignorée.",
     "en": "A setpoint outside these bounds is refused; a measurement outside them is taken for a sensor error and ignored."
@@ -4042,6 +4426,18 @@
   "1140877002957190551": {
     "fr": "Modifications non enregistrées",
     "en": "Unsaved changes"
+  },
+  "3177784398180436089": {
+    "fr": "Donnée par un administrateur :",
+    "en": "Given by an administrator:"
+  },
+  "2932454602476012812": {
+    "fr": "Donnée par THERMOBOX_SOURCE_URL :",
+    "en": "Given by THERMOBOX_SOURCE_URL:"
+  },
+  "9060103310168032997": {
+    "fr": "Celle de cette version :",
+    "en": "This version's:"
   },
   "1778597973847119963": {
     "fr": "Choisi par un administrateur.",
@@ -4090,6 +4486,10 @@
   "6160442325773488793": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Journal ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Log "
+  },
+  "1836481753113225199": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Plugins ",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Plugins "
   },
   "3516245558682414066": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Ressources ",
@@ -4539,6 +4939,22 @@
     "fr": "Plugins illisibles",
     "en": "Plugins unreadable"
   },
+  "6673204010776901023": {
+    "fr": "l'archive reçue n'est pas celle annoncée par le serveur",
+    "en": "the archive received is not the one announced by the server"
+  },
+  "1223568921484405925": {
+    "fr": "l'archive est celle d'un autre plugin",
+    "en": "the archive is another plugin's"
+  },
+  "9017538441570195468": {
+    "fr": "Partie client du plugin serveur non installée : {$PH}",
+    "en": "Client part of the server plugin not installed: {$PH}"
+  },
+  "4922165033351301275": {
+    "fr": "Plugins du serveur indisponibles",
+    "en": "Server plugins unavailable"
+  },
   "4233187384852917079": {
     "fr": "Le plugin s'est arrêté : {$PH}",
     "en": "The plugin stopped: {$PH}"
@@ -4638,6 +5054,10 @@
   "5042842691508318814": {
     "fr": "Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)",
     "en": "Unknown category in plugin.json (theme, feature, customization, accessibility)"
+  },
+  "6217862000855461129": {
+    "fr": "Client inconnu dans plugin.json (angular, native)",
+    "en": "Unknown client in plugin.json (angular, native)"
   },
   "8497608436101263264": {
     "fr": "Chemin de fichier invalide dans plugin.json",
@@ -4926,6 +5346,22 @@
   "7170003222905485444": {
     "fr": "Afficher la suite",
     "en": "Show more"
+  },
+  "3707822044418739854": {
+    "fr": "Sur ce réseau",
+    "en": "On this network"
+  },
+  "437291162738985948": {
+    "fr": "Aucun serveur ThermoBox trouvé. Vérifie que cet appareil est sur le même réseau que lui.",
+    "en": "No ThermoBox server found. Check that this device is on the same network."
+  },
+  "6953814659443054145": {
+    "fr": "Recherche sur le réseau…",
+    "en": "Searching the network…"
+  },
+  "379276525849536156": {
+    "fr": "Chercher sur le réseau",
+    "en": "Search the network"
   },
   "1511129190715440835": {
     "fr": "Fermer le guide",
@@ -5355,14 +5791,6 @@
     "fr": "Couleurs du fond d'écran à partir d'Android 12.",
     "en": "Wallpaper colours from Android 12."
   },
-  "4288726053584380122": {
-    "fr": "iOS ne donne pas sa couleur d'accent aux applications.",
-    "en": "iOS does not share its accent colour with apps."
-  },
-  "8443718862707583046": {
-    "fr": "Ce système ne donne pas sa couleur d'accent à l'application.",
-    "en": "This system does not share its accent colour with the app."
-  },
   "8621294509929585236": {
     "fr": "Le certificat de {$host} a changé depuis que tu lui as fait confiance. Si le serveur n'a pas été réinstallé ni son certificat renouvelé, quelqu'un se fait peut-être passer pour lui.",
     "en": "The certificate of {$host} changed since you trusted it. If the server was not reinstalled and its certificate not renewed, someone may be impersonating it."
@@ -5375,9 +5803,9 @@
     "fr": "Ancienne :",
     "en": "Previous:"
   },
-  "3618524440679465915": {
-    "fr": "{$host} présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle que le serveur affiche au démarrage (« its SHA-256 fingerprint » dans son journal) avant de lui faire confiance :",
-    "en": "{$host} presents a certificate this computer does not know (self-signed). Compare its SHA-256 fingerprint with the one the server prints at startup (“its SHA-256 fingerprint” in its log) before trusting it:"
+  "5478078441031237968": {
+    "fr": "{$host} présente un certificat que ce téléphone ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle du serveur (Serveur › Réglages › HTTPS) avant de lui faire confiance :",
+    "en": "{$host} presents a certificate this phone does not know (self-signed). Compare its SHA-256 fingerprint with the server's (Server › Settings › HTTPS) before trusting it:"
   },
   "2045284836105030206": {
     "fr": "Le certificat du serveur a changé",
@@ -5390,6 +5818,18 @@
   "8616722075355005447": {
     "fr": "Faire confiance",
     "en": "Trust"
+  },
+  "4288726053584380122": {
+    "fr": "iOS ne donne pas sa couleur d'accent aux applications.",
+    "en": "iOS does not share its accent colour with apps."
+  },
+  "8443718862707583046": {
+    "fr": "Ce système ne donne pas sa couleur d'accent à l'application.",
+    "en": "This system does not share its accent colour with the app."
+  },
+  "3064520735963376143": {
+    "fr": "{$host} présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle du serveur (Serveur › Réglages › HTTPS, ou son journal au démarrage) avant de lui faire confiance :",
+    "en": "{$host} presents a certificate this computer does not know (self-signed). Compare its SHA-256 fingerprint with the server's (Server › Settings › HTTPS, or its log at startup) before trusting it:"
   },
   "5812983489899016496": {
     "fr": "certificat refusé",
@@ -5610,6 +6050,14 @@
   "3783042854089147367": {
     "fr": "Dernière version publiée du client",
     "en": "Latest published client version"
+  },
+  "8209777500386312328": {
+    "fr": "Sources de ce serveur (version modifiée)",
+    "en": "Sources of this server (modified version)"
+  },
+  "605984162921441416": {
+    "fr": "Sources de ce serveur",
+    "en": "Sources of this server"
   },
   "3098115779394756108": {
     "fr": " sur ",
@@ -5923,9 +6371,13 @@
     "fr": "Provenance",
     "en": "Source"
   },
-  "5309977433967237512": {
-    "fr": "Installer",
-    "en": "Install"
+  "4197638108481298257": {
+    "fr": "Fonctionne aussi dans le client natif (Thermobox-Client)",
+    "en": "Also works in the native client (Thermobox-Client)"
+  },
+  "1238969177765346829": {
+    "fr": "Angular et natif",
+    "en": "Angular and native"
   },
   "8708284770841605607": {
     "fr": "Vérifié",
@@ -6154,6 +6606,34 @@
   "7216398619205393425": {
     "fr": "Masquer le détail",
     "en": "Hide the detail"
+  },
+  "3527710078111595939": {
+    "fr": "Installation…",
+    "en": "Installing…"
+  },
+  "2194613594928903827": {
+    "fr": "Installer PluginEngine",
+    "en": "Install PluginEngine"
+  },
+  "5227129153752089494": {
+    "fr": "Ce plugin demande",
+    "en": "This plugin asks for"
+  },
+  "7679950712070251392": {
+    "fr": "Approuver la mise à jour",
+    "en": "Approve the update"
+  },
+  "8911279435991349609": {
+    "fr": "Approuver et démarrer",
+    "en": "Approve and start"
+  },
+  "1345692967798525009": {
+    "fr": "Masquer le journal",
+    "en": "Hide the log"
+  },
+  "342067533803453969": {
+    "fr": "Supprimer aussi ses données",
+    "en": "Remove its data too"
   },
   "7068936762750771567": {
     "fr": " minimale",

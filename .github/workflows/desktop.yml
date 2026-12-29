@@ -19,7 +19,7 @@ name: Desktop apps
 #
 # Version of the app: the tag (26.12.0, 26.12.0-beta.1…), written into the client too
 # (THERMOBOX_VERSION, scripts/build.mjs); 0.0.0-dev.<run> otherwise. Tauri wants semver, without
-# the leading zero of a month: 27.01.0 is 27.1.0 for the app and its packages.
+# the leading zero of a month (before 27.1): 27.01.0 is 27.1.0 for the app and its packages.
 #
 # Updates from the app (src-tauri/src/updater.rs), when the repository has
 #   - the variable TAURI_UPDATER_PUBKEY (Settings › Secrets and variables › Actions › Variables):
@@ -102,8 +102,8 @@ jobs:
           else
             version="0.0.0-dev.${GITHUB_RUN_NUMBER}"
           fi
-          # semver: no leading zero (27.01.0 -> 27.1.0)
-          app=$(echo "$version" | sed -E 's/^([0-9]+)\.0*([0-9]+)\.0*([0-9]+)/\1.\2.\3/')
+          # semver: no leading zero (27.01.0 -> 27.1.0), a patch always (27.1-alpha.1 -> 27.1.0-alpha.1)
+          app=$(echo "$version" | sed -E 's/^([0-9]+\.[0-9]+)(-|$)/\1.0\2/; s/^([0-9]+)\.0*([0-9]+)\.0*([0-9]+)/\1.\2.\3/')
           {
             echo "version=$version"
             echo "app=$app"

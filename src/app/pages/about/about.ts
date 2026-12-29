@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, VERSION, booleanAttribute, computed, inject, input, signal } from '@angular/core';
+import { ServerSource, ServerSourceService } from '../../services/server-source.service';
+import { ChangeDetectionStrategy, Component, VERSION, booleanAttribute, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Location, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { App as AppNative } from '@capacitor/app';
@@ -82,6 +83,9 @@ export class AboutPage {
   protected readonly versionNative = signal<string | null>(null);
 
   protected readonly server = signal<UpdatesState | null>(null);
+  /** Where the sources of the server are (AGPL-3.0), when it says (« source-code »). */
+  protected readonly source = signal<ServerSource | null>(null);
+  private readonly sources = inject(ServerSourceService);
   protected readonly serverError = signal(false);
 
   /** 26.12 (API v2): the JSF interface is gone, nothing mentions it any more. */
@@ -116,10 +120,16 @@ export class AboutPage {
 
   constructor() {
     void this.load();
+    // Public: from the login page too, once the server said it has it
+    effect(() => {
+      if (!this.features.has('source-code')) return;
+      untracked(() => this.sources.read().then((x) => this.source.set(x), () => this.source.set(null)));
+    });
   }
 
   private async load(): Promise<void> {
     void this.updateClient.check();
+
     // Not signed in (from the login page): no server to ask
     if (!this.auth.user()) {
       this.serverError.set(true);

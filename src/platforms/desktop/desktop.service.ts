@@ -62,7 +62,7 @@ export class TauriDesktopService extends DesktopService {
         $localize`Ancienne :` +
         '\n' +
         q.previous
-      : $localize`${q.host}:host: présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle que le serveur affiche au démarrage (« its SHA-256 fingerprint » dans son journal) avant de lui faire confiance :` +
+      : $localize`${q.host}:host: présente un certificat que cet ordinateur ne connaît pas (auto-signé). Compare son empreinte SHA-256 avec celle du serveur (Serveur › Réglages › HTTPS, ou son journal au démarrage) avant de lui faire confiance :` +
         '\n\n' +
         q.fingerprint;
     return confirm.ask(changed ? $localize`Le certificat du serveur a changé` : $localize`Certificat non reconnu`, message, {

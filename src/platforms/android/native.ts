@@ -9,6 +9,7 @@ import { SystemAccentSource } from '../../app/core/accent';
 import { BarMode, NativeBar, NativeMenuOption, NativeTab, NativeUi } from '../../app/core/native-ui';
 import { PreferencesService } from '../../app/core/preferences';
 import { TransitionsService } from '../../app/core/transitions';
+import { ServersPlugin } from '../native/servers';
 
 /** #RRGGBB ou #AARRGGBB */
 interface BarColors {
@@ -64,7 +65,10 @@ if (Capacitor.getPlatform() === 'android' && Capacitor.isNativePlatform() && !AN
   console.warn('Plugin ThermoboxNative absent de l\'application : npm install, puis npx cap sync android.');
 }
 
-const plugin = ANDROID_NATIVE ? registerPlugin<ThermoboxNativePlugin>('ThermoboxNative') : null;
+const plugin = ANDROID_NATIVE ? registerPlugin<ThermoboxNativePlugin & ServersPlugin>('ThermoboxNative') : null;
+
+/** The servers: those of the network, their certificates (platforms/native/servers.ts). */
+export const serversPlugin: ServersPlugin | null = plugin;
 
 /** The Material You accent of the wallpaper (Android 12+), #rrggbb (AccentService). */
 export const androidAccent: SystemAccentSource = {

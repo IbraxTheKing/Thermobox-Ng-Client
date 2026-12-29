@@ -82,6 +82,7 @@
               @if (typedServer(); as t) {
                 <span class="tb-login-server" aria-live="polite"><tb-server-logo [base]="t.base" />{{ t.label }}</span>
               }
+              <tb-nearby-servers (pick)="address.set($event)" />
             </div>
           } @else if (!chosen() && thisServerName()) {
             <p class="tb-login-server tb-login-server-here"><tb-server-logo [base]="server.base()" />{{ thisServerName() }}</p>

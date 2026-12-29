@@ -121,7 +121,16 @@ export interface PluginManifest {
   platforms?: PluginPlatform[];
   /** What it is (thème, fonctionnalité…), to filter the lists; absent: categoriesOf guesses. */
   categories?: PluginCategory[];
+  /**
+   * The clients it runs in: « angular » (this one), « native » (Thermobox-Client). Absent:
+   * guessed (isUniversal, plugin-components.ts): both, unless it asks for what only this one has.
+   */
+  clients?: PluginClient[];
 }
+
+/** The ThermoBox clients a plugin may run in. */
+export type PluginClient = 'angular' | 'native';
+export const CLIENTS: readonly PluginClient[] = ['angular', 'native'];
 
 /** A plugin on this device. */
 export interface InstalledPlugin {
@@ -130,7 +139,10 @@ export interface InstalledPlugin {
   files: Record<string, Uint8Array>;
   enabled: boolean;
   installedAt: string;
-  /** Where it came from: the URL of the index of its repository, or « archive ». */
+  /**
+   * Where it came from: the URL of the index of its repository, « archive », or « server:<API
+   * base> » for the client part of a plugin of that ThermoBox server (run only there).
+   */
   source: string;
   /** SHA-256 of its archive (hex). */
   sha256: string;
@@ -156,6 +168,7 @@ export interface RepositoryPlugin {
   permissions?: PluginPermission[];
   platforms?: PluginPlatform[];
   categories?: PluginCategory[];
+  clients?: PluginClient[];
 }
 
 export interface RepositoryIndex {
@@ -202,6 +215,10 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(categories) || categories.some((c) => !CATEGORIES.includes(c))) {
     throw new Error($localize`Catégorie inconnue dans plugin.json (theme, feature, customization, accessibility)`);
   }
+  const clients = m.clients ?? [];
+  if (!Array.isArray(clients) || clients.some((c) => !CLIENTS.includes(c))) {
+    throw new Error($localize`Client inconnu dans plugin.json (angular, native)`);
+  }
   for (const f of [m.main, m.theme, m.icon, m.banner]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
@@ -220,6 +237,7 @@ export function checkManifest(raw: unknown): PluginManifest {
     permissions: [...new Set(permissions)],
     platforms: platforms.length ? [...new Set(platforms)] : undefined,
     categories: categories.length ? [...new Set(categories)] : undefined,
+    clients: clients.length ? [...new Set(clients)] : undefined,
   };
 }
 

@@ -34,7 +34,8 @@ client inside, which starts at once.
 | | |
 |---|---|
 | Server calls | Through Rust (`tauri-plugin-http`, `src/platforms/desktop/prepare.ts`): no CORS, and an `http://` server of the local network works from the `tauri://` page of macOS and Linux. The images of the server (its logo) too. |
-| HTTPS self-signed (ThermoBox 26.12) | A server whose certificate the system does not know: the app shows its SHA-256 fingerprint, to compare with the one the server prints at startup, and asks to trust it; then that certificate (and only it) is accepted for that host, its calls through `src-tauri/src/tls.rs`. A changed certificate is asked again, with a warning. A certificate of a CA installed on the machine (mkcert, an enterprise CA) is accepted without a question. In a browser, the browser decides: open the server's address in a tab and accept it there. |
+| Servers of the network (ThermoBox 27.1) | « Sur ce réseau » on the login page: those that announce themselves (mDNS, `_thermobox._tcp`), and on request port 8080 of the addresses of the network (`src-tauri/src/discovery.rs`; Android and iOS: `plugins/thermobox-native`). Not in a browser, which cannot look at the network. |
+| HTTPS self-signed (ThermoBox 27.1) | A server whose certificate the system does not know: the app shows its SHA-256 fingerprint, to compare with the one the server prints at startup, and asks to trust it; then that certificate (and only it) is accepted for that host, its calls through `src-tauri/src/tls.rs`. A changed certificate is asked again, with a warning. A certificate of a CA installed on the machine (mkcert, an enterprise CA) is accepted without a question. In a browser, the browser decides: open the server's address in a tab and accept it there. |
 | Links | Other sites open in the browser of the system (`tauri-plugin-opener`). |
 | Service worker | Off: the files are in the app. |
 | Window | At least 900 × 600: the layout of phones never shows. |
@@ -110,5 +111,5 @@ Without these, the apps are built as before: no updates from the app, the About 
 release. Versions published before this cannot update themselves either: the first one with the
 key is installed by hand.
 
-Version of the app: semver for Tauri, the month without its leading zero (`27.01.0` → `27.1.0`); the
+Version of the app: semver for Tauri, already without a leading zero in the month (`27.1.0`, since 27.1); the
 client shows the tag.

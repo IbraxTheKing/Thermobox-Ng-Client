@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Capacitor, PluginListenerHandle, registerPlugin } from '@capacitor/core';
 
 import { BarMode, NativeBar, NativeMenuOption, NativeTab, NativeUi } from '../../app/core/native-ui';
+import { ServersPlugin } from '../native/servers';
 
 interface ThermoboxNativePlugin {
   configureBar(o: { tabs: NativeTab[]; active: string | null; visible: boolean; dark: boolean; colors: { active: string; normal: string; badge: string }; mode: BarMode }): Promise<{ height: number }>;
@@ -26,7 +27,10 @@ if (Capacitor.getPlatform() === 'ios' && Capacitor.isNativePlatform() && !IOS_NA
   console.warn('Plugin ThermoboxNative absent de l\'application : npm install, puis npx cap sync ios.');
 }
 
-const plugin = IOS_NATIVE ? registerPlugin<ThermoboxNativePlugin>('ThermoboxNative') : null;
+const plugin = IOS_NATIVE ? registerPlugin<ThermoboxNativePlugin & ServersPlugin>('ThermoboxNative') : null;
+
+/** The servers: those of the network, their certificates (platforms/native/servers.ts). */
+export const serversPlugin: ServersPlugin | null = plugin;
 
 /** PrimeIcons of the page → names the plugin turns into SF Symbols. */
 const ICONS: Record<string, string> = {
