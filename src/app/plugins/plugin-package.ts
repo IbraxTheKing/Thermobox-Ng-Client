@@ -1,5 +1,6 @@
 import { unzipSync } from 'fflate';
 
+import { readPlan } from './plugin-engine';
 import { InstalledPlugin, PluginManifest, checkManifest, safePath } from './plugin-model';
 
 /** At most 10 MB unpacked, 500 files: a plugin is small. */
@@ -53,7 +54,11 @@ export async function readPackage(bytes: Uint8Array): Promise<PluginPackage> {
     throw new Error($localize`plugin.json n'est pas du JSON valide`);
   }
   const manifest = checkManifest(raw);
-  if (!files[manifest.main!]) throw new Error($localize`Le code du plugin (${manifest.main}) manque dans l'archive`);
+  if (manifest.view) {
+    if (!files[manifest.view]) throw new Error($localize`${manifest.view} manque dans l'archive`);
+    // All of it checked now: a mistake shows here, not on its page
+    readPlan(new TextDecoder().decode(files[manifest.view]));
+  } else if (!files[manifest.main!]) throw new Error($localize`Le code du plugin (${manifest.main}) manque dans l'archive`);
   if (manifest.theme && !files[manifest.theme]) throw new Error($localize`Le thème (${manifest.theme}) manque dans l'archive`);
   return { manifest, files, sha256: await sha256(bytes) };
 }

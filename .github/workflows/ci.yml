@@ -32,6 +32,7 @@ jobs:
       - name: Build the client
         run: |
           npm ci
+          npm run test:plugins
           npm run build
 
       - name: Android app (debug)

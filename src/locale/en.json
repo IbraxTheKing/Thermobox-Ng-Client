@@ -4939,6 +4939,18 @@
     "fr": "Plugins illisibles",
     "en": "Plugins unreadable"
   },
+  "6667847765724744804": {
+    "fr": "Permission non déclarée : {$PH}",
+    "en": "Permission not declared: {$PH}"
+  },
+  "3835013333520355539": {
+    "fr": "Indisponible",
+    "en": "Unavailable"
+  },
+  "1467566692562963830": {
+    "fr": "Réessayer",
+    "en": "Try again"
+  },
   "6673204010776901023": {
     "fr": "l'archive reçue n'est pas celle annoncée par le serveur",
     "en": "the archive received is not the one announced by the server"
@@ -4958,10 +4970,6 @@
   "4233187384852917079": {
     "fr": "Le plugin s'est arrêté : {$PH}",
     "en": "The plugin stopped: {$PH}"
-  },
-  "6667847765724744804": {
-    "fr": "Permission non déclarée : {$PH}",
-    "en": "Permission not declared: {$PH}"
   },
   "8323809053585650662": {
     "fr": "Lire les données du serveur (salles, températures, consignes…) avec vos droits",
@@ -5082,6 +5090,10 @@
   "6017518593398430197": {
     "fr": "plugin.json n'est pas du JSON valide",
     "en": "plugin.json is not valid JSON"
+  },
+  "3992206053322667252": {
+    "fr": "{$PH} manque dans l'archive",
+    "en": "{$PH} is missing from the archive"
   },
   "5637386191172597089": {
     "fr": "Le code du plugin ({$PH}) manque dans l'archive",

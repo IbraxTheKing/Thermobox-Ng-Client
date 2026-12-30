@@ -11,7 +11,7 @@ import { TrPipe } from '../ui/tr.pipe';
 import { TbPluginTree, TreeAction } from './plugin-tree';
 
 /**
- * One page or panel of a plugin: the components it shows (view.show, drawn by TbPluginTree, as
+ * One page or panel of a plugin: its components (view.json, or view.show; drawn by TbPluginTree, as
  * the native client does), or the HTML it renders (view.render, this client only; cleaned by
  * PluginHostService); its buttons and fields sending their actions back to it.
  *
@@ -96,7 +96,8 @@ export class TbPluginView {
   }
 
   protected treeAction(a: TreeAction): void {
-    if (this.opened) this.host.action(this.opened.instance, a.action, a.values, a.data);
+    // The fields themselves, not a copy: « clear » empties them
+    if (this.opened) this.host.action(this.opened.instance, a.action, this.values, a.data);
   }
 
   private send(action: string, from: HTMLElement): void {

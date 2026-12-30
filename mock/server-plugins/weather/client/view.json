@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "strings": {
+    "en": {
+      "Météo": "Weather",
+      "Météo dehors": "Weather outside",
+      "Pas encore de relevé : le serveur interroge Open-Meteo toutes les quelques minutes.": "No reading yet: the server asks Open-Meteo every few minutes.",
+      "Humidité": "Humidity",
+      "Vent": "Wind",
+      "Dehors": "Outside",
+      "Courbes de la météo": "Weather charts",
+      "Maintenant": "Now",
+      "Température dehors": "Temperature outside",
+      "Période": "Period",
+      "24 heures": "24 hours",
+      "7 jours": "7 days",
+      "30 jours": "30 days",
+      "1 an": "1 year",
+      "Minimum": "Minimum",
+      "Moyenne": "Average",
+      "Maximum": "Maximum",
+      "Vent et humidité": "Wind and humidity",
+      "Écart dedans / dehors": "Inside / outside difference",
+      "{{ data.now.place ? 'Dehors · ' + data.now.place : 'Dehors' }}": "{{ data.now.place ? 'Outside · ' + data.now.place : 'Outside' }}",
+      "{{ data.room.outside.place ? 'Dehors · ' + data.room.outside.place : 'Dehors' }}": "{{ data.room.outside.place ? 'Outside · ' + data.room.outside.place : 'Outside' }}",
+      "Relevé de {{time(data.now.at)}} · Open-Meteo": "Read at {{time(data.now.at)}} · Open-Meteo",
+      "Relevé de {{time(data.room.outside.at)}} · Open-Meteo": "Read at {{time(data.room.outside.at)}} · Open-Meteo",
+      "{{ len(data.history.hours) }} heure(s) relevée(s) par le serveur{{ data.history.place ? ' pour ' + data.history.place : '' }}. Données : Open-Meteo.": "{{ len(data.history.hours) }} hour(s) recorded by the server{{ data.history.place ? ' for ' + data.history.place : '' }}. Data: Open-Meteo."
+    }
+  },
+  "pages": [
+    {
+      "id": "meteo",
+      "title": "Météo",
+      "icon": "cloud",
+      "refresh": 300,
+      "state": {"hours": "168"},
+      "remember": ["hours"],
+      "data": {
+        "now": {"get": "/now", "from": "plugin", "optional": true},
+        "history": {"get": "/history", "from": "plugin", "query": {"hours": "{{state.hours}}"}}
+      },
+      "actions": {"period": {"set": {"hours": "{{values.hours}}"}}},
+      "show": [
+        {
+          "type": "card",
+          "title": "Maintenant",
+          "icon": "{{ data.now.icon ?? 'cloud' }}",
+          "children": [
+            {
+              "type": "notice",
+              "tone": "info",
+              "text": "Pas encore de relevé : le serveur interroge Open-Meteo toutes les quelques minutes.",
+              "if": "!data.now"
+            },
+            {
+              "type": "row",
+              "gap": "medium",
+              "wrap": true,
+              "if": "data.now",
+              "children": [
+                {
+                  "type": "stat",
+                  "label": "{{ data.now.place ? 'Dehors · ' + data.now.place : 'Dehors' }}",
+                  "value": "{{ round(data.now.temperature, 1) }}",
+                  "temperature": true,
+                  "icon": "{{data.now.icon}}",
+                  "hint": "{{data.now.sky}}"
+                },
+                {"type": "stat", "label": "Humidité", "value": "{{ round(data.now.humidity) }}", "unit": "%", "icon": "drop"},
+                {"type": "stat", "label": "Vent", "value": "{{ round(data.now.wind) }}", "unit": "km/h", "icon": "wind"}
+              ]
+            },
+            {"type": "text", "style": "caption", "text": "Relevé de {{time(data.now.at)}} · Open-Meteo", "if": "data.now"}
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Température dehors",
+          "icon": "chart",
+          "children": [
+            {
+              "type": "field",
+              "name": "hours",
+              "label": "Période",
+              "kind": "select",
+              "value": "{{state.hours}}",
+              "change": "period",
+              "options": [
+                {"value": "24", "label": "24 heures"},
+                {"value": "168", "label": "7 jours"},
+                {"value": "720", "label": "30 jours"},
+                {"value": "8760", "label": "1 an"}
+              ]
+            },
+            {
+              "type": "chart",
+              "kind": "line",
+              "temperature": true,
+              "height": 220,
+              "series": [
+                {
+                  "name": "Dehors",
+                  "points": {"for": "data.history.hours", "as": "h", "item": {"x": "{{h.at}}", "y": "{{h.temperature}}"}}
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": "medium",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "stat",
+                  "label": "Minimum",
+                  "value": "{{ min(data.history.hours, 'temperature') }}",
+                  "temperature": true,
+                  "icon": "arrow-down"
+                },
+                {
+                  "type": "stat",
+                  "label": "Moyenne",
+                  "value": "{{ round(avg(data.history.hours, 'temperature'), 1) }}",
+                  "temperature": true,
+                  "icon": "thermometer"
+                },
+                {
+                  "type": "stat",
+                  "label": "Maximum",
+                  "value": "{{ max(data.history.hours, 'temperature') }}",
+                  "temperature": true,
+                  "icon": "arrow-up"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Vent et humidité",
+          "icon": "wind",
+          "children": [
+            {
+              "type": "chart",
+              "kind": "line",
+              "height": 160,
+              "unit": "km/h",
+              "series": [
+                {
+                  "name": "Vent",
+                  "points": {"for": "data.history.hours", "as": "h", "item": {"x": "{{h.at}}", "y": "{{h.wind}}"}},
+                  "tone": "info"
+                }
+              ]
+            },
+            {
+              "type": "chart",
+              "kind": "bar",
+              "height": 120,
+              "unit": "%",
+              "series": [
+                {
+                  "name": "Humidité",
+                  "points": {"for": "data.history.hours", "as": "h", "item": {"x": "{{h.at}}", "y": "{{h.humidity}}"}},
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "caption",
+          "text": "{{ len(data.history.hours) }} heure(s) relevée(s) par le serveur{{ data.history.place ? ' pour ' + data.history.place : '' }}. Données : Open-Meteo."
+        }
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "meteo-apercu",
+      "title": "Météo",
+      "slot": "dashboard",
+      "refresh": 300,
+      "data": {"now": {"get": "/now", "from": "plugin", "optional": true}},
+      "show": [
+        {
+          "type": "notice",
+          "tone": "info",
+          "text": "Pas encore de relevé : le serveur interroge Open-Meteo toutes les quelques minutes.",
+          "if": "!data.now"
+        },
+        {
+          "type": "row",
+          "gap": "medium",
+          "wrap": true,
+          "if": "data.now",
+          "children": [
+            {
+              "type": "stat",
+              "label": "{{ data.now.place ? 'Dehors · ' + data.now.place : 'Dehors' }}",
+              "value": "{{ round(data.now.temperature, 1) }}",
+              "temperature": true,
+              "icon": "{{data.now.icon}}",
+              "hint": "{{data.now.sky}}"
+            },
+            {"type": "stat", "label": "Humidité", "value": "{{ round(data.now.humidity) }}", "unit": "%", "icon": "drop"},
+            {"type": "stat", "label": "Vent", "value": "{{ round(data.now.wind) }}", "unit": "km/h", "icon": "wind"}
+          ]
+        },
+        {"type": "text", "style": "caption", "text": "Relevé de {{time(data.now.at)}} · Open-Meteo", "if": "data.now"},
+        {"type": "link", "label": "Courbes de la météo", "to": "/app/plugin/ax.ibr.weather/meteo", "icon": "chart"}
+      ]
+    },
+    {
+      "id": "meteo-salle",
+      "title": "Météo dehors",
+      "slot": "room",
+      "refresh": 300,
+      "data": {"room": {"get": "/room/{{context.id}}", "from": "plugin", "if": "context.id"}},
+      "show": [
+        {
+          "type": "notice",
+          "tone": "info",
+          "text": "Pas encore de relevé : le serveur interroge Open-Meteo toutes les quelques minutes.",
+          "if": "!data.room.outside"
+        },
+        {
+          "type": "row",
+          "gap": "medium",
+          "wrap": true,
+          "if": "data.room.outside",
+          "children": [
+            {
+              "type": "stat",
+              "label": "{{ data.room.outside.place ? 'Dehors · ' + data.room.outside.place : 'Dehors' }}",
+              "value": "{{ round(data.room.outside.temperature, 1) }}",
+              "temperature": true,
+              "icon": "{{data.room.outside.icon}}",
+              "hint": "{{data.room.outside.sky}}"
+            },
+            {"type": "stat", "label": "Humidité", "value": "{{ round(data.room.outside.humidity) }}", "unit": "%", "icon": "drop"},
+            {"type": "stat", "label": "Vent", "value": "{{ round(data.room.outside.wind) }}", "unit": "km/h", "icon": "wind"},
+            {
+              "type": "stat",
+              "label": "Écart dedans / dehors",
+              "if": "data.room.difference != null",
+              "value": "{{ (data.room.difference > 0 ? '+' : '') + data.room.difference }}",
+              "unit": "°C",
+              "icon": "thermometer",
+              "tone": "{{ abs(data.room.difference) > 15 ? 'warn' : 'neutral' }}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "caption",
+          "text": "Relevé de {{time(data.room.outside.at)}} · Open-Meteo",
+          "if": "data.room.outside"
+        }
+      ]
+    }
+  ]
+}
