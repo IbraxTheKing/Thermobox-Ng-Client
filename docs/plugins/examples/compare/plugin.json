@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "description": "Plusieurs salles sur une même courbe, sur 24 h, 7 jours, 30 jours ou un an : jusqu'à 8 salles, leur minimum, leur moyenne et leur maximum côte à côte. Un bouton « Comparer cette salle » sur la page de chaque salle.",
   "author": "ThermoBox",
-  "minClient": "27.1.0-nightly.1",
+  "minClient": "27.1.1-nightly.2",
   "view": "view.json",
   "icon": "icon.png",
   "banner": "banner.jpg",

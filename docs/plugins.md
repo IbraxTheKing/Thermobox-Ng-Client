@@ -77,7 +77,8 @@ At most 10 MB unpacked, 500 files.
   cannot be installed, and is not started.
 - `id`: lower case letters, digits, dots and dashes, 3 to 64 characters. An archive with the id of
   a plugin installed updates it (the user sees the permissions it adds).
-- `version`: `major.minor.patch`. `minClient`: the oldest client it works with.
+- `version`: `major.minor.patch`. `minClient`: the oldest version of this client it works with
+  (27.1.1 for a `view.json`); the native client, numbered apart, ignores it and checks the `format`.
 
 `npm run plugin:pack -- <folder> [output folder] [download base URL]` makes the archive (always the
 same bytes for the same files) and prints its SHA-256 and its entry for an `index.json`.
