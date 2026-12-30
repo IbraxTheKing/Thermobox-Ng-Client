@@ -9,14 +9,19 @@ import { TARGET } from '../../platforms/current';
 import { ServerService, errorMessage } from '../core/api.config';
 import { AuthService } from '../core/auth';
 import { DesktopService } from '../core/desktop';
-import { ToastService } from '../core/messages';
+import { ConfirmService, ToastService } from '../core/messages';
+import { clockTime, parseDate } from '../core/dates';
+import { locale } from '../core/i18n';
+import { UnitService } from '../core/unit';
 import { PreferencesService } from '../core/preferences';
 import { ServerFeaturesService } from '../services/server-features.service';
 import { InstalledPlugin, PanelSlot, PluginManifest, PluginPage, PluginPanel, PluginPermission } from './plugin-model';
 import { dataUrl, readPackage, text } from './plugin-package';
+import { Json, Plan, PluginRequest, readPlan } from './plugin-engine';
+import { PlanApp, PlanRunner } from './plugin-plan';
 import { PluginTabsService } from './plugin-tabs';
 import { SANDBOX_PAGE, workerCode } from './plugin-runtime';
-import { IconName, PRIME, PluginNode, checkTree } from './plugin-components';
+import { IconName, PRIME, PluginNode, ROUTE, checkTree } from './plugin-components';
 import { PluginData, PluginStore } from './plugin-store';
 
 /** Préférences › Support des plugins, on this device: « on », « off », null before it was chosen. */
@@ -47,6 +52,9 @@ interface OpenView {
   tree: ReturnType<typeof signal<PluginNode[] | null>>;
 }
 
+/** The button of a view that could not be filled. */
+const RETRY = 'tb:retry';
+
 const ICONS = /^pi-[a-z0-9-]{1,40}$/;
 
 /**
@@ -72,6 +80,8 @@ export class PluginHostService {
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
   private readonly tabs = inject(PluginTabsService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly unit = inject(UnitService);
   /** The plugin that chose the look of this device (ui.mode), the one that turned the tabs on. */
   private modeOwner: string | null = null;
   private tabsOwner: string | null = null;
@@ -96,6 +106,8 @@ export class PluginHostService {
   readonly installed = signal<InstalledPlugin[] | null>(null);
   /** Started now, by id. */
   private readonly running = new Map<string, Running>();
+  /** Those without code (view.json): nothing runs, their pages are filled by this client. */
+  private readonly plans = new Map<string, PlanRunner>();
   /** The last error of each plugin (crash, refused call), shown in the page of the plugins. */
   readonly errors = signal<Record<string, string>>({});
 
@@ -180,9 +192,10 @@ export class PluginHostService {
   // ---------------------------------------------------------------- start, stop
 
   private start(p: InstalledPlugin): void {
-    if (this.running.has(p.manifest.id) || !this.runsHere(p.manifest)) return;
+    if (this.isRunning(p.manifest.id) || !this.runsHere(p.manifest)) return;
     // The part of a server plugin: on its server only, and only while this device accepts them
     if (isServerPart(p) && (!this.features.has('server-plugins') || p.source !== serverSource(this.server.base()) || !this.serverAccepted())) return;
+    if (p.manifest.view) return this.startPlan(p);
     const code = text(p, p.manifest.main);
     if (code == null) return;
     const frame = this.doc.createElement('iframe');
@@ -213,11 +226,100 @@ export class PluginHostService {
     if (p.manifest.theme && this.allowed(p, 'ui.theme')) this.applyCss(p, 'theme', text(p, p.manifest.theme) ?? '');
   }
 
+  /** A plugin without code: its pages and panels declared, its views filled when they open. */
+  private startPlan(p: InstalledPlugin): void {
+    const id = p.manifest.id;
+    let plan: Plan;
+    try {
+      plan = readPlan(text(p, p.manifest.view) ?? '');
+    } catch (e) {
+      return this.fail(id, (e as Error).message);
+    }
+    const run = new PlanRunner(plan, this.planApp(p));
+    this.plans.set(id, run);
+    this.errors.update((e) => Object.fromEntries(Object.entries(e).filter(([k]) => k !== id)));
+    for (const page of plan.pages) {
+      const need = page.slot ? 'ui.panels' : 'ui.pages';
+      if (!this.allowed(p, need)) {
+        this.fail(id, $localize`Permission non déclarée : ${need}`);
+        continue;
+      }
+      const title = run.say(page.title);
+      if (page.slot) this.allPanels.update((l) => [...l, { plugin: id, id: page.id, slot: page.slot!, title }]);
+      else this.allPages.update((l) => [...l, { plugin: id, id: page.id, title, icon: icon(page.icon, 'pi-box') }]);
+    }
+    // The views of it already open (started again)
+    for (const [instance, v] of this.views) if (v.plugin === id) run.open(instance, v.view, v.context);
+  }
+
+  /** What a plugin without code may use: its requests checked against its permissions. */
+  private planApp(p: InstalledPlugin): PlanApp {
+    const id = p.manifest.id;
+    const name = p.manifest.name;
+    const number = (f: number, digits: number, least = digits) => f.toLocaleString(locale(), { minimumFractionDigits: least, maximumFractionDigits: digits });
+    const say = (f: () => void) => this.zone.run(f);
+    return {
+      language: locale().startsWith('fr') ? 'fr' : 'en',
+      local: {
+        number: (f) => number(f, 2, 0),
+        fixed: number,
+        temp: (c) => this.unit.withSymbol(c),
+        date: (s) => parseDate(s)?.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' }) ?? null,
+        time: (s) => (parseDate(s) ? clockTime(s) : null),
+        millis: (s) => (s === null ? Date.now() : (parseDate(s)?.getTime() ?? null)),
+      },
+      account: () => {
+        const u = this.allowed(p, 'account') ? this.auth.user() : null;
+        return u ? { username: u.username, role: u.type ?? null } : null;
+      },
+      request: (r) => this.planRequest(p, r),
+      toast: (t, tone) => say(() => (tone === 'bad' ? this.toasts.error(`${name} : ${t}`) : tone === 'warn' ? this.toasts.warn(`${name} : ${t}`) : this.toasts.info(`${name} : ${t}`))),
+      notify: (title, body) => {
+        if (this.allowed(p, 'notifications')) void this.desktop.notify([{ title: `${name} · ${title}`, body }]);
+        else this.fail(id, $localize`Permission non déclarée : ${'notifications'}`);
+      },
+      navigate: (to) => {
+        if (ROUTE.test(to)) say(() => void this.router.navigateByUrl(to));
+      },
+      confirm: (t) => this.confirm.ask(name, t, { danger: false }),
+      remembered: () => (PluginData.get(id, 'state') ?? {}) as Record<string, Json>,
+      remember: (kept) => {
+        try {
+          PluginData.set(id, 'state', { ...((PluginData.get(id, 'state') ?? {}) as object), ...kept });
+        } catch {
+          /* full: not kept */
+        }
+      },
+      show: (instance, tree) => {
+        const shown = checkTree(tree);
+        this.views.get(instance)?.tree.set(shown);
+      },
+      failed: (instance, why) => {
+        this.views.get(instance)?.tree.set([
+          { type: 'notice', tone: 'warn', title: $localize`Indisponible`, text: why },
+          { type: 'button', style: 'text', icon: 'refresh', label: $localize`Réessayer`, action: RETRY },
+        ]);
+      },
+    };
+  }
+
+  private async planRequest(p: InstalledPlugin, r: PluginRequest): Promise<unknown> {
+    if (r.path.length > 300) throw new Error('invalid path');
+    if (r.from === 'plugin') return this.ownApi(p, r.method, r.path, r.body, r.query);
+    // Neither the session nor the plugins, « %2F » included: as the native client
+    const first = r.path.toLowerCase().replaceAll('%2f', '/').replace(/^\/+/, '').split('/')[0];
+    if (['auth', 'server-plugins', 'plugin-api'].includes(first) || first.includes('%')) throw new Error(`path not allowed ${r.path}`);
+    return this.request(p, r.method, r.path, r.body, r.query);
+  }
+
   private stop(id: string): void {
     const run = this.running.get(id);
-    if (!run) return;
-    run.port.close();
-    run.frame.remove();
+    const plan = this.plans.get(id);
+    if (!run && !plan) return;
+    plan?.stop();
+    this.plans.delete(id);
+    run?.port.close();
+    run?.frame.remove();
     this.running.delete(id);
     this.doc.head.querySelectorAll(`style[data-plugin="${CSS.escape(id)}"]`).forEach((s) => s.remove());
     this.allPages.update((l) => l.filter((x) => x.plugin !== id));
@@ -235,7 +337,7 @@ export class PluginHostService {
   }
 
   private stopAll(): void {
-    [...this.running.keys()].forEach((id) => this.stop(id));
+    [...this.running.keys(), ...this.plans.keys()].forEach((id) => this.stop(id));
   }
 
   /** Started again: after an installation, an update, a change of its state. */
@@ -268,7 +370,7 @@ export class PluginHostService {
   }
 
   isRunning(id: string): boolean {
-    return this.running.has(id);
+    return this.running.has(id) || this.plans.has(id);
   }
 
   // ---------------------------------------------------------------- server plugins
@@ -366,7 +468,10 @@ export class PluginHostService {
     const html = signal('');
     const tree = signal<PluginNode[] | null>(null);
     this.views.set(instance, { plugin, view, context, html, tree });
-    this.send(plugin, 'view:open', { view, instance, context });
+    // After this change detection: a view without data shows at once
+    const plan = this.plans.get(plugin);
+    if (plan) queueMicrotask(() => this.views.has(instance) && plan.open(instance, view, context));
+    else this.send(plugin, 'view:open', { view, instance, context });
     return { instance, html, tree };
   }
 
@@ -380,12 +485,15 @@ export class PluginHostService {
     const v = this.views.get(instance);
     if (!v) return;
     this.views.delete(instance);
+    this.plans.get(v.plugin)?.close(instance);
     this.send(v.plugin, 'view:close', { view: v.view, instance, context: v.context });
   }
 
   /** A button, a field of a view: its action sent to its plugin, with the values of the view. */
   action(instance: string, action: string, values: Record<string, unknown>, data: Record<string, string>): void {
     const v = this.views.get(instance);
+    const plan = v && this.plans.get(v.plugin);
+    if (plan) return void (action === RETRY ? plan.update(instance, true) : plan.act(instance, action, values, data));
     if (v) this.send(v.plugin, 'view:action', { view: v.view, instance, context: v.context, action, values, data });
   }
 

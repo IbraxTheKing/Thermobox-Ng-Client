@@ -1,11 +1,10 @@
 {
   "id": "ax.ibr.weather",
   "name": "Météo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "La météo relevée par le serveur : dans l'Aperçu, sur chaque salle (dehors, dedans, l'écart) et sur une page avec ses courbes.",
   "author": "ThermoBox",
-  "main": "main.js",
+  "view": "view.json",
   "permissions": ["ui.pages", "ui.panels"],
-  "categories": ["feature"],
-  "clients": ["angular", "native"]
+  "categories": ["feature"]
 }

@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "strings": {
+    "en": {
+      "Comparer": "Compare",
+      "Période": "Period",
+      "24 heures": "24 hours",
+      "7 jours": "7 days",
+      "30 jours": "30 days",
+      "1 an": "1 year",
+      "Choisis au moins une salle dans la liste ci-dessous.": "Choose at least one room in the list below.",
+      "Courbes": "Charts",
+      "Salle": "Room",
+      "Maintenant": "Now",
+      "Minimum": "Minimum",
+      "Moyenne": "Average",
+      "Maximum": "Maximum",
+      "Salles": "Rooms",
+      "{{ len(state.rooms) }} sur 8 choisies": "{{ len(state.rooms) }} of 8 chosen",
+      "Rechercher": "Search",
+      "Tout retirer": "Remove all",
+      "Aucune salle ne correspond": "No room matches",
+      "8 salles au plus": "8 rooms at most",
+      "Aucune mesure sur cette période": "No measurement over this period",
+      "Mettre {{context.name}} à côté d'autres salles sur une même courbe.": "Put {{context.name}} next to other rooms on the same chart.",
+      "{{ contains(state.rooms, context.id) ? 'Voir la comparaison' : 'Comparer cette salle' }}": "{{ contains(state.rooms, context.id) ? 'See the comparison' : 'Compare this room' }}"
+    }
+  },
+  "pages": [
+    {
+      "id": "compare",
+      "title": "Comparer",
+      "icon": "chart",
+      "refresh": 300,
+      "state": {"rooms": [], "period": "24"},
+      "remember": ["rooms", "period"],
+      "data": {
+        "tree": {"get": "/hierarchy/tree"},
+        "curves": {
+          "get": "/climate/averages",
+          "if": "state.rooms",
+          "query": {"ids": "{{ join(state.rooms, ',') }}", "start": "{{ ago(number(state.period)) }}", "end": "{{ now() }}", "points": 300}
+        }
+      },
+      "actions": {
+        "toggle": [
+          {
+            "if": "!contains(state.rooms, number(event.room)) && len(state.rooms) >= 8",
+            "toast": "8 salles au plus",
+            "tone": "warn"
+          },
+          {
+            "if": "contains(state.rooms, number(event.room)) || len(state.rooms) < 8",
+            "set": {
+              "rooms": "{{ contains(state.rooms, number(event.room)) ? remove(state.rooms, number(event.room)) : add(state.rooms, number(event.room)) }}"
+            }
+          }
+        ],
+        "period": {"set": {"period": "{{values.period}}"}},
+        "search": [],
+        "clear": {"set": {"rooms": []}}
+      },
+      "show": [
+        {
+          "type": "card",
+          "title": "Courbes",
+          "icon": "chart",
+          "children": [
+            {
+              "type": "field",
+              "name": "period",
+              "label": "Période",
+              "kind": "select",
+              "value": "{{state.period}}",
+              "change": "period",
+              "options": [
+                {"value": "24", "label": "24 heures"},
+                {"value": "168", "label": "7 jours"},
+                {"value": "720", "label": "30 jours"},
+                {"value": "8760", "label": "1 an"}
+              ]
+            },
+            {"type": "notice", "if": "!state.rooms", "text": "Choisis au moins une salle dans la liste ci-dessous."},
+            {
+              "type": "chart",
+              "if": "state.rooms",
+              "temperature": true,
+              "height": 280,
+              "series": {
+                "for": "state.rooms",
+                "as": "id",
+                "item": {
+                  "name": "{{ find(data.tree.nodes, 'id', id).name ?? '#' + id }}",
+                  "points": {"for": "data.curves[id]", "as": "p", "item": {"x": "{{p.date}}", "y": "{{p.value}}"}}
+                }
+              }
+            },
+            {
+              "type": "table",
+              "if": "state.rooms",
+              "columns": [
+                {"key": "room", "label": "Salle"},
+                {"key": "now", "label": "Maintenant", "align": "end"},
+                {"key": "min", "label": "Minimum", "align": "end"},
+                {"key": "avg", "label": "Moyenne", "align": "end"},
+                {"key": "max", "label": "Maximum", "align": "end"}
+              ],
+              "rows": {
+                "for": "state.rooms",
+                "as": "id",
+                "item": {
+                  "room": "{{ find(data.tree.nodes, 'id', id).name ?? '#' + id }}",
+                  "now": "{{ temp(find(data.tree.nodes, 'id', id).temperature) }}",
+                  "min": "{{ temp(min(data.curves[id], 'value')) }}",
+                  "avg": "{{ temp(avg(data.curves[id], 'value')) }}",
+                  "max": "{{ temp(max(data.curves[id], 'value')) }}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Salles",
+          "subtitle": "{{ len(state.rooms) }} sur 8 choisies",
+          "icon": "room",
+          "children": [
+            {
+              "type": "row",
+              "align": "end",
+              "children": [
+                {"type": "field", "name": "q", "label": "Rechercher", "change": "search"},
+                {
+                  "type": "button",
+                  "label": "Tout retirer",
+                  "action": "clear",
+                  "style": "text",
+                  "icon": "close",
+                  "disabled": "{{ !state.rooms }}"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "empty": "Aucune salle ne correspond",
+              "items": {
+                "for": "sort(where(where(data.tree.nodes, 'kind', 'ROOM'), 'accessible', true), 'name')",
+                "as": "r",
+                "if": "!values.q || contains(lower(r.name), lower(values.q))",
+                "item": {
+                  "title": "{{ r.name ?? '#' + r.id }}",
+                  "subtitle": "{{ find(data.tree.nodes, 'id', r.parentId).name }}",
+                  "value": "{{ temp(r.temperature) }}",
+                  "icon": "{{ contains(state.rooms, r.id) ? 'check' : 'plus' }}",
+                  "action": "toggle",
+                  "data": {"room": "{{r.id}}"}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "compare-room",
+      "title": "Comparer",
+      "slot": "room",
+      "state": {"rooms": []},
+      "remember": ["rooms"],
+      "actions": {
+        "go": [
+          {"set": {"rooms": "{{ contains(state.rooms, context.id) ? state.rooms : add(slice(state.rooms, -7), context.id) }}"}},
+          {"navigate": "/app/plugin/ax.ibr.compare/compare"}
+        ]
+      },
+      "show": [
+        {"type": "text", "style": "muted", "text": "Mettre {{context.name}} à côté d'autres salles sur une même courbe."},
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "style": "secondary",
+              "icon": "chart",
+              "action": "go",
+              "label": "{{ contains(state.rooms, context.id) ? 'Voir la comparaison' : 'Comparer cette salle' }}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 /**
- * The declarative components of the plugins (thermobox.ui view.show): a tree of plain objects
+ * The declarative components of the plugins (view.json, or view.show of those with code): a tree of plain objects
  * that each client draws with its own widgets. The same plugin, unchanged, works in this client
  * (Angular) and in the native client (Thermobox-Client: WinUI 3, GTK 4, AppKit), which checks the
  * tree with the same rules (src/plugins/components.rs there).
  *
- * view.render(html) stays for this client only, as the themes (ui.theme): a plugin that only
- * shows components and asks only for permissions both clients know is universal (isUniversal).
+ * The native client runs no code: a plugin for both describes its pages in view.json
+ * (plugin-engine.ts). What has code (main.js, HTML, themes) is for this client only.
  *
  * docs/plugins.md describes every component for the authors of plugins.
  */
@@ -286,14 +286,10 @@ export function checkTree(raw: unknown): PluginNode[] {
   return list.map((x, i) => walk(x, `[${i}]`, 1));
 }
 
-/** The permissions both clients know: a plugin asking only for these, without HTML nor theme, runs in both. */
-export const UNIVERSAL_PERMISSIONS = ['server.read', 'server.write', 'account', 'ui.pages', 'ui.panels', 'notifications'] as const;
-
 /**
- * Whether the plugin runs in the native client too: it says so (plugin.json « clients »), or it
- * asks for nothing this client alone has (a theme, the Pro / Maison mode, the tabs).
+ * Whether the plugin runs in the native client too: described without code (« view »), or said so
+ * by the index of its repository (« clients », written by plugin:pack).
  */
-export function isUniversal(m: { clients?: readonly string[]; theme?: string; permissions?: readonly string[] }): boolean {
-  if (m.clients?.length) return m.clients.includes('native');
-  return !m.theme && (m.permissions ?? []).every((p) => (UNIVERSAL_PERMISSIONS as readonly string[]).includes(p));
+export function isUniversal(m: { view?: string; main?: string; clients?: readonly string[] }): boolean {
+  return !!m.view || (!m.main && !!m.clients?.includes('native'));
 }

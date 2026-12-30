@@ -1,11 +1,12 @@
 {
   "id": "ax.ibr.example.summary",
   "name": "Résumé des salles",
-  "version": "1.0.0",
-  "description": "Exemple : les salles trop chaudes en tête de l'Aperçu, une page de toutes les températures, une note par salle.",
+  "version": "2.0.0",
+  "description": "Exemple sans code : les salles trop chaudes en tête de l'Aperçu, une page de toutes les températures, une note par salle.",
   "author": "ThermoBox",
-  "minClient": "26.12.0",
-  "main": "main.js",
+  "minClient": "27.1.0-nightly.1",
+  "view": "view.json",
   "icon": "icon.svg",
-  "permissions": ["server.read", "ui.pages", "ui.panels"]
+  "permissions": ["server.read", "ui.pages", "ui.panels"],
+  "categories": ["feature"]
 }

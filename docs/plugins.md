@@ -11,7 +11,10 @@ no Plugins entry. A device that already had plugins before this setting keeps th
 The plugins of a **server** need its own package, PluginEngine, which an administrator installs or
 removes from any client (Serveur › Plugins; features `plugin-engine` and `server-plugins`).
 
-A plugin never reaches the network. Its code runs in a Web Worker started in a sandboxed iframe
+Two kinds: **without code** (`view.json`: pages described, in this client and in the native one, see
+[Universal plugins](#universal-plugins-viewjson-without-code)), or **with code** (`main.js`: this client only).
+
+A plugin never reaches the network. Its code, when it has some, runs in a Web Worker started in a sandboxed iframe
 (`sandbox="allow-scripts"`: an opaque origin, nothing of the app reachable) whose
 Content-Security-Policy forbids every connection; the worker inherits it, and its first lines
 take away `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `importScripts`, `Worker`… What
@@ -30,7 +33,8 @@ A zip, `plugin.json` at its root (or in its only folder):
 ```
 summary/
   plugin.json
-  main.js        its code (run in the sandbox)
+  view.json      its pages described, no code: both clients (« Universal plugins » below)
+  main.js        or its code (run in the sandbox, this client only)
   theme.css      optional: CSS for the whole app (permission ui.theme)
   icon.svg       optional: its icon (PNG, JPEG, GIF, WebP or SVG)
   img/…          optional: its images, used as asset:img/… in its HTML and CSS
@@ -159,26 +163,131 @@ await thermobox.api.get('/history', { hours: 24 });     // query
 await thermobox.api.post('/notes', { text: '…' });      // put, delete too
 ```
 
-## Universal plugins: this client and the native client
+## Universal plugins: view.json, without code
 
 A plugin that **adds a feature** works, unchanged, in this client and in the native client
-(Thermobox-Client: WinUI 3, GTK 4, AppKit) when it:
+(Thermobox-Client: WinUI 3, GTK 4, AppKit) when it has **no code**: `"view": "view.json"` in
+plugin.json instead of `"main"`. That file describes pages and panels: the data to read, a state,
+the actions of the buttons, the components to show. Each client draws them with its own controls.
 
-- shows its views with **components** (`view.show(...)`), not HTML (`view.render` is this client's only);
-- asks only for `server.read`, `server.write`, `account`, `ui.pages`, `ui.panels`, `notifications`
-  (`ui.theme`, `ui.mode`, `ui.tabs` and a `theme` CSS are this client's look: Angular only);
-- gives its page icons by the names below (`"cloud"`), not `pi-…`;
-- navigates to the pages both clients have: `/app/overview`, `/app/rooms`, `/app/room/<id>`,
-  `/app/measurements`, `/app/plugins`, `/app/plugin/<id>/<page>`, `/app/profile`,
-  `/app/preferences`, `/app/about`, `/app/management`, `/app/server`.
+The native client runs no JavaScript at all: a plugin with code (`main.js`: HTML, a theme, the
+tabs) is for this client only. What needs more computing than the expressions below goes in a
+[server plugin](#server-plugins), whose routes the view reads.
 
-`"clients": ["angular", "native"]` in plugin.json says it (absent: guessed from the above); the
-list of plugins marks it « Angular et natif ». The same API (`thermobox.*`, asynchronous) runs in
-both: in a Web Worker here, in an embedded QuickJS there, with the same checks.
+The engine is `src/app/plugins/plugin-engine.ts` here, `src/plugins/engine.rs` there; both pass the
+same cases (`plugin-engine.cases.json`, `npm run test:plugins`). `plugin:pack` checks the whole file,
+as the clients do when installing it, and marks the plugin « Angular et natif » in the repositories.
+Examples: `docs/plugins/examples/summary` (small), `docs/plugins/examples/compare`.
+
+```json
+{
+  "format": 1,
+  "pages": [
+    {
+      "id": "warm", "title": "Salles chaudes", "icon": "fire", "refresh": 60,
+      "state": { "limit": 23 }, "remember": ["limit"],
+      "data": { "tree": { "get": "/hierarchy/tree" } },
+      "actions": {
+        "limit": { "set": { "limit": "{{ values.limit }}" } },
+        "open": { "navigate": "/app/room/{{ event.room }}" }
+      },
+      "show": [
+        { "type": "field", "name": "limit", "label": "À partir de (°C)", "kind": "number", "value": "{{ state.limit }}", "change": "limit" },
+        {
+          "type": "list", "empty": "Aucune",
+          "items": {
+            "for": "sort(where(data.tree.nodes, 'kind', 'ROOM'), 'temperature', 'desc')", "as": "r", "if": "r.temperature >= state.limit",
+            "item": { "title": "{{ r.name }}", "value": "{{ temp(r.temperature) }}", "action": "open", "data": { "room": "{{ r.id }}" } }
+          }
+        }
+      ]
+    }
+  ],
+  "strings": { "en": { "Salles chaudes": "Warm rooms", "À partir de (°C)": "From (°C)", "Aucune": "None" } }
+}
+```
+
+### Pages and panels
+
+`pages` (permission `ui.pages`) and `panels` (`ui.panels`, with `"slot": "dashboard"` or `"room"`),
+5 of each at most, their ids in one list (never shared):
+
+| key | |
+| --- | --- |
+| `id`, `title`, `icon` | lowercase letters, digits, dashes; the title; a name of the [icons](#components) |
+| `data` | what to read, by name (12 at most), below |
+| `state`, `remember` | values of the view, changed by `set`; those of `remember` are kept on the device, shared by the views of the plugin |
+| `actions` | what its buttons and fields do, below |
+| `show` | the [components](#components) |
+| `refresh` | the data read again every so many seconds (15 at least) while the view is open |
+
+`strings`: `{ language: { text: translation } }`, for any text of the file as it is written (an
+expression in it included). The texts are written in French; `en` is the other language.
+
+### Data
+
+```json
+"data": {
+  "tree": { "get": "/hierarchy/tree" },
+  "now": { "get": "/now", "from": "plugin", "optional": true },
+  "day": { "get": "/climate/{{ r }}/history", "for": "state.rooms", "as": "r", "if": "state.rooms", "query": { "start": "{{ ago(24) }}" } }
+}
+```
+
+- `get`: a path of the server's API (`/api/v2`, permission `server.read`), or with
+  `"from": "plugin"` a route of its own server plugin (no permission). Never another address.
+- `query`: its parameters; a `null` one is left out. In a path, a value is encoded.
+- `optional`: a failure leaves `data.<name>` null, the message in `error.<name>`. Else the view shows
+  the error and « Réessayer ».
+- `if`: not read when false. `for`, `as`: one request per element (20 at most), a list of answers.
+- A source whose request changes (the state it uses did) is read again; one that uses `data.` waits
+  for the others.
+
+### Expressions
+
+`{{ … }}` in any text; alone in it, it keeps its type (a number, a list). `if` and `for` take an
+expression without braces.
+
+- `data`, `error`, `state`, `values` (the fields of the view, by `name`), `context` (a panel of a room:
+  `id`, `name`, `kind`), `event` (in an action: the `data` of what was clicked), `lang`, and `account`
+  (`username`, `role`; permission `account`).
+- `a.b`, `a[0]`, `a[key]` (missing: `null`), `+ - * / %`, `== != < <= > >=`, `&& || !`, `c ? a : b`,
+  `a ?? b` (when null), `'text'`, numbers, `true`, `false`, `null`. `null`, `0`, `''`, `false` and an empty
+  list are false.
+- `"if"` on any object: left out when false. `{ "for": list, "as": "r", … }`: once per element (with
+  `index`), the object itself or its `item`; in a list, or alone where a list is expected (`rows`,
+  `items`, `points`, `series`).
+
+| functions | |
+| --- | --- |
+| numbers | `round(x, digits)`, `floor`, `ceil`, `abs`, `number(text)`, `fixed(x, digits)` |
+| lists | `len`, `min`, `max`, `sum`, `avg` (`(list)` or `(list, 'key')`, nulls ignored), `first`, `last`, `slice(list, from, to)`, `sort(list, 'key', 'desc')`, `reverse`, `where(list, 'key', value)`, `find(list, 'key', value)`, `pluck(list, 'key')`, `join(list, ', ')`, `contains`, `add`, `remove`, `list(a, b…)` |
+| objects | `with(object, key, value)`: a copy with one key changed |
+| texts | `text`, `lower`, `upper`, `trim`, `contains`, `len` |
+| shown | `temp(celsius)` (in the user's unit), `date`, `time`, `datetime` (of an ISO date) |
+| time | `now()`, `ago(hours)` (ISO dates, to the minute), `minutes(date)` (since then) |
+
+An expression has 500 characters at most; a view makes 50 000 values at most.
+
+### Actions
+
+A step or a list of steps, done in order; each may have an `if`. The view is then shown again.
+
+| step | |
+| --- | --- |
+| `{ "set": { "key": value } }` | changes the state |
+| `{ "post": path, "body": …, "query": …, "from": "plugin", "into": "key" }` | also `put`, `patch`, `delete`: a request (`server.write`, none with `from: plugin`), its answer in the state with `into`; a failure is shown and stops there |
+| `{ "confirm": "Sûr ?" }` | asks; « Annuler » stops there |
+| `{ "toast": "Enregistré", "tone": "good" }` | a brief message |
+| `{ "notify": "title", "text": "…" }` | a notification of the system (`notifications`) |
+| `{ "navigate": "/app/room/12" }` | a page both clients have: `/app/overview`, `/app/rooms`, `/app/room/<id>`, `/app/measurements`, `/app/plugins`, `/app/plugin/<id>/<page>`, `/app/profile`, `/app/preferences`, `/app/about`, `/app/management`, `/app/server`; the last step |
+| `{ "reload": true }` | reads all the data again |
+| `{ "clear": true }` | empties the fields |
 
 ### Components
 
-`view.show(node)` or `view.show([node, …])`: plain objects `{ type, … }`, checked by both clients
+The `show` of a view.json, or `view.show([node, …])` in a plugin with code (this client only): plain
+objects `{ type, … }`, checked by both clients
 the same way (`src/app/plugins/plugin-components.ts`; unknown properties are dropped, a mistake is
 an error saying where). 2000 components, 12 levels, 500 rows, 5000 points at most.
 
@@ -209,22 +318,9 @@ an error saying where). 2000 components, 12 levels, 500 rows, 5000 points at mos
 `arrow-right`, `external`, `download`, `upload`, `lock`, `key`, `server`, `box`, `list`, `table`,
 `leaf`, `fire`.
 
-A button, a list item with an `action`, a form or a field with `change` call
-`handlers.actions[action](view, { action, values, data })`: `values` holds every field of the view
-by its `name` (kept from one `show()` to the next while the view is open).
-
-```js
-thermobox.ui.page({ id: 'notes', title: 'Notes', icon: 'edit' }, {
-  open: (view) => view.show([
-    { type: 'card', title: 'Nouvelle note', children: [
-      { type: 'form', action: 'add', submit: 'Ajouter', children: [{ type: 'field', name: 'text', label: 'Texte' }] },
-    ] },
-  ]),
-  actions: { add: async (view, e) => { await thermobox.storage.set('last', e.values.text); thermobox.ui.toast('Ajoutée'); } },
-});
-```
-
-The ids of the pages and panels of a plugin are one list: a page and a panel never share an id.
+A button, a list item with an `action`, a form or a field with `change` do that action of the view
+(`handlers.actions[action](view, { action, values, data })` with code): `values` holds every field of
+the view by its `name`, kept while the view is open.
 
 ## Server plugins
 
@@ -232,7 +328,8 @@ A ThermoBox server (27.1) may run plugins of its own (wiki of the server: « Plu
 Those with a client part send it to the clients: a plugin of this format, run like the others,
 only while connected to that server and only once the user accepts them (Plugins › Du serveur).
 Its archive comes from the server (`/api/v2/server-plugins/client`), its SHA-256 checked; the user
-can turn each one off. Such a part calls its server plugin with `thermobox.api`.
+can turn each one off. Such a part reads its server plugin with `"from": "plugin"` (view.json: both
+clients) or `thermobox.api` (with code: this client only).
 
 ### The HTML of a view
 
@@ -249,7 +346,7 @@ Rendered inside the app, with its styles: the classes of the app give the native
 - Removed: `<script>`, `<style>`, `<iframe>`, `<svg>`, `<video>`, event attributes (`onclick`…),
   `href` other than `#`, `action`, `srcset`, `url()` other than its own images.
 
-Escape what comes from the server before putting it in HTML (`docs/plugins/examples/summary/main.js`: `esc`).
+Escape what comes from the server before putting it in HTML (`&`, `<`, `>`, quotes).
 
 ## Repositories
 
@@ -272,6 +369,7 @@ Plugins (in the navigation of the desktop apps, and Préférences › Plugins) �
       "permissions": ["server.read", "ui.pages", "ui.panels"],
       "platforms": ["linux"],
       "categories": ["theme"],
+      "clients": ["angular", "native"],
       "download": "https://…/ax.ibr.example.summary-1.0.0.tbplugin",
       "sha256": "ca14daf5…"
     }
