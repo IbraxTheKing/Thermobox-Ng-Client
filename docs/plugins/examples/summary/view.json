@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "strings": {
+    "en": {
+      "Salles trop chaudes": "Rooms too warm",
+      "Températures": "Temperatures",
+      "Aucune salle au-dessus de sa consigne.": "No room above its setpoint.",
+      "consigne {{ temp(r.setpoint.value) }}": "setpoint {{ temp(r.setpoint.value) }}",
+      "Filtrer par nom": "Filter by name",
+      "Marge au-dessus de la consigne (°C)": "Margin above the setpoint (°C)",
+      "Aucune salle ne correspond": "No room matches",
+      "Note": "Note",
+      "Une note sur {{context.name}}": "A note about {{context.name}}",
+      "Enregistrer": "Save",
+      "Note enregistrée": "Note saved",
+      "Gardée sur cet appareil": "Kept on this device"
+    }
+  },
+  "pages": [
+    {
+      "id": "temperatures",
+      "title": "Températures",
+      "icon": "list",
+      "refresh": 60,
+      "data": {"tree": {"get": "/hierarchy/tree"}},
+      "state": {"margin": 0.5},
+      "remember": ["margin"],
+      "actions": {
+        "open": {"navigate": "/app/room/{{event.room}}"},
+        "filter": [],
+        "margin": {"set": {"margin": "{{ values.margin ?? 0.5 }}"}}
+      },
+      "show": [
+        {
+          "type": "grid",
+          "columns": 2,
+          "children": [
+            {"type": "field", "name": "q", "label": "Filtrer par nom", "change": "filter"},
+            {
+              "type": "field",
+              "name": "margin",
+              "label": "Marge au-dessus de la consigne (°C)",
+              "kind": "number",
+              "min": 0,
+              "max": 5,
+              "step": 0.1,
+              "value": "{{state.margin}}",
+              "change": "margin"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "empty": "Aucune salle ne correspond",
+          "items": {
+            "for": "sort(where(where(data.tree.nodes, 'kind', 'ROOM'), 'accessible', true), 'temperature', 'desc')",
+            "as": "r",
+            "if": "!values.q || contains(lower(r.name), lower(values.q))",
+            "item": {
+              "title": "{{ r.name ?? '#' + r.id }}",
+              "subtitle": "consigne {{ temp(r.setpoint.value) }}",
+              "value": "{{ temp(r.temperature) }}",
+              "action": "open",
+              "data": {"room": "{{r.id}}"},
+              "icon": "{{ r.temperature > r.setpoint.value + state.margin ? 'warning' : 'thermometer' }}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "id": "too-warm",
+      "title": "Salles trop chaudes",
+      "slot": "dashboard",
+      "refresh": 60,
+      "data": {"tree": {"get": "/hierarchy/tree"}},
+      "state": {"margin": 0.5},
+      "remember": ["margin"],
+      "actions": {"open": {"navigate": "/app/room/{{event.room}}"}},
+      "show": {
+        "type": "list",
+        "empty": "Aucune salle au-dessus de sa consigne.",
+        "items": {
+          "for": "sort(where(where(data.tree.nodes, 'kind', 'ROOM'), 'accessible', true), 'temperature', 'desc')",
+          "as": "r",
+          "if": "r.setpoint.value != null && r.temperature > r.setpoint.value + state.margin",
+          "item": {
+            "title": "{{ r.name ?? '#' + r.id }}",
+            "subtitle": "consigne {{ temp(r.setpoint.value) }}",
+            "value": "{{ temp(r.temperature) }}",
+            "action": "open",
+            "data": {"room": "{{r.id}}"},
+            "icon": "warning"
+          }
+        }
+      }
+    },
+    {
+      "id": "note",
+      "title": "Note",
+      "slot": "room",
+      "state": {"notes": {}},
+      "remember": ["notes"],
+      "actions": {
+        "save": [{"set": {"notes": "{{ with(state.notes, context.id, values.note) }}"}}, {"toast": "Note enregistrée", "tone": "good"}]
+      },
+      "show": {
+        "type": "form",
+        "action": "save",
+        "submit": "Enregistrer",
+        "children": [
+          {
+            "type": "field",
+            "name": "note",
+            "label": "Une note sur {{context.name}}",
+            "hint": "Gardée sur cet appareil",
+            "kind": "textarea",
+            "value": "{{ state.notes[context.id] }}"
+          }
+        ]
+      }
+    }
+  ]
+}

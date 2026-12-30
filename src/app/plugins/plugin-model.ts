@@ -1,8 +1,9 @@
 /**
  * Plugins of the desktop apps (Tauri only): what a plugin is, what it may ask. docs/plugins.md.
  *
- * A plugin is a .tbplugin archive (a zip): plugin.json (its manifest), its code (main.js, run in
- * a sandbox without network), and what it shows (CSS, images). It talks to the app through the
+ * A plugin is a .tbplugin archive (a zip): plugin.json (its manifest), then either view.json (its
+ * pages described, no code: both clients run it) or its code (main.js, run in a sandbox without
+ * network, this client only), and what it shows (CSS, images). It talks to the app through the
  * API of the client only (plugin-runtime.ts), within the permissions it declares and the user
  * accepted when installing it.
  */
@@ -108,7 +109,9 @@ export interface PluginManifest {
   homepage?: string;
   /** The oldest client it works with (« 26.12.0 »). */
   minClient?: string;
-  /** Its code, run in the sandbox: main.js by default. */
+  /** Its pages and panels described without code (view.json): it runs in both clients. */
+  view?: string;
+  /** Its code, run in the sandbox: main.js by default, none with a view. */
   main?: string;
   /** CSS applied to the whole app (permission ui.theme). */
   theme?: string;
@@ -122,8 +125,8 @@ export interface PluginManifest {
   /** What it is (thème, fonctionnalité…), to filter the lists; absent: categoriesOf guesses. */
   categories?: PluginCategory[];
   /**
-   * The clients it runs in: « angular » (this one), « native » (Thermobox-Client). Absent:
-   * guessed (isUniversal, plugin-components.ts): both, unless it asks for what only this one has.
+   * The clients it runs in: « angular » (this one), « native » (Thermobox-Client). In the index
+   * of a repository, plugin:pack writes it; in an archive, its view says it (isUniversal).
    */
   clients?: PluginClient[];
 }
@@ -219,7 +222,7 @@ export function checkManifest(raw: unknown): PluginManifest {
   if (!Array.isArray(clients) || clients.some((c) => !CLIENTS.includes(c))) {
     throw new Error($localize`Client inconnu dans plugin.json (angular, native)`);
   }
-  for (const f of [m.main, m.theme, m.icon, m.banner]) {
+  for (const f of [m.view, m.main, m.theme, m.icon, m.banner]) {
     if (f != null && (typeof f !== 'string' || !safePath(f))) throw new Error($localize`Chemin de fichier invalide dans plugin.json`);
   }
   return {
@@ -230,7 +233,8 @@ export function checkManifest(raw: unknown): PluginManifest {
     author: str(m.author, 80),
     homepage: typeof m.homepage === 'string' && /^https:\/\//.test(m.homepage) ? m.homepage : undefined,
     minClient: str(m.minClient, 20),
-    main: m.main ?? 'main.js',
+    view: m.view,
+    main: m.view ? undefined : (m.main ?? 'main.js'),
     theme: m.theme,
     icon: m.icon,
     banner: m.banner,

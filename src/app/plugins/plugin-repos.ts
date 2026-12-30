@@ -141,10 +141,12 @@ function checkIndex(raw: unknown): RepositoryIndex {
     try {
       const e = p as RepositoryPlugin;
       // Its icon is a URL here, not a file of an archive (checked below)
-      const m = checkManifest({ ...e, icon: undefined, banner: undefined, main: undefined, theme: undefined });
+      const m = checkManifest({ ...e, icon: undefined, banner: undefined, main: undefined, view: undefined, theme: undefined });
       if (typeof e.download !== 'string' || typeof e.sha256 !== 'string' || !/^[0-9a-f]{64}$/i.test(e.sha256)) continue;
       plugins.push({
         ...m,
+        // Files of the archive: not known here
+        main: undefined,
         platforms: m.platforms,
         categories: m.categories,
         download: e.download,

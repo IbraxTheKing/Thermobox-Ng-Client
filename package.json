@@ -7,6 +7,7 @@
     "build": "node scripts/build.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:plugins": "node scripts/test-plugin-engine.mjs",
     "demo": "node mock/demo.mjs",
     "mock": "node mock/demo-server.mjs",
     "build:android": "node scripts/build.mjs --target android",

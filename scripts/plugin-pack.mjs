@@ -11,6 +11,8 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { join, relative, resolve, sep } from 'node:path';
 import { zipSync } from 'fflate';
 
+import { readPlan } from '../src/app/plugins/plugin-engine.ts';
+
 const [dir, out = 'dist/plugins', base = ''] = process.argv.slice(2);
 if (!dir) {
   console.error('usage: npm run plugin:pack -- <plugin folder> [output folder] [download base URL]');
@@ -29,7 +31,11 @@ const files = {};
     else files[relative(root, p).split(sep).join('/')] = new Uint8Array(readFileSync(p));
   }
 })(root);
-if (!files[manifest.main ?? 'main.js']) throw new Error(`${manifest.main ?? 'main.js'} missing`);
+// Without code (view.json): checked whole, as the clients do when installing it
+if (manifest.view) {
+  if (!files[manifest.view]) throw new Error(`${manifest.view} missing`);
+  readPlan(new TextDecoder().decode(files[manifest.view]));
+} else if (!files[manifest.main ?? 'main.js']) throw new Error(`${manifest.main ?? 'main.js'} missing`);
 
 // Always the same bytes for the same files (fixed dates): the SHA-256 only changes with them
 const zip = zipSync(Object.fromEntries(Object.entries(files).sort().map(([k, v]) => [k, [v, { mtime: new Date('2026-01-01T00:00:00Z') }]])), { level: 9 });
@@ -75,6 +81,8 @@ const entry = {
   permissions: manifest.permissions ?? [],
   platforms: manifest.platforms,
   categories: manifest.categories,
+  // Without code, it runs in both; with code, in this client only
+  clients: manifest.view ? ['angular', 'native'] : ['angular'],
   download: `${base || 'https://…/'}${file}`,
   sha256,
 };

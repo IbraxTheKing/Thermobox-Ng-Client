@@ -1,7 +1,7 @@
 {
   "id": "ax.ibr.weather",
   "name": "Météo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "La météo du site (Open-Meteo, sans clé) relevée par le serveur, gardée à côté des mesures : température dehors, ciel, vent ; dans l'Aperçu, sur chaque salle et sur une page de courbes.",
   "author": "ThermoBox",
   "license": "AGPL-3.0",
