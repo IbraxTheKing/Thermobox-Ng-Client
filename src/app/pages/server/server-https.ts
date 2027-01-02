@@ -21,6 +21,8 @@ interface HttpsStatus {
   selfSigned: boolean | null;
   fingerprint: string | null;
   validUntil: string | null;
+  /** HTTP answers too; absent before 27.1.1, when it always did. */
+  httpEnabled?: boolean;
 }
 
 /**
@@ -38,8 +40,13 @@ interface HttpsStatus {
           <div class="tb-pref tb-setting">
             <span class="tb-section-icon"><i class="pi pi-lock"></i></span>
             <div class="tb-pref-text">
-              <strong i18n>HTTPS en plus de HTTP</strong>
-              <span i18n class="tb-muted">Chiffre les échanges, mots de passe compris. HTTP continue de répondre.</span>
+              @if (status()?.httpEnabled === false) {
+                <strong i18n>HTTPS seulement</strong>
+                <span i18n class="tb-muted">Tous les échanges sont chiffrés : ce serveur ne répond pas en HTTP.</span>
+              } @else {
+                <strong i18n>HTTPS en plus de HTTP</strong>
+                <span i18n class="tb-muted">Chiffre les échanges, mots de passe compris. HTTP continue de répondre.</span>
+              }
               @if (status(); as s) {
                 @if (s.locked) { <span i18n class="tb-muted">Réglé sur la machine du serveur (THERMOBOX_HTTPS).</span> }
                 @if (s.error) { <span class="tb-field-error">{{ s.error }}</span> }

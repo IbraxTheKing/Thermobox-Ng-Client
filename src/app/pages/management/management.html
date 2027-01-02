@@ -8,6 +8,9 @@
       <button i18n type="button" class="tb-btn tb-btn-lg tb-fab" (click)="newGroup()"><i class="pi pi-users"></i>Nouveau groupe</button>
     } @else {
       <!-- The FAB stays a child of the head: on phones it floats (and the Android app makes it native) -->
+      @if (accessTab()?.canInvite()) {
+        <button i18n type="button" class="tb-btn tb-tonal tb-invite-btn" i18n-title title="Donner un code à une personne qui créera elle-même son compte" (click)="invite()"><i class="pi pi-envelope"></i>Inviter</button>
+      }
       @if (accessTab()?.canImport()) {
         <button i18n type="button" class="tb-btn tb-tonal tb-import-btn" i18n-title title="Importer des utilisateurs d'un fichier Excel ou CSV" (click)="importUsers()"><i class="pi pi-file-import"></i>Importer</button>
       }

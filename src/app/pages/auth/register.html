@@ -23,6 +23,21 @@
             <button i18n type="button" class="tb-text-btn tb-server-btn" (click)="changeServer.set(true)">Autre serveur</button>
           </p>
         }
+        @if (closed()) {
+          <div class="tb-message" role="status"><i class="pi pi-info-circle"></i><div i18n><strong>Inscriptions fermées</strong>Sur ce serveur, un administrateur crée les comptes : demande-lui le tien.</div></div>
+        } @else {
+        @if (mode() === 'invitation') {
+          <div class="tb-field">
+            <label i18n class="tb-label" for="invitation">Code d'invitation</label>
+            <input id="invitation" class="tb-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                   [value]="invitation()" (input)="invitation.set($any($event.target).value)" [class.tb-invalid]="sent() && invitationError()" />
+            @if (sent() && invitationError(); as e) {
+              <span class="tb-field-error">{{ e }}</span>
+            } @else {
+              <span i18n class="tb-field-hint">Donné par un administrateur, il sert à créer un seul compte.</span>
+            }
+          </div>
+        }
         <div class="tb-field">
           <label i18n class="tb-label" for="username">Nom d'utilisateur</label>
           <input id="username" class="tb-input" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
@@ -59,6 +74,7 @@
         <button i18n type="submit" class="tb-btn tb-full" [class.tb-busy]="inProgress()" [disabled]="inProgress()">
           <i class="pi" [class.pi-user-plus]="!inProgress()" [class.pi-spinner]="inProgress()"></i>Créer mon compte
         </button>
+        }
       </form>
       <div i18n class="tb-panel-footer">Déjà inscrit ? <a routerLink="/login">Se connecter</a></div>
     </section>

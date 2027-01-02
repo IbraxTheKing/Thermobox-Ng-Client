@@ -44,6 +44,8 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 /** demo: the small set; huge: as the server's DBPopulate "huge" (960 devices, 4 million measurements). */
 const SEED = option('seed', 'demo');
+/** Who may register: public, invitation, admin or disabled (27.1.1, THERMOBOX_REGISTRATION_MODE). */
+const registration = option('registration', 'public');
 const MEASURE_STEP = (SEED === 'huge' ? 10 : 15) * MINUTE;
 const HISTORY_DAYS = SEED === 'huge' ? 30 : 31;
 
@@ -459,6 +461,8 @@ const AUDITED = [
   ['DELETE', /^\/api\/v2\/users\/(\d+)$/, 'user.delete', 'user'],
   ['PUT', /^\/api\/v2\/users\/(\d+)\/access$/, 'user.access', 'user'],
   ['POST', /^\/api\/v2\/users\/(\d+)\/provisional-password$/, 'user.provisional-password', 'user'],
+  ['POST', /^\/api\/v2\/invitations$/, 'invitation.create', ''],
+  ['DELETE', /^\/api\/v2\/invitations\/(\w+)$/, 'invitation.remove', ''],
   ['POST', /^\/api\/v2\/groups$/, 'group.create', 'group'],
   ['PUT', /^\/api\/v2\/groups\/(\d+)$/, 'group.update', 'group'],
   ['DELETE', /^\/api\/v2\/groups\/(\d+)$/, 'group.delete', 'group'],
@@ -790,15 +794,45 @@ route('DELETE', '/api/v2/users/import/{sid}', 'ADMIN', ({ p }) => (importSession
 
 // ---- users
 route('GET', '/api/v2/users', 'ADMIN', () => ok(users.map(userDto)));
-route('POST', '/api/v2/users', 'public', ({ body }) => {
+route('POST', '/api/v2/users', 'public', ({ body, user: by }) => {
   const c = json(body) ?? {};
+  let invitation = null;
+  if (by?.type !== 'ADMIN') {
+    if (registration === 'disabled') return { status: 403, body: { error: 'This server takes no registration', code: 'registration_disabled' } };
+    if (registration === 'admin') return { status: 403, body: { error: 'Ask an administrator for an account', code: 'registration_admin' } };
+    if (registration === 'invitation') {
+      invitation = invitations.find((i) => i.code === String(c.invitation ?? '').trim() && Date.parse(i.expiresAt) > Date.now());
+      if (!invitation) return { status: 403, body: { error: 'This invitation is not valid, or no longer', code: 'invitation_invalid' } };
+    }
+  }
   const username = String(c.username ?? '').trim();
   if (!username || !c.password) return error(400, 'username and password are required');
   if (users.some((u) => u.username === username)) return error(409, 'Username already taken');
   const u = { id: id(), username, password: c.password, type: 'VIEWER' };
   users.push(u);
   restricted.set(u.id, new Set());
+  if (invitation) invitations.splice(invitations.indexOf(invitation), 1);
   return empty(201);
+});
+
+// ---- invitations (27.1.1, --registration invitation)
+const invitations = [];
+const invitationDto = ({ code, ...i }) => i;
+route('GET', '/api/v2/invitations', 'ADMIN', () => ok(invitations.filter((i) => Date.parse(i.expiresAt) > Date.now()).map(invitationDto)));
+route('POST', '/api/v2/invitations', 'ADMIN', ({ body, user }) => {
+  if (registration !== 'invitation') return error(409, 'The server does not work with invitations (THERMOBOX_REGISTRATION_MODE=invitation)');
+  const c = json(body) ?? {};
+  const days = c.days ?? 7;
+  if (!(days >= 1 && days <= 90)) return error(400, 'days: from 1 to 90');
+  const i = { id: randomBytes(32).toString('hex'), code: randomBytes(24).toString('base64url'), note: c.note || null, createdBy: user.username, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + days * 24 * HOUR).toISOString() };
+  invitations.unshift(i);
+  return { status: 201, body: i };
+});
+route('DELETE', '/api/v2/invitations/{id}', 'ADMIN', ({ p }) => {
+  const i = invitations.findIndex((x) => x.id === p.id);
+  if (i < 0) return error(404, 'No such invitation');
+  invitations.splice(i, 1);
+  return empty();
 });
 route('GET', '/api/v2/users/username/{name}', 'ADMIN', ({ p }) => {
   const u = users.find((x) => x.username === decodeURIComponent(p.name));
@@ -1330,7 +1364,7 @@ let logo = null;
 const logoVersion = () => (logo ? String(logo.version) : 'default');
 const serverInfo = () =>
   API === 'v2'
-    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'source-code', 'plugin-engine', 'plugin-engine-versions', 'https', ...(pluginEngine.running ? ['server-plugins'] : [])], displayName: serverName, source: sourceInfo().url, license: 'AGPL-3.0', httpsPort: null }
+    ? { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1', 'v2'], logo: `/api/v2/server/logo?v=${logoVersion()}`, logoSource: logo ? 'custom' : 'default', features: ['user-import', 'provisional-passwords', 'server-name', 'source-code', 'plugin-engine', 'plugin-engine-versions', 'https', ...(pluginEngine.running ? ['server-plugins'] : [])], displayName: serverName, source: sourceInfo().url, license: 'AGPL-3.0', httpsPort: null, registration }
     : { name: 'ThermoBox', version: SERVER_VERSION, apiVersions: ['v1'] };
 route('GET', '/api/v2/server', 'public', () => ok(serverInfo()));
 serverPluginRoutes({ route, ok, empty, error, elements, canSee });
@@ -1699,6 +1733,10 @@ createServer(async (req, res) => {
       const roleOk = r.role === 'auth' || user.type === 'ADMIN' || (r.role === 'MANAGER' && user.type === 'MANAGER') || (r.role === 'owner' && +ctx.p.id === user.id);
       if (!roleOk) return reply(error(403, 'Forbidden'));
       Object.assign(ctx, { user, token, scopeOf: scope(user) });
+    } else if (r.method === 'POST' && path === '/api/v2/users') {
+      // Public, but an ADMIN signed in always may create accounts
+      const session = tokens.get(/^Bearer (.+)$/i.exec(req.headers.authorization ?? '')?.[1]);
+      if (session) ctx.user = users.find((u) => u.id === session.userId);
     }
     try {
       const res = await r.f(ctx);

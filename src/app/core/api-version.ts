@@ -46,7 +46,12 @@ export interface ServerInfo {
   displayName?: string | null;
   /** The port where it also answers in HTTPS (27.1, "https"); null while it is off. */
   httpsPort?: number | null;
+  /** Who may create an account (27.1.1); absent before, when anyone could. */
+  registration?: RegistrationMode | null;
 }
+
+/** `disabled` and `admin`: only an ADMIN creates accounts; `invitation`: with a code an ADMIN gave. */
+export type RegistrationMode = 'public' | 'invitation' | 'admin' | 'disabled';
 
 export interface ServerApi {
   /** The server answers /api/v2. */
@@ -193,6 +198,11 @@ export class ApiVersionService {
   /** The name an ADMIN gave [base], null without one (or not known yet). */
   name(base: string | null | undefined): string | null {
     return (base && this.known()[base]?.info?.displayName?.trim()) || null;
+  }
+
+  /** Who may create an account on [base]: anyone, as long as the server does not say. */
+  registration(base: string | null | undefined): RegistrationMode {
+    return (base && this.known()[base]?.info?.registration) || 'public';
   }
 
   /** The logo of [base] as an image URL ([size]: largest side in pixels), null without v2. */

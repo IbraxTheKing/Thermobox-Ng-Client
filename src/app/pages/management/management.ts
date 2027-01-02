@@ -703,6 +703,10 @@ export class ManagementPage implements OnInit {
   /** Main action of the page (header button): a new element or a new group. */
   protected readonly accessView = computed(() => this.accessTab()?.view() ?? 'users');
 
+  protected invite(): void {
+    this.accessTab()?.invite();
+  }
+
   protected importUsers(): void {
     this.accessTab()?.importUsers();
   }
