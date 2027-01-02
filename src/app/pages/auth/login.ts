@@ -104,6 +104,13 @@ export class LoginPage {
   /** The address field: needed in the mobile app on first launch, offered elsewhere. */
   protected readonly serverField = computed(() => !this.chosen() && (this.server.unknown() || this.changeServer() || this.adding()));
 
+  /** No registration on this server: an ADMIN creates the accounts (27.1.1). */
+  protected readonly closed = computed(() => {
+    const base = this.serverField() ? (this.address().trim() ? this.typedServer()?.base : this.server.defaultBase) : (this.chosen()?.server ?? this.server.base());
+    const mode = this.versions.registration(base);
+    return mode === 'admin' || mode === 'disabled';
+  });
+
   protected readonly chosenInitial = computed(() => initial(this.chosen()?.user.username));
   protected readonly chosenAddress = computed(() => readableAddress(this.chosen()?.server));
 

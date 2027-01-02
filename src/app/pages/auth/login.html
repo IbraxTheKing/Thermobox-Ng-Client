@@ -115,7 +115,11 @@
         @if (adding()) {
           <a i18n routerLink="/app/overview"><i class="pi pi-arrow-left"></i> Revenir à {{ auth.user()?.username }}</a>
         } @else {
-          <span i18n>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></span>
+          @if (closed()) {
+            <span i18n>Pas encore de compte ? Demande-le à un administrateur.</span>
+          } @else {
+            <span i18n>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></span>
+          }
         }
         @if (!chosen() && !serverField()) {
           <button type="button" class="tb-text-btn tb-server-btn" (click)="changeServer.set(true)">

@@ -667,6 +667,10 @@
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Revenir à {$INTERPOLATION}",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT} Back to {$INTERPOLATION}"
   },
+  "6341327880493440098": {
+    "fr": "Pas encore de compte ? Demande-le à un administrateur.",
+    "en": "No account yet? Ask an administrator for one."
+  },
   "5583178941455817047": {
     "fr": "Pas encore de compte ? {$START_LINK}Créer un compte{$CLOSE_LINK}",
     "en": "No account yet? {$START_LINK}Create an account{$CLOSE_LINK}"
@@ -811,6 +815,18 @@
     "fr": "Autre serveur",
     "en": "Other server"
   },
+  "2689336499404935746": {
+    "fr": "{$START_TAG_STRONG}Inscriptions fermées{$CLOSE_TAG_STRONG}Sur ce serveur, un administrateur crée les comptes : demande-lui le tien.",
+    "en": "{$START_TAG_STRONG}Sign-up closed{$CLOSE_TAG_STRONG}On this server, an administrator creates the accounts: ask them for yours."
+  },
+  "5902888312443635051": {
+    "fr": "Code d'invitation",
+    "en": "Invitation code"
+  },
+  "6519081639948311956": {
+    "fr": "Donné par un administrateur, il sert à créer un seul compte.",
+    "en": "Given by an administrator, it creates a single account."
+  },
   "8242586129199064580": {
     "fr": "Choisis un mot de passe (8 caractères au moins)",
     "en": "Choose a password (at least 8 characters)"
@@ -826,6 +842,10 @@
   "4802250354981706171": {
     "fr": "Déjà inscrit ? {$START_LINK}Se connecter{$CLOSE_LINK}",
     "en": "Already registered? {$START_LINK}Sign in{$CLOSE_LINK}"
+  },
+  "1562986752593363690": {
+    "fr": "Code d'invitation obligatoire",
+    "en": "Invitation code required"
   },
   "7448528993425575242": {
     "fr": "Entre 3 et 50 caractères",
@@ -858,6 +878,22 @@
   "5008418155065539471": {
     "fr": "Ce nom d'utilisateur est déjà pris",
     "en": "This username is already taken"
+  },
+  "8659734867194669818": {
+    "fr": "Ce serveur demande un code d'invitation",
+    "en": "This server asks for an invitation code"
+  },
+  "4921655476915925059": {
+    "fr": "Ce code d'invitation n'est pas valable, ou ne l'est plus",
+    "en": "This invitation code is not valid, or no longer is"
+  },
+  "8884052238076034023": {
+    "fr": "Trop d'inscriptions en peu de temps : réessaie plus tard",
+    "en": "Too many sign-ups in a short time: try again later"
+  },
+  "6345322547780406834": {
+    "fr": "Le serveur est occupé : réessaie dans un instant",
+    "en": "The server is busy: try again in a moment"
   },
   "2474233905515036495": {
     "fr": ", dernier relevé à {$INTERPOLATION}",
@@ -1482,6 +1518,14 @@
   "5578299683751045756": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Nouveau groupe",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}New group"
+  },
+  "3892982162434910604": {
+    "fr": "Donner un code à une personne qui créera elle-même son compte",
+    "en": "Give a code to someone who will create their own account"
+  },
+  "1942431675662945013": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Inviter",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Invite"
   },
   "95511687676538214": {
     "fr": "Importer des utilisateurs d'un fichier Excel ou CSV",
@@ -3747,6 +3791,10 @@
     "fr": "Imports de comptes",
     "en": "Account imports"
   },
+  "7992244993643023209": {
+    "fr": "Invitations",
+    "en": "Invitations"
+  },
   "1558767290907362845": {
     "fr": "Règles d'alerte",
     "en": "Alert rules"
@@ -3939,6 +3987,14 @@
     "fr": "a importé des comptes",
     "en": "imported accounts"
   },
+  "4471172111894606341": {
+    "fr": "a créé une invitation",
+    "en": "created an invitation"
+  },
+  "2767233714716722207": {
+    "fr": "a annulé une invitation",
+    "en": "cancelled an invitation"
+  },
   "2582417833531303581": {
     "fr": "a créé le groupe",
     "en": "created the group"
@@ -4110,6 +4166,14 @@
   "3938396793871184620": {
     "fr": "date",
     "en": "date"
+  },
+  "1127645644554167162": {
+    "fr": "HTTPS seulement",
+    "en": "HTTPS only"
+  },
+  "1578738580246060171": {
+    "fr": "Tous les échanges sont chiffrés : ce serveur ne répond pas en HTTP.",
+    "en": "Everything sent is encrypted: this server does not answer in HTTP."
   },
   "6378741667055694304": {
     "fr": "HTTPS en plus de HTTP",
@@ -5351,6 +5415,54 @@
     "fr": "Monter la consigne",
     "en": "Raise the setpoint"
   },
+  "9132355172120192513": {
+    "fr": "{$START_TAG_STRONG}Ce code ne sera plus affiché{$CLOSE_TAG_STRONG}Transmets-le à la personne invitée, avec l'adresse du serveur. Il sert à créer un seul compte.",
+    "en": "{$START_TAG_STRONG}This code will not be shown again{$CLOSE_TAG_STRONG}Give it to the person invited, with the address of the server. It creates a single account."
+  },
+  "3791399422305486211": {
+    "fr": "Valable jusqu'au",
+    "en": "Valid until"
+  },
+  "5314580340066031233": {
+    "fr": "Une personne invitée crée elle-même son compte avec un code. Elle est lecteur et ne voit aucune salle tant que tu ne lui donnes pas d'accès.",
+    "en": "Someone invited creates their own account with a code. They are a viewer and see no room until you give them access."
+  },
+  "8795553687301272498": {
+    "fr": "Pour qui (facultatif)",
+    "en": "For whom (optional)"
+  },
+  "5125881800644416527": {
+    "fr": "Valable",
+    "en": "Valid for"
+  },
+  "7237189013745947284": {
+    "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Créer une invitation",
+    "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}Create an invitation"
+  },
+  "5896013225697893921": {
+    "fr": "En attente",
+    "en": "Pending"
+  },
+  "6941657838455858370": {
+    "fr": "Valable jusqu'au {$INTERPOLATION}",
+    "en": "Valid until {$INTERPOLATION}"
+  },
+  "365258519097413185": {
+    "fr": "Annuler l'invitation",
+    "en": "Cancel the invitation"
+  },
+  "1512248682183203246": {
+    "fr": "Invitation impossible",
+    "en": "Cannot create the invitation"
+  },
+  "9152008479528575773": {
+    "fr": "Copie impossible : sélectionne le code",
+    "en": "Cannot copy: select the code"
+  },
+  "4359321463961408411": {
+    "fr": "Son code ne permettra plus de créer un compte.",
+    "en": "Its code will no longer create an account."
+  },
   "6369304702175101398": {
     "fr": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} de plus) ",
     "en": "{$START_ITALIC_TEXT}{$CLOSE_ITALIC_TEXT}{$INTERPOLATION} ({$INTERPOLATION_1} more) "
@@ -5514,10 +5626,6 @@
   "5372182109246164338": {
     "fr": "{$PH} mot(s) de passe copié(s)",
     "en": "{$PH} password(s) copied"
-  },
-  "3791399422305486211": {
-    "fr": "Valable jusqu'au",
-    "en": "Valid until"
   },
   "1366395489997231948": {
     "fr": "mots-de-passe-provisoires.csv",
@@ -6814,6 +6922,30 @@
   "5319461958097225029": {
     "fr": "Afficher le mot de passe",
     "en": "Show the password"
+  },
+  "60227831419812803": {
+    "fr": "Copié",
+    "en": "Copied"
+  },
+  "2727143433825986608": {
+    "fr": "Copier le code",
+    "en": "Copy the code"
+  },
+  "3229027127000328767": {
+    "fr": "1 jour",
+    "en": "1 day"
+  },
+  "4358783185526521530": {
+    "fr": " jours",
+    "en": " days"
+  },
+  "3758771742243840134": {
+    "fr": "Sans note",
+    "en": "No note"
+  },
+  "1406686035403728141": {
+    "fr": "Aucune invitation en attente",
+    "en": "No pending invitation"
   },
   "6639462175621490586": {
     "fr": " choisi(s)",

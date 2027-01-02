@@ -30,10 +30,11 @@ export class UserService {
   }
 
   /**
-   * Public registration (always VIEWER) — 201 when created, 409 when the name is taken. [base]: a
+   * Public registration (always VIEWER) — 201 when created, 409 when the name is taken, 403 when
+   * the server does not let just anyone register (27.1.1; an ADMIN signed in always may). [base]: a
    * server other than the app's (registration page).
    */
-  add(user: { username: string; password: string }, base?: string): Observable<void> {
+  add(user: { username: string; password: string; invitation?: string }, base?: string): Observable<void> {
     return this.http.post<void>(base ? apiUrl(base, '/users') : this.url(), user);
   }
 

@@ -768,7 +768,17 @@ button.tb-update-installation-head.tb-card-head { margin-bottom: 0; }
 
 /* ============================== Import of users (ui/user-import-sheet, ui/password-handover) */
 
-.tb-page-head > .tb-import-btn + .tb-fab { margin-left: -10px; }
+.tb-page-head > .tb-import-btn + .tb-fab, .tb-page-head > .tb-invite-btn + :is(.tb-import-btn, .tb-fab) { margin-left: -10px; }
+.tb-invitation-made { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 14px 0; }
+.tb-invitation-made dt { color: var(--md-on-surface-variant); }
+.tb-invitation-made dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.tb-invitation-made code { font: 600 1rem ui-monospace, "Cascadia Mono", Consolas, monospace; user-select: all; }
+.tb-invitations-title { margin: 18px 0 4px; }
+.tb-invitations { margin: 0; padding: 0; list-style: none; }
+.tb-invitations li { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.tb-invitation-text { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .tb-page-head > .tb-btn.tb-tonal.tb-invite-btn, .tb-page-head > .tb-invite-btn + .tb-btn.tb-tonal.tb-import-btn { margin-left: 0; } }
+@media (max-width: 480px) { .tb-invitation-made { grid-template-columns: 1fr; gap: 2px; } .tb-invitation-made dd { margin-bottom: 8px; } }
 .tb-user-person { display: block; font-size: .82rem; }
 .tb-user-provisional { display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; }
 .tb-user-provisional .pi { font-size: .75rem; }

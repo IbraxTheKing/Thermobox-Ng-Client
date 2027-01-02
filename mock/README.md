@@ -15,6 +15,7 @@ node mock/demo-server.mjs --port 4510 --api v1 --seed huge
 | `--port <n>` | `8080` (or `PORT`) | the port of the API |
 | `--api v2\|v1\|old` | `v2` | the server played: `v2` a 26.12 server (both APIs), `v1` a 26.11 server (French API and `/api/server`), `old` an older one (French API only) |
 | `--seed demo\|huge` | `demo` | `demo`: a few buildings and rooms; `huge`: the large set of the server (10 buildings, 320 rooms, 960 devices, 30 days of measurements every 10 minutes, 500 accounts `user001`… / `user1234`, 20 groups) |
+| `--registration <mode>` | `public` | who may create an account: `public`, `invitation`, `admin` or `disabled` (ThermoBox 27.1.1) |
 | `--app <folder>` | – | also serves a built client from that folder (`dist/Thermobox-Ng-Client/browser`) on the same port |
 
 Accounts:

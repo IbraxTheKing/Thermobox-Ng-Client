@@ -27,6 +27,7 @@ import { ServerService } from '../../core/api.config';
 import { ApiVersionService } from '../../core/api-version';
 import { UserImportService } from '../../services/user-import.service';
 import { TbUserImportSheet } from '../../ui/user-import-sheet';
+import { TbInvitationsSheet } from '../../ui/invitations-sheet';
 import { Handover, TbPasswordHandover } from '../../ui/password-handover';
 
 /**
@@ -41,7 +42,7 @@ const NO_GROUP = -1;
 
 @Component({
   selector: 'tb-access',
-  imports: [TbContextMenu, TrPipe, TbSheet, TbSwitch, TbMultipleChoice, TbAccessTree, TbPager, TbUserAccessSheet, TbUserGroupsSheet, TbUserFormSheet, TbUserImportSheet, TbPasswordHandover],
+  imports: [TbContextMenu, TrPipe, TbSheet, TbSwitch, TbMultipleChoice, TbAccessTree, TbPager, TbUserAccessSheet, TbUserGroupsSheet, TbUserFormSheet, TbUserImportSheet, TbInvitationsSheet, TbPasswordHandover],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './access.html',
 })
@@ -201,6 +202,14 @@ export class AccessTab implements OnInit {
   private readonly features = computed(() => new Set(this.versions.known()[this.server.base()]?.info?.features ?? []));
   readonly canImport = computed(() => this.features().has('user-import'));
   protected readonly canProvision = computed(() => this.features().has('provisional-passwords'));
+
+  /** The server asks for an invitation to register (THERMOBOX_REGISTRATION_MODE, 27.1.1). */
+  readonly canInvite = computed(() => this.versions.registration(this.server.base()) === 'invitation');
+  private readonly invitationsSheet = viewChild.required(TbInvitationsSheet);
+
+  invite(): void {
+    this.invitationsSheet().open();
+  }
 
   newUser(): void {
     this.userForm().create();

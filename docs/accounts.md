@@ -53,3 +53,20 @@ follow the role:
 « Passer le guide » (or Escape) at every step; seen once per account and device
 (`localStorage` `tb-guide`, raised with its version), replayed from Préférences › Divers ›
 « Revoir le guide de démarrage ».
+
+## Registration and invitations (ThermoBox 27.1.1)
+
+`registration` of `GET /api/v2/server` says who may create an account (`THERMOBOX_REGISTRATION_MODE` on the
+server; absent before 27.1.1: anyone). `ApiVersionService.registration(base)` reads it.
+
+| `registration` | Login and registration pages | Gérer › Utilisateurs (ADMIN) |
+| --- | --- | --- |
+| `public` or absent | as before | |
+| `invitation` | a field for the code | « Inviter »: creates a code (1 to 90 days), shown once, and lists or cancels those not used |
+| `admin`, `disabled` | no form: ask an administrator | |
+
+In every mode an ADMIN creates accounts with « Nouvel utilisateur ». The mode is asked again each time the
+registration page opens; if the server refuses all the same (`code`: `invitation_invalid`,
+`registration_admin`, `registration_disabled`, `registration_limited`), the page follows what it says.
+
+To try: `npm run mock -- --registration invitation`.

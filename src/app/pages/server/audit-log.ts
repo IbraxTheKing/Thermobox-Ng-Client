@@ -159,6 +159,7 @@ export class TbAuditLog {
     { id: 'user', label: $localize`Comptes` },
     { id: 'group', label: $localize`Groupes` },
     { id: 'users', label: $localize`Imports de comptes` },
+    { id: 'invitation', label: $localize`Invitations` },
     { id: 'rule', label: $localize`Règles d'alerte` },
     { id: 'channel', label: $localize`Canaux d'alerte` },
     { id: 'limits', label: $localize`Températures acceptées` },
@@ -325,6 +326,12 @@ export class TbAuditLog {
         icon = 'pi-upload';
         verb = $localize`a importé des comptes`;
         target = null;
+        break;
+      case 'invitation':
+        icon = 'pi-envelope';
+        verb = created ? $localize`a créé une invitation` : $localize`a annulé une invitation`;
+        target = null;
+        if (created && typeof c['note'] === 'string' && c['note']) suffix = ` : ${c['note']}`;
         break;
       case 'group':
         icon = 'pi-users';
